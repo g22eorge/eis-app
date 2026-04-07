@@ -339,7 +339,7 @@ export default function Home() {
         .f-lnk:hover{color:var(--gold)}
         .footer-bottom{width:100%;padding:26px var(--pad);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
         .f-copy{font-size:12px;font-weight:300;color:rgba(255,255,255,0.65)}
-        .f-sister{font-size:12px;font-weight:300;color:rgba(255,255,255,0.18)}
+        .f-sister{font-size:12px;font-weight:300;color:rgba(255,255,255,0.65)}
         .f-sister a{color:var(--gold);text-decoration:none}
         .f-sister a:hover{text-decoration:underline}
 
