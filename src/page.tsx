@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
@@ -73,7 +73,6 @@ export default function Home() {
   const [form,       setForm]       = useState({ name:"", org:"", email:"", phone:"", service:"", message:"" });
   const [fState,     setFState]     = useState<"idle"|"sending"|"done">("idle");
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
-  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const parallax = () => {
@@ -1058,7 +1057,7 @@ export default function Home() {
           <div style={{marginTop:"32px"}}>
             <div style={{fontSize:"12px",fontWeight:500,color:"var(--ink-4)",marginBottom:"12px",letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center"}}>Also reviewed by — click to view</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:"8px",justifyContent:"center"}}>
-              {REVIEWER_DATA.map((r,i)=>(
+              {REVIEWER_DATA.map((r)=>(
                 <button key={r.name} onClick={()=>setActiveReviewer(activeReviewer===r.name?null:r.name)} className={`reviewer-pill${activeReviewer===r.name?" active":""}`}>
                   {r.name}
                   <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{transform:activeReviewer===r.name?"rotate(90deg)":"rotate(0deg)",transition:"transform 0.2s"}}><path d="M5 12h14M12 5l7 7-7 7"/></svg>
