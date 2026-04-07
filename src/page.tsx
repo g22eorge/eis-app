@@ -338,7 +338,7 @@ export default function Home() {
         .f-lnk{font-size:13px;font-weight:400;color:rgba(255,255,255,0.35);background:none;border:none;cursor:pointer;text-align:left;padding:0;text-decoration:none;transition:color 0.15s;font-family:'Manrope',sans-serif}
         .f-lnk:hover{color:var(--gold)}
         .footer-bottom{width:100%;padding:26px var(--pad);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-        .f-copy{font-size:12px;font-weight:300;color:rgba(255,255,255,0.18)}
+        .f-copy{font-size:12px;font-weight:300;color:rgba(255,255,255,0.65)}
         .f-sister{font-size:12px;font-weight:300;color:rgba(255,255,255,0.18)}
         .f-sister a{color:var(--gold);text-decoration:none}
         .f-sister a:hover{text-decoration:underline}
