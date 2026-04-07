@@ -458,7 +458,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-panel">
-            {[{val:"ACMT",label:"Apple Certified Technicians",icon:<><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></>},{val:"24/7",label:"Technical support availability",icon:<><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>},{val:"6+",label:"Core service lines",icon:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>},{val:"NGO·Gov",label:"Institutional procurement ready",icon:<><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></>}].map(k=>(
+            {[{val:"ACMT",label:"Apple Macintosh Certified Technicians",icon:<><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></>},{val:"24/7",label:"Technical support availability",icon:<><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>},{val:"6+",label:"Core service lines",icon:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>},{val:"NGO·Gov",label:"Institutional procurement ready",icon:<><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></>}].map(k=>(
               <div key={k.label} className="hero-kpi">
                 <div><div className="kpi-val">{k.val}</div><div className="kpi-label">{k.label}</div></div>
                 <div className="kpi-icon"><svg viewBox="0 0 24 24">{k.icon}</svg></div>
