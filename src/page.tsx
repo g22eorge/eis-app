@@ -135,32 +135,32 @@ export default function Home() {
         .hero-glow{position:absolute;top:10%;right:8%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.14),transparent 68%);pointer-events:none}
         .hero-glow-2{position:absolute;bottom:-15%;left:-5%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.05),transparent 65%);pointer-events:none}
         .hero-inner{flex:1;width:100%;padding:0 var(--pad);display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:flex-end;position:relative;z-index:2}
-        .hero-overline{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.65);margin-bottom:28px}
+        .hero-overline{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.85);margin-bottom:28px}
         .hero-overline-rule{width:24px;height:1px;background:var(--gold);flex-shrink:0}
         .hero-h1{font-size:clamp(46px,5.5vw,74px);font-weight:200;line-height:1.07;letter-spacing:-0.04em;color:#fff;margin-bottom:26px}
         .hero-h1 b{font-weight:800}
         .hero-h1 span{color:var(--gold)}
-        .hero-body{font-size:17px;font-weight:300;color:rgba(255,255,255,0.46);line-height:1.82;margin-bottom:40px;letter-spacing:-0.005em}
+        .hero-body{font-size:17px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.82;margin-bottom:40px;letter-spacing:-0.005em}
         .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
         .btn-primary{background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:8px;transition:all 0.2s;letter-spacing:-0.01em}
         .btn-primary:hover{background:var(--gold-dark);transform:translateY(-2px);box-shadow:0 8px 28px var(--gold-glow)}
         .btn-ghost{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.14);cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:500;padding:14px 28px;border-radius:8px;transition:all 0.2s}
         .btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.28)}
         .hero-contact-bar{display:flex;gap:24px;flex-wrap:wrap}
-        .hero-contact-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.38)}
-        .hero-contact-item a{color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s}
+        .hero-contact-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.65)}
+        .hero-contact-item a{color:rgba(255,255,255,0.85);text-decoration:none;transition:color 0.15s}
         .hero-contact-item a:hover{color:var(--gold)}
         .hero-contact-item svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
         .hero-panel{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
         .hero-kpi{border:1px solid rgba(201,162,39,0.12);background:rgba(201,162,39,0.04);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;transition:background 0.2s}
         .hero-kpi:hover{background:rgba(201,162,39,0.08)}
         .kpi-val{font-size:26px;font-weight:200;letter-spacing:-0.04em;color:#fff;margin-bottom:2px}
-        .kpi-label{font-size:11px;font-weight:500;color:rgba(255,255,255,0.32);letter-spacing:0.02em}
+        .kpi-label{font-size:11px;font-weight:500;color:rgba(255,255,255,0.65);letter-spacing:0.02em}
         .kpi-icon svg{width:22px;height:22px;stroke:rgba(201,162,39,0.3);fill:none;stroke-width:1.5}
         .hero-services-mini{border:1px solid rgba(201,162,39,0.12);background:rgba(201,162,39,0.03);border-radius:12px;padding:20px 24px;margin-top:2px}
         .hsm-head{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(201,162,39,0.45);margin-bottom:12px}
         .hsm-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-        .hsm-chip{font-size:12px;font-weight:500;color:rgba(255,255,255,0.45);padding:8px 12px;border-radius:7px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)}
+        .hsm-chip{font-size:12px;font-weight:500;color:rgba(255,255,255,0.65);padding:8px 12px;border-radius:7px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)}
 
         /* ── TICKER ────────────────────────────────────────────────── */
         .ticker{background:#111;border-top:1px solid rgba(201,162,39,0.2);border-bottom:1px solid rgba(201,162,39,0.2);padding:13px 0;overflow:hidden;white-space:nowrap}
