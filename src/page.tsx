@@ -51,8 +51,19 @@ export default function Home() {
       body: JSON.stringify(form),
     })
       .then((res) => res.json())
-      .then(() => setFState("done"))
-      .catch(() => setFState("idle"));
+      .then((data) => {
+        if (data.error) {
+          console.error("Email error:", data.error);
+          alert("Failed to send: " + data.error);
+          setFState("idle");
+        } else {
+          setFState("done");
+        }
+      })
+      .catch((err) => {
+        console.error("Request error:", err);
+        setFState("idle");
+      });
   }
 
   return (

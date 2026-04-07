@@ -57,7 +57,7 @@ ${message}
       body: JSON.stringify({ success: true, message: 'Email sent successfully' }),
     };
   } catch (error) {
-    console.error('Email error:', error);
-    return { statusCode: 500, body: JSON.stringify({ error: 'Failed to send email' }) };
+    console.error('Email error:', error.message);
+    return { statusCode: 500, body: JSON.stringify({ error: error.message }) };
   }
 };
