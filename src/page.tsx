@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
@@ -27,6 +27,43 @@ const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Stay Close To Natur
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
 const INST_FEATS = [{ title:"Quotation Support", body:"Professional quotations with accurate product descriptions, technical specifications, and correct commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"Full support for RFQs, EOIs, and formal tenders. Company profiles, compliance policies, certifications, and all procurement documentation prepared.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Coordinated supply, professional deployment, device configuration, and technical setup at your location anywhere across Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive technical follow-up. We remain accountable long after delivery is complete.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
 
+const SVC_ICONS = [
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>,
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>,
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>,
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>,
+];
+
+const TESTIMONIALS = [
+  { quote: "Great customer care!", name: "Vanessa N.", role: "Verified Customer", org: "4 years ago" },
+  { quote: "Welcoming and the services are good.", name: "Kavin Davis", role: "Verified Customer · 1 review", org: "3 years ago" },
+  { quote: "Good.", name: "HOMELESS X MEDIA", role: "Local Guide · 7 reviews · 13 photos", org: "9 months ago" },
+  { quote: "Muzzuri with a smile.", name: "Magala Med", role: "Verified Customer · 2 reviews", org: "3 years ago", stars: 4 },
+];
+
+const REVIEWER_DATA = [
+  { name:"Juliana Okweda",    stars:5, date:"4 years ago", text:null },
+  { name:"Edith Namulinda",   stars:5, date:"4 years ago", text:null, meta:"7 reviews · 1 photo" },
+  { name:"Jerome Juuko",      stars:5, date:"4 years ago", text:null },
+  { name:"Balyama Diana",     stars:5, date:"3 years ago", text:null },
+  { name:"Julia Najjumba",    stars:5, date:"3 years ago", text:null },
+  { name:"Mwine Amanya",      stars:5, date:"4 years ago", text:null, meta:"1 review · 1 photo" },
+  { name:"Sserunjogi Sharif", stars:5, date:"4 years ago", text:null },
+  { name:"GLISS Africa",      stars:5, date:"4 years ago", text:null, meta:"1 review" },
+  { name:"kasadha umar",      stars:5, date:"3 years ago", text:null },
+  { name:"nuwagaba helga",    stars:5, date:"3 years ago", text:null },
+  { name:"Bwalhuma Timothy",  stars:5, date:"3 years ago", text:null, meta:"2 reviews" },
+  { name:"Mafunguro Ronald",  stars:5, date:"3 years ago", text:null },
+  { name:"Oscar NIWAGABA",    stars:5, date:"3 years ago", text:null, meta:"1 photo" },
+  { name:"farouq kibaba",     stars:5, date:"4 years ago", text:null, meta:"1 review" },
+  { name:"Michael Matte",     stars:5, date:"2 years ago", text:null },
+  { name:"ALEX CENT",         stars:5, date:"2 years ago", text:null, meta:"2 reviews" },
+  { name:"Kimbrene Kakande",  stars:5, date:"2 years ago", text:null, meta:"1 review" },
+  { name:"A A",               stars:5, date:"2 years ago", text:null, meta:"2 reviews · 2 photos" },
+];
+
 /* ─── PAGE ────────────────────────────────────────────────────────────────── */
 
 export default function Home() {
@@ -35,6 +72,23 @@ export default function Home() {
   const [menuOpen,   setMenuOpen]   = useState(false);
   const [form,       setForm]       = useState({ name:"", org:"", email:"", phone:"", service:"", message:"" });
   const [fState,     setFState]     = useState<"idle"|"sending"|"done">("idle");
+  const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const parallax = () => {
+      const y = window.scrollY;
+      if (y > window.innerHeight) return;
+      const bg = document.querySelector('.hero-grid-bg') as HTMLElement;
+      const glow1 = document.querySelector('.hero-glow') as HTMLElement;
+      const glow2 = document.querySelector('.hero-glow-2') as HTMLElement;
+      if (bg) bg.style.transform = `translateY(${y * 0.35}px)`;
+      if (glow1) glow1.style.transform = `translate(${y * -0.025}px, ${y * 0.18}px)`;
+      if (glow2) glow2.style.transform = `translate(${y * 0.02}px, ${y * -0.12}px)`;
+    };
+    window.addEventListener("scroll", parallax, { passive: true });
+    return () => window.removeEventListener("scroll", parallax);
+  }, []);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 60);
@@ -389,6 +443,85 @@ export default function Home() {
         .f-sister a{color:var(--gold);text-decoration:none}
         .f-sister a:hover{text-decoration:underline}
 
+        /* ── SERVICE ICONS ────────────────────────────────────────── */
+        .svc-btn-icon{width:17px;height:17px;flex-shrink:0;opacity:0.35;transition:opacity 0.15s;display:flex;align-items:center}
+        .svc-btn-icon svg{width:17px;height:17px}
+        .svc-btn.on .svc-btn-icon{opacity:1;color:var(--gold)}
+        .svc-btn:hover .svc-btn-icon{opacity:0.65}
+        .svc-icon-wrap{width:52px;height:52px;border-radius:13px;background:var(--gold-subtle);border:1px solid rgba(201,162,39,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--gold);flex-shrink:0}
+        .svc-icon-wrap svg{width:24px;height:24px}
+
+        /* ── HERO SHOWCASE ──────────────────────────────────────────── */
+        .hero-showcase{position:relative;margin-bottom:14px;padding:10px 8px 16px}
+        .showcase-macbook{display:block;filter:drop-shadow(0 24px 48px rgba(0,0,0,0.75)) drop-shadow(0 0 60px rgba(201,162,39,0.1));transform:perspective(1100px) rotateY(-9deg) rotateX(2deg);transition:transform 0.9s ease}
+        .hero-panel:hover .showcase-macbook{transform:perspective(1100px) rotateY(-4deg) rotateX(0.5deg)}
+        .showcase-iphone{position:absolute;bottom:-6px;right:-8px;filter:drop-shadow(0 10px 24px rgba(0,0,0,0.65));transform:perspective(700px) rotateY(-6deg) rotateX(1deg);transition:transform 0.9s ease}
+        .hero-panel:hover .showcase-iphone{transform:perspective(700px) rotateY(-2deg) rotateX(0deg)}
+        .showcase-badge{position:absolute;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:0.05em;border-radius:9px;padding:7px 13px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);white-space:nowrap;z-index:2}
+        .badge-acmt{top:-2px;left:-2px;background:rgba(201,162,39,0.13);border:1px solid rgba(201,162,39,0.32);color:var(--gold);animation:badgeFloat 4s ease-in-out infinite}
+        .badge-reviews{top:-2px;right:-2px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.88);animation:badgeFloat 4s ease-in-out 1.5s infinite}
+        .showcase-notif{position:absolute;bottom:-8px;left:-2px;display:flex;align-items:center;gap:8px;background:rgba(7,7,13,0.88);border:1px solid rgba(255,255,255,0.07);border-radius:9px;padding:7px 13px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:2;animation:badgeFloat 4s ease-in-out 3s infinite}
+        .notif-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulseGold 2s ease-in-out infinite}
+        .notif-text{font-size:10.5px;font-weight:500;color:rgba(255,255,255,0.72)}
+        @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+        @keyframes pulseGold{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(0.75)}}
+
+        /* ── GOOGLE REVIEWS ────────────────────────────────────────── */
+        .reviews-summary{display:flex;align-items:center;gap:28px;margin-bottom:40px;background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:28px 32px;flex-wrap:wrap}
+        .reviews-score{font-size:52px;font-weight:200;letter-spacing:-0.05em;color:var(--ink);line-height:1;flex-shrink:0}
+        .reviews-meta{display:flex;flex-direction:column;gap:5px;flex:1}
+        .reviews-stars-row{display:flex;gap:3px}
+        .reviews-star-g{color:#fbbc04;font-size:20px;line-height:1}
+        .reviews-count{font-size:13px;font-weight:400;color:var(--ink-3)}
+        .reviews-google-attr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+        .reviews-google-attr span{font-size:12px;font-weight:500;color:var(--ink-4)}
+        .testimonials-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:0}
+        .testi-card{background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:28px;display:flex;flex-direction:column;transition:all 0.3s;position:relative}
+        .testi-card:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(0,0,0,0.07);border-color:rgba(0,0,0,0.14)}
+        .testi-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+        .testi-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+        .testi-meta{flex:1;min-width:0}
+        .testi-name{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+        .testi-date{font-size:11px;font-weight:400;color:var(--ink-4);margin-top:1px}
+        .testi-g-logo{flex-shrink:0;opacity:0.7}
+        .testi-stars{display:flex;gap:2px;margin-bottom:13px}
+        .testi-star{color:#fbbc04;font-size:13px;line-height:1}
+        .testi-quote{font-size:14px;font-weight:400;color:var(--ink-2);line-height:1.82;flex:1;margin-bottom:18px}
+        .testi-verified{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#1a73e8;margin-top:auto;padding-top:14px;border-top:1px solid var(--rule)}
+
+        /* ── PRODUCT VISUAL SHOWCASE ──────────────────────────────── */
+        .products-visual{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 52px}
+        .pv-card{background:var(--ink);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:32px 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:all 0.35s;position:relative;overflow:hidden}
+        .pv-card::before{content:'';position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.1),transparent 65%);pointer-events:none}
+        .pv-card:hover{border-color:rgba(201,162,39,0.28);transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.35)}
+        .pv-visual{height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.55));transition:filter 0.3s;position:relative;z-index:1}
+        .pv-card:hover .pv-visual{filter:drop-shadow(0 14px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 30px rgba(201,162,39,0.12))}
+        .pv-badge{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:rgba(201,162,39,0.1);border:1px solid rgba(201,162,39,0.2);border-radius:5px;padding:4px 10px;margin-bottom:10px;position:relative;z-index:1}
+        .pv-label{font-size:15px;font-weight:600;color:#fff;letter-spacing:-0.02em;margin-bottom:4px;position:relative;z-index:1}
+        .pv-sub{font-size:12px;font-weight:400;color:rgba(255,255,255,0.32);position:relative;z-index:1;line-height:1.6}
+
+        /* ── REVIEWER PILL / EXPAND ───────────────────────────────── */
+        .reviewer-pill{font-size:12px;font-weight:500;color:var(--ink-3);background:var(--white);border:1px solid var(--rule);border-radius:20px;padding:5px 14px;text-decoration:none;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+        .reviewer-pill:hover,.reviewer-pill.active{border-color:var(--gold);color:var(--ink);background:var(--white)}
+        .reviewer-pill.active{background:var(--gold-subtle)}
+        .reviewer-expand{margin-top:20px;background:var(--white);border:1px solid rgba(201,162,39,0.25);border-radius:16px;padding:24px 28px;display:flex;align-items:flex-start;gap:18px;animation:expandIn 0.2s ease}
+        @keyframes expandIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+        .re-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;flex-shrink:0}
+        .re-body{flex:1}
+        .re-name{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px}
+        .re-meta{font-size:11px;font-weight:400;color:var(--ink-4);margin-bottom:10px}
+        .re-stars{display:flex;gap:2px;margin-bottom:12px}
+        .re-star{color:#fbbc04;font-size:16px}
+        .re-text{font-size:14px;font-weight:400;color:var(--ink-2);line-height:1.8;font-style:italic;margin-bottom:14px}
+        .re-notext{font-size:13px;font-weight:400;color:var(--ink-4);margin-bottom:14px;font-style:italic}
+        .re-cta{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#1a73e8;text-decoration:none}
+        .re-cta:hover{text-decoration:underline}
+        .re-close{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--ink-4);font-size:18px;line-height:1;padding:0;flex-shrink:0}
+        .re-close:hover{color:var(--ink)}
+
+        /* ── TEAM INITIALS ─────────────────────────────────────────── */
+        .team-initials{font-size:28px;font-weight:200;color:rgba(201,162,39,0.6);letter-spacing:-0.02em}
+
         /* ── RESPONSIVE ────────────────────────────────────────────── */
         .fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
         .fade-in.visible{opacity:1;transform:translateY(0)}
@@ -396,7 +529,10 @@ export default function Home() {
           :root{--pad:36px}
           .hero-inner{grid-template-columns:1fr}
           .hero-panel{display:none}
+          .testimonials-grid{grid-template-columns:1fr 1fr}
+          .products-visual{grid-template-columns:1fr 1fr}
           .about-grid,.inst-grid,.contact-grid{grid-template-columns:1fr;gap:52px}
+
           .supply-grid{grid-template-columns:1fr 1fr}
           .team-grid{grid-template-columns:1fr 1fr}
           .partners-grid,.projects-grid{grid-template-columns:1fr 1fr}
@@ -405,6 +541,7 @@ export default function Home() {
         }
         @media(max-width:768px){
           :root{--pad:22px}
+          .testimonials-grid{grid-template-columns:1fr}
           .nav-links,.nav-right{display:none}
           .hamburger{display:flex}
           .hero{padding-bottom:60px}
@@ -495,6 +632,107 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-panel">
+            {/* ── Premium Device Showcase ── */}
+            <div className="hero-showcase">
+              <div className="showcase-macbook">
+                <svg width="276" height="186" viewBox="0 0 276 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="mbBody" x1="6" y1="2" x2="270" y2="162" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#1d1d1d"/><stop offset="100%" stopColor="#131313"/></linearGradient>
+                    <linearGradient id="mbScreen" x1="18" y1="13" x2="258" y2="152" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#06060d"/><stop offset="100%" stopColor="#08080f"/></linearGradient>
+                    <linearGradient id="mbBase" x1="0" y1="163" x2="0" y2="186" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#1a1a1a"/><stop offset="100%" stopColor="#121212"/></linearGradient>
+                    <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="rgba(201,162,39,0.7)"/><stop offset="100%" stopColor="rgba(201,162,39,0.2)"/></linearGradient>
+                  </defs>
+                  {/* Lid */}
+                  <rect x="5" y="2" width="266" height="161" rx="12" fill="url(#mbBody)" stroke="#202020" strokeWidth="1.5"/>
+                  <rect x="15" y="11" width="246" height="144" rx="7" fill="#030308"/>
+                  <rect x="17" y="13" width="242" height="140" rx="6" fill="url(#mbScreen)"/>
+                  {/* App window chrome */}
+                  <rect x="17" y="13" width="242" height="19" rx="6" fill="rgba(5,5,10,0.98)"/>
+                  <rect x="17" y="30" width="242" height="1" fill="rgba(255,255,255,0.04)"/>
+                  <circle cx="30" cy="22.5" r="3.5" fill="#ff5f57"/><circle cx="41" cy="22.5" r="3.5" fill="#febc2e"/><circle cx="52" cy="22.5" r="3.5" fill="#28c840"/>
+                  <rect x="88" y="17" width="100" height="11" rx="5.5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.055)" strokeWidth="0.5"/>
+                  <rect x="95" y="20" width="52" height="4" rx="2" fill="rgba(255,255,255,0.09)"/>
+                  {/* Sidebar */}
+                  <rect x="17" y="31" width="48" height="122" fill="rgba(255,255,255,0.018)"/>
+                  <rect x="65" y="31" width="1" height="122" fill="rgba(255,255,255,0.04)"/>
+                  <rect x="24" y="40" width="34" height="5" rx="2.5" fill="rgba(201,162,39,0.5)"/>
+                  <rect x="24" y="50" width="28" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
+                  <rect x="24" y="59" width="30" height="4" rx="2" fill="rgba(255,255,255,0.05)"/>
+                  <rect x="24" y="68" width="26" height="4" rx="2" fill="rgba(255,255,255,0.05)"/>
+                  <rect x="24" y="77" width="32" height="4" rx="2" fill="rgba(255,255,255,0.05)"/>
+                  {/* Stat cards row */}
+                  <rect x="73" y="38" width="56" height="44" rx="5" fill="rgba(201,162,39,0.07)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.7"/>
+                  <rect x="80" y="45" width="26" height="3" rx="1.5" fill="rgba(255,255,255,0.15)"/>
+                  <rect x="80" y="67" width="18" height="9" rx="2" fill="rgba(201,162,39,0.55)"/>
+                  <rect x="100" y="71" width="14" height="5" rx="2" fill="rgba(201,162,39,0.25)"/>
+                  <rect x="116" y="69" width="8" height="7" rx="2" fill="rgba(201,162,39,0.4)"/>
+                  <rect x="137" y="38" width="56" height="44" rx="5" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.07)" strokeWidth="0.7"/>
+                  <rect x="144" y="45" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.13)"/>
+                  <circle cx="165" cy="68" r="10" fill="rgba(201,162,39,0.04)" stroke="rgba(201,162,39,0.22)" strokeWidth="2"/>
+                  <path d="M155 68 A10 10 0 0 1 175 68" stroke="rgba(201,162,39,0.6)" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+                  <rect x="201" y="38" width="56" height="44" rx="5" fill="rgba(40,200,64,0.05)" stroke="rgba(40,200,64,0.14)" strokeWidth="0.7"/>
+                  <rect x="208" y="45" width="28" height="3" rx="1.5" fill="rgba(255,255,255,0.13)"/>
+                  <circle cx="222" cy="68" r="9" fill="rgba(40,200,64,0.08)" stroke="rgba(40,200,64,0.25)" strokeWidth="1.5"/>
+                  <path d="M217 68 L221 72 L229 64" stroke="rgba(40,200,64,0.9)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                  {/* Progress bars */}
+                  <rect x="73" y="90" width="184" height="1" rx="0.5" fill="rgba(255,255,255,0.035)"/>
+                  <rect x="73" y="98" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="98" width="138" height="7" rx="2" fill="url(#goldBar)"/>
+                  <rect x="73" y="110" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="110" width="160" height="7" rx="2" fill="rgba(255,255,255,0.06)"/>
+                  <rect x="73" y="122" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="122" width="98" height="7" rx="2" fill="rgba(201,162,39,0.12)"/>
+                  <rect x="73" y="134" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="134" width="172" height="7" rx="2" fill="rgba(255,255,255,0.06)"/>
+                  <rect x="73" y="146" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="146" width="110" height="7" rx="2" fill="rgba(201,162,39,0.09)"/>
+                  {/* Camera notch */}
+                  <rect x="124" y="5" width="28" height="5" rx="2.5" fill="#030308"/>
+                  <circle cx="138" cy="7.5" r="1.8" fill="#0a0a10"/>
+                  {/* Hinge */}
+                  <rect x="5" y="162" width="266" height="3.5" rx="1.75" fill="#0c0c0c"/>
+                  {/* Base */}
+                  <rect x="0" y="163" width="276" height="23" rx="7" fill="url(#mbBase)" stroke="#1e1e1e" strokeWidth="1"/>
+                  <rect x="110" y="167" width="56" height="15" rx="4" fill="#0c0c0c" stroke="#181818" strokeWidth="0.7"/>
+                  <rect x="16" y="166" width="88" height="3" rx="1.5" fill="rgba(255,255,255,0.022)"/>
+                  <rect x="172" y="166" width="88" height="3" rx="1.5" fill="rgba(255,255,255,0.022)"/>
+                </svg>
+              </div>
+              {/* iPhone */}
+              <div className="showcase-iphone">
+                <svg width="70" height="138" viewBox="0 0 70 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="68" height="136" rx="16" fill="#141414" stroke="#1e1e1e" strokeWidth="1"/>
+                  <rect x="5" y="5" width="60" height="128" rx="13" fill="#06060c"/>
+                  <rect x="23" y="9" width="24" height="8" rx="4" fill="#030308"/>
+                  {/* Screen content */}
+                  <rect x="10" y="24" width="50" height="17" rx="5" fill="rgba(201,162,39,0.1)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.6"/>
+                  <rect x="15" y="28" width="26" height="3" rx="1.5" fill="rgba(201,162,39,0.6)"/>
+                  <rect x="15" y="34" width="16" height="2.5" rx="1.25" fill="rgba(255,255,255,0.18)"/>
+                  <rect x="10" y="48" width="40" height="14" rx="5" fill="rgba(255,255,255,0.04)"/>
+                  <rect x="15" y="52" width="28" height="2.5" rx="1.25" fill="rgba(255,255,255,0.15)"/>
+                  <rect x="15" y="57" width="18" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+                  <rect x="20" y="69" width="40" height="14" rx="5" fill="rgba(201,162,39,0.1)"/>
+                  <rect x="25" y="73" width="28" height="2.5" rx="1.25" fill="rgba(201,162,39,0.5)"/>
+                  <rect x="25" y="78" width="14" height="2" rx="1" fill="rgba(201,162,39,0.22)"/>
+                  <rect x="10" y="90" width="50" height="1" rx="0.5" fill="rgba(255,255,255,0.04)"/>
+                  <rect x="10" y="96" width="50" height="28" rx="6" fill="rgba(40,200,64,0.07)" stroke="rgba(40,200,64,0.17)" strokeWidth="0.7"/>
+                  <circle cx="22" cy="110" r="6" fill="rgba(40,200,64,0.12)"/>
+                  <path d="M19 110 L21 112 L25 108" stroke="rgba(40,200,64,0.92)" strokeWidth="1.2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                  <rect x="31" y="104" width="24" height="2.5" rx="1.25" fill="rgba(255,255,255,0.16)"/>
+                  <rect x="31" y="110" width="16" height="2" rx="1" fill="rgba(40,200,64,0.45)"/>
+                  <rect x="31" y="116" width="20" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+                  <rect x="27" y="129" width="16" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+                </svg>
+              </div>
+              {/* Floating badges */}
+              <div className="showcase-badge badge-acmt">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                ACMT Certified
+              </div>
+              <div className="showcase-badge badge-reviews">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(201,162,39,0.85)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.9 Google Reviews
+              </div>
+              <div className="showcase-notif">
+                <div className="notif-dot"/>
+                <span className="notif-text">MacBook Pro repair — Complete</span>
+              </div>
+            </div>
             {[{val:"ACMT",label:"Apple Macintosh Certified Technicians",icon:<><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></>},{val:"24/7",label:"Technical support availability",icon:<><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>},{val:"6+",label:"Core service lines",icon:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>},{val:"NGO·Gov",label:"Institutional procurement ready",icon:<><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></>}].map(k=>(
               <div key={k.label} className="hero-kpi">
                 <div><div className="kpi-val">{k.val}</div><div className="kpi-label">{k.label}</div></div>
@@ -563,11 +801,13 @@ export default function Home() {
             <div className="svc-sidebar">
               {SERVICES.map((s,i)=>(
                 <button key={i} className={`svc-btn${activeSvc===i?" on":""}`} onClick={()=>setActiveSvc(i)}>
+                  <span className="svc-btn-icon">{SVC_ICONS[i]}</span>
                   <span className="svc-btn-num">{s.num}</span>{s.short}
                 </button>
               ))}
             </div>
             <div className="svc-content">
+              <div className="svc-icon-wrap">{SVC_ICONS[activeSvc]}</div>
               <div className="svc-content-num">{SERVICES[activeSvc].num}</div>
               <span className="svc-tag">{SERVICES[activeSvc].tag}</span>
               <div className="svc-title">{SERVICES[activeSvc].title}</div>
@@ -587,6 +827,123 @@ export default function Home() {
           <div className="sec-label"><span className="sec-rule"/>Our Supply Chain</div>
           <h2 className="h2">Premium IT products. <b>End-to-end support.</b></h2>
           <p className="lead">Our robust supply chain ensures seamless delivery of cutting-edge IT solutions across Uganda — partnering with leading global technology providers with local expertise for fast turnaround and competitive pricing.</p>
+
+          {/* ── Product Device Showcase ── */}
+          <div className="products-visual">
+            {/* MacBook */}
+            <div className="pv-card">
+              <div className="pv-visual">
+                <svg width="156" height="102" viewBox="0 0 156 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs><linearGradient id="pvMacScr" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#07070e"/><stop offset="100%" stopColor="#090912"/></linearGradient></defs>
+                  <rect x="7" y="2" width="142" height="86" rx="7" fill="#c2c2c2" stroke="#a8a8a8" strokeWidth="1"/>
+                  <rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/>
+                  <rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvMacScr)"/>
+                  <rect x="15" y="9" width="126" height="11" rx="3" fill="rgba(0,0,0,0.45)"/>
+                  <circle cx="23" cy="14.5" r="2.5" fill="#ff5f57"/><circle cx="30" cy="14.5" r="2.5" fill="#febc2e"/><circle cx="37" cy="14.5" r="2.5" fill="#28c840"/>
+                  <rect x="21" y="27" width="52" height="3" rx="1.5" fill="rgba(201,162,39,0.7)"/>
+                  <rect x="21" y="34" width="88" height="2" rx="1" fill="rgba(255,255,255,0.14)"/>
+                  <rect x="21" y="40" width="70" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+                  <rect x="21" y="48" width="46" height="16" rx="3" fill="rgba(201,162,39,0.08)" stroke="rgba(201,162,39,0.2)" strokeWidth="0.5"/>
+                  <rect x="73" y="48" width="46" height="16" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
+                  <rect x="21" y="70" width="114" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="21" y="70" width="76" height="7" rx="2" fill="rgba(201,162,39,0.14)"/>
+                  <rect x="70" y="4" width="16" height="3" rx="1.5" fill="#040408"/>
+                  <rect x="7" y="87" width="142" height="2" rx="1" fill="#a0a0a0"/>
+                  <rect x="0" y="88" width="156" height="14" rx="5" fill="#b8b8b8" stroke="#a0a0a0" strokeWidth="0.8"/>
+                  <rect x="60" y="91" width="36" height="9" rx="3" fill="#a8a8a8"/>
+                </svg>
+              </div>
+              <div className="pv-badge">Apple</div>
+              <div className="pv-label">MacBook Pro & Air</div>
+              <div className="pv-sub">M-series chips · New & Certified Refurbished</div>
+            </div>
+
+            {/* iPhone */}
+            <div className="pv-card">
+              <div className="pv-visual">
+                <svg width="70" height="128" viewBox="0 0 70 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="68" height="126" rx="16" fill="#1c1c1e" stroke="#2c2c2e" strokeWidth="1"/>
+                  <rect x="5" y="5" width="60" height="118" rx="13" fill="#000"/>
+                  <rect x="23" y="9" width="24" height="8" rx="4" fill="#1c1c1e"/>
+                  <rect x="9" y="24" width="52" height="32" rx="6" fill="rgba(255,255,255,0.03)"/>
+                  <circle cx="20" cy="36" r="7" fill="rgba(201,162,39,0.1)" stroke="rgba(201,162,39,0.2)" strokeWidth="0.7"/>
+                  <circle cx="20" cy="36" r="3.5" fill="rgba(201,162,39,0.5)"/>
+                  <rect x="32" y="30" width="24" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/>
+                  <rect x="32" y="37" width="16" height="2.5" rx="1.25" fill="rgba(255,255,255,0.2)"/>
+                  <rect x="32" y="43" width="20" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+                  <rect x="9" y="62" width="24" height="24" rx="6" fill="rgba(201,162,39,0.08)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.7"/>
+                  <rect x="37" y="62" width="24" height="24" rx="6" fill="rgba(255,255,255,0.04)"/>
+                  <rect x="9" y="90" width="24" height="24" rx="6" fill="rgba(255,255,255,0.04)"/>
+                  <rect x="37" y="90" width="24" height="24" rx="6" fill="rgba(40,200,64,0.07)"/>
+                  <rect x="27" y="119" width="16" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+                  <rect x="2" y="30" width="3" height="18" rx="1.5" fill="#2a2a2a"/>
+                  <rect x="2" y="52" width="3" height="12" rx="1.5" fill="#2a2a2a"/>
+                  <rect x="65" y="38" width="3" height="22" rx="1.5" fill="#2a2a2a"/>
+                </svg>
+              </div>
+              <div className="pv-badge">Apple</div>
+              <div className="pv-label">iPhone & Accessories</div>
+              <div className="pv-sub">Latest models · Genuine sealed stock</div>
+            </div>
+
+            {/* iPad */}
+            <div className="pv-card">
+              <div className="pv-visual">
+                <svg width="152" height="110" viewBox="0 0 152 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs><linearGradient id="pvIpadScr" x1="13" y1="8" x2="139" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#07070e"/><stop offset="100%" stopColor="#090910"/></linearGradient></defs>
+                  <rect x="1" y="1" width="150" height="108" rx="12" fill="#c5c5c5" stroke="#b0b0b0" strokeWidth="1"/>
+                  <rect x="11" y="7" width="130" height="96" rx="6" fill="#040408"/>
+                  <rect x="13" y="9" width="126" height="92" rx="5" fill="url(#pvIpadScr)"/>
+                  <rect x="2" y="44" width="4" height="16" rx="2" fill="#b0b0b0"/>
+                  <rect x="2" y="62" width="4" height="10" rx="2" fill="#b0b0b0"/>
+                  <rect x="13" y="9" width="28" height="92" rx="0" fill="rgba(0,0,0,0.12)"/>
+                  <rect x="18" y="18" width="16" height="3" rx="1.5" fill="rgba(201,162,39,0.6)"/>
+                  <rect x="18" y="25" width="14" height="2.5" rx="1.25" fill="rgba(255,255,255,0.18)"/>
+                  <rect x="18" y="31" width="16" height="2.5" rx="1.25" fill="rgba(255,255,255,0.1)"/>
+                  <rect x="18" y="37" width="12" height="2.5" rx="1.25" fill="rgba(255,255,255,0.1)"/>
+                  <rect x="18" y="43" width="14" height="2.5" rx="1.25" fill="rgba(255,255,255,0.1)"/>
+                  <rect x="49" y="18" width="84" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/>
+                  <rect x="49" y="25" width="84" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+                  <rect x="49" y="32" width="60" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+                  <rect x="49" y="42" width="38" height="26" rx="4" fill="rgba(201,162,39,0.07)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.5"/>
+                  <rect x="93" y="42" width="38" height="26" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
+                  <rect x="49" y="76" width="84" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="49" y="76" width="58" height="7" rx="2" fill="rgba(201,162,39,0.1)"/>
+                  <rect x="49" y="87" width="84" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="49" y="87" width="40" height="7" rx="2" fill="rgba(255,255,255,0.05)"/>
+                  <circle cx="142" cy="55" r="5" fill="#b8b8b8" stroke="#a8a8a8" strokeWidth="0.5"/>
+                </svg>
+              </div>
+              <div className="pv-badge">Apple</div>
+              <div className="pv-label">iPad & Tablets</div>
+              <div className="pv-sub">iPad Air · iPad Pro · All storage configs</div>
+            </div>
+
+            {/* Windows Laptop */}
+            <div className="pv-card">
+              <div className="pv-visual">
+                <svg width="156" height="102" viewBox="0 0 156 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs><linearGradient id="pvWinScr" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#080810"/><stop offset="100%" stopColor="#0a0a14"/></linearGradient></defs>
+                  <rect x="7" y="2" width="142" height="86" rx="7" fill="#2e2e30" stroke="#1e1e20" strokeWidth="1"/>
+                  <rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/>
+                  <rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvWinScr)"/>
+                  <rect x="15" y="71" width="126" height="9" rx="0" fill="rgba(0,0,0,0.5)"/>
+                  <rect x="58" y="74" width="10" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                  <rect x="21" y="16" width="76" height="3" rx="1.5" fill="rgba(255,255,255,0.45)"/>
+                  <rect x="21" y="23" width="114" height="2" rx="1" fill="rgba(255,255,255,0.09)"/>
+                  <rect x="21" y="29" width="88" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+                  <rect x="21" y="38" width="52" height="22" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
+                  <rect x="80" y="38" width="52" height="22" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
+                  <rect x="21" y="65" width="114" height="4" rx="1.5" fill="rgba(255,255,255,0.02)"/>
+                  <circle cx="78" cy="5" r="1.5" fill="#1a1a1c"/>
+                  <rect x="7" y="87" width="142" height="2" rx="1" fill="#1e1e20"/>
+                  <rect x="0" y="88" width="156" height="14" rx="5" fill="#262628" stroke="#1c1c1e" strokeWidth="0.8"/>
+                  <rect x="60" y="91" width="36" height="9" rx="3" fill="#1e1e20"/>
+                </svg>
+              </div>
+              <div className="pv-badge">Windows</div>
+              <div className="pv-label">Laptops & Desktops</div>
+              <div className="pv-sub">Dell · HP · Lenovo · All leading brands</div>
+            </div>
+          </div>
+
           <div className="supply-grid">
             <div className="supply-panel">
               <div className="sp-title">Products We Supply</div>
@@ -622,7 +979,7 @@ export default function Home() {
               <div key={m.name} className="team-card">
                 <img src={m.img} alt={m.name} className="team-img" onError={e=>{(e.target as HTMLImageElement).style.display="none";const next=((e.target as HTMLImageElement).nextElementSibling as HTMLElement);if(next)next.style.display="flex"}}/>
                 <div className="team-placeholder" style={{display:"none"}}>
-                  <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <div className="team-initials">{m.name.split(" ").map(w=>w[0]).slice(0,2).join("")}</div>
                 </div>
                 <div className="team-body">
                   <div className="team-name">{m.name}</div>
@@ -637,6 +994,109 @@ export default function Home() {
             <a href="mailto:george@eagleinfosolutions.com?subject=Career Inquiry" target="_blank" rel="noopener noreferrer">
               <button className="btn-ink">View Open Positions →</button>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── GOOGLE REVIEWS ── */}
+      <section className="sec bg-surf fade-in">
+        <div className="wrap">
+          <div className="sec-label"><span className="sec-rule"/>Google Reviews</div>
+          <h2 className="h2">What our clients <b>say about us.</b></h2>
+          {/* Summary bar */}
+          <div className="reviews-summary">
+            <div className="reviews-score">4.9</div>
+            <div className="reviews-meta">
+              <div className="reviews-stars-row">{[1,2,3,4,5].map(i=><span key={i} className="reviews-star-g">★</span>)}</div>
+              <div className="reviews-count">21+ verified Google reviews · Eagle Info Solutions, Kampala</div>
+            </div>
+            <div className="reviews-google-attr">
+              <span>Reviews on</span>
+              <svg width="58" height="20" viewBox="0 0 58 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="0" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="700" fill="#4285f4">G</text>
+                <text x="10" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="400" fill="#ea4335">o</text>
+                <text x="18" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="400" fill="#fbbc05">o</text>
+                <text x="26" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="400" fill="#4285f4">g</text>
+                <text x="34" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="400" fill="#34a853">l</text>
+                <text x="39" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="400" fill="#ea4335">e</text>
+              </svg>
+            </div>
+          </div>
+          <div className="testimonials-grid">
+            {TESTIMONIALS.map((t,i)=>{
+              const avatarColors = ["#4285f4","#ea4335","#34a853","#fbbc04"];
+              const starCount = (t as any).stars ?? 5;
+              return (
+                <div key={t.name} className="testi-card">
+                  <div className="testi-header">
+                    <div className="testi-avatar" style={{background:avatarColors[i % avatarColors.length]}}>{t.name.charAt(0).toUpperCase()}</div>
+                    <div className="testi-meta">
+                      <div className="testi-name">{t.name}</div>
+                      <div className="testi-date">{t.role}</div>
+                    </div>
+                    <svg className="testi-g-logo" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                  </div>
+                  <div className="testi-stars">
+                    {[1,2,3,4,5].map(j=><span key={j} className="testi-star" style={{opacity: j<=starCount ? 1 : 0.2}}>★</span>)}
+                    <span style={{fontSize:"11px",fontWeight:500,color:"var(--ink-4)",marginLeft:"6px"}}>{t.org}</span>
+                  </div>
+                  <p className="testi-quote">"{t.quote}"</p>
+                  <div className="testi-verified">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    Verified Google Review
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {/* Reviewer pills — click to expand */}
+          <div style={{marginTop:"32px"}}>
+            <div style={{fontSize:"12px",fontWeight:500,color:"var(--ink-4)",marginBottom:"12px",letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center"}}>Also reviewed by — click to view</div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:"8px",justifyContent:"center"}}>
+              {REVIEWER_DATA.map((r,i)=>(
+                <button key={r.name} onClick={()=>setActiveReviewer(activeReviewer===r.name?null:r.name)} className={`reviewer-pill${activeReviewer===r.name?" active":""}`}>
+                  {r.name}
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{transform:activeReviewer===r.name?"rotate(90deg)":"rotate(0deg)",transition:"transform 0.2s"}}><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              ))}
+            </div>
+            {/* Expanded card */}
+            {activeReviewer && (()=>{
+              const r = REVIEWER_DATA.find(x=>x.name===activeReviewer);
+              if(!r) return null;
+              const colors=["#4285f4","#ea4335","#34a853","#fbbc04","#9c27b0","#ff5722","#00acc1","#43a047"];
+              const color=colors[REVIEWER_DATA.indexOf(r)%colors.length];
+              return (
+                <div className="reviewer-expand">
+                  <div className="re-avatar" style={{background:color}}>{r.name.charAt(0).toUpperCase()}</div>
+                  <div className="re-body">
+                    <div className="re-name">{r.name}</div>
+                    <div className="re-meta">{r.meta ? r.meta+" · " : ""}{r.date}</div>
+                    <div className="re-stars">{[1,2,3,4,5].map(j=><span key={j} className="re-star" style={{opacity:j<=r.stars?1:0.2}}>★</span>)}</div>
+                    {r.text
+                      ? <p className="re-text">"{r.text}"</p>
+                      : <p className="re-notext">Left a {r.stars}-star rating — no written review yet. Share a few words about your experience!</p>
+                    }
+                    <a href="https://g.page/r/CWWQ5YM1JfUsEAE/review" target="_blank" rel="noopener noreferrer" className="re-cta">
+                      {r.text ? "Update your review on Google" : "Add a written review on Google"}
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                  </div>
+                  <button className="re-close" onClick={()=>setActiveReviewer(null)}>✕</button>
+                </div>
+              );
+            })()}
+            <div style={{textAlign:"center",marginTop:"20px"}}>
+              <a href="https://g.page/r/CWWQ5YM1JfUsEAE/review" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:"6px",fontSize:"13px",fontWeight:700,color:"#1a73e8",textDecoration:"none"}}>
+                Leave a Review on Google
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
