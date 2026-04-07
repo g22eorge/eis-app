@@ -42,6 +42,20 @@ export default function Home() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
+  useEffect(() => {
+    const els = document.querySelectorAll(".fade-in");
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
   function send(e: React.FormEvent) {
     e.preventDefault();
     setFState("sending");
@@ -119,8 +133,10 @@ export default function Home() {
         .nav:not(.up) .nav-cta{background:var(--gold);color:var(--ink)}
         .nav-ghost{background:none;border:1.5px solid var(--rule);cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);padding:8px 18px;border-radius:8px;transition:all 0.15s}
         .nav-ghost:hover{border-color:var(--gold);color:var(--ink)}
-        .nav-cta{background:var(--gold);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;color:var(--ink);padding:9px 20px;border-radius:8px;transition:all 0.15s;letter-spacing:-0.01em}
-        .nav-cta:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 4px 16px var(--gold-glow)}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;color:var(--ink);padding:9px 20px;border-radius:10px;transition:all 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .nav-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
+        .nav-cta:hover::before{transform:translateX(100%)}
+        .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,162,39,0.35)}
         .hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;gap:5px}
         .hamburger span{display:block;width:20px;height:1.5px;background:var(--ink);border-radius:2px}
         .nav:not(.up) .hamburger span{background:#fff}
@@ -132,8 +148,10 @@ export default function Home() {
         /* ── HERO ──────────────────────────────────────────────────── */
         .hero{background:var(--ink);min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding-bottom:80px}
         .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,black 30%,transparent 100%)}
-        .hero-glow{position:absolute;top:10%;right:8%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.14),transparent 68%);pointer-events:none}
-        .hero-glow-2{position:absolute;bottom:-15%;left:-5%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.05),transparent 65%);pointer-events:none}
+        .hero-glow{position:absolute;top:10%;right:8%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.14),transparent 68%);pointer-events:none;animation:heroGlow 8s ease-in-out infinite alternate}
+        .hero-glow-2{position:absolute;bottom:-15%;left:-5%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.05),transparent 65%);pointer-events:none;animation:heroGlow2 10s ease-in-out infinite alternate}
+        @keyframes heroGlow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-30px,20px) scale(1.15)}}
+        @keyframes heroGlow2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(20px,-15px) scale(1.1)}}
         .hero-inner{flex:1;width:100%;padding:0 var(--pad);display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:flex-end;position:relative;z-index:2}
         .hero-overline{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.85);margin-bottom:28px}
         .hero-overline-rule{width:24px;height:1px;background:var(--gold);flex-shrink:0}
@@ -142,8 +160,10 @@ export default function Home() {
         .hero-h1 span{color:var(--gold)}
         .hero-body{font-size:17px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.82;margin-bottom:40px;letter-spacing:-0.005em}
         .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
-        .btn-primary{background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:8px;transition:all 0.2s;letter-spacing:-0.01em}
-        .btn-primary:hover{background:var(--gold-dark);transform:translateY(-2px);box-shadow:0 8px 28px var(--gold-glow)}
+        .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:10px;transition:all 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
+        .btn-primary:hover::before{transform:translateX(100%)}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,162,39,0.35)}
         .btn-ghost{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.14);cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:500;padding:14px 28px;border-radius:8px;transition:all 0.2s}
         .btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.28)}
         .hero-contact-bar{display:flex;gap:24px;flex-wrap:wrap}
@@ -152,8 +172,8 @@ export default function Home() {
         .hero-contact-item a:hover{color:var(--gold)}
         .hero-contact-item svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
         .hero-panel{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
-        .hero-kpi{border:1px solid rgba(201,162,39,0.12);background:rgba(201,162,39,0.04);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;transition:background 0.2s}
-        .hero-kpi:hover{background:rgba(201,162,39,0.08)}
+        .hero-kpi{border:1px solid rgba(201,162,39,0.18);background:rgba(201,162,39,0.06);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+        .hero-kpi:hover{background:rgba(201,162,39,0.12);border-color:rgba(201,162,39,0.35);transform:translateX(4px);box-shadow:0 4px 20px rgba(201,162,39,0.1)}
         .kpi-val{font-size:26px;font-weight:200;letter-spacing:-0.04em;color:#fff;margin-bottom:2px}
         .kpi-label{font-size:11px;font-weight:500;color:rgba(255,255,255,0.65);letter-spacing:0.02em}
         .kpi-icon svg{width:22px;height:22px;stroke:rgba(201,162,39,0.3);fill:none;stroke-width:1.5}
@@ -171,7 +191,9 @@ export default function Home() {
         .ticker-sep{color:rgba(201,162,39,0.4)}
 
         /* ── SHARED ────────────────────────────────────────────────── */
-        .sec{padding:100px var(--pad)}
+        .sec{padding:100px var(--pad);position:relative}
+        .sec::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.3}
+        .sec:first-of-type::before{display:none}
         .sec-sm{padding:72px var(--pad)}
         .wrap{width:100%}
         .bg-w{background:var(--white)}
@@ -203,7 +225,7 @@ export default function Home() {
         .value-body{font-size:13px;font-weight:400;color:var(--ink-3);line-height:1.75}
 
         /* ── SERVICES ──────────────────────────────────────────────── */
-        .svc-layout{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;margin-top:52px}
+        .svc-layout{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid var(--rule);border-radius:24px;overflow:hidden;margin-top:52px;box-shadow:0 4px 30px rgba(0,0,0,0.04)}
         .svc-sidebar{background:var(--off);border-right:1px solid var(--rule);padding:8px}
         .svc-btn{width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;color:var(--ink-3);padding:13px 16px;border-radius:10px;transition:all 0.15s;display:flex;align-items:center;gap:12px}
         .svc-btn:hover{background:var(--surface);color:var(--ink)}
@@ -227,8 +249,9 @@ export default function Home() {
         .sp-list{display:flex;flex-direction:column;gap:10px}
         .sp-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--ink-2)}
         .sp-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
-        .why-panel{background:var(--ink);border:1px solid rgba(201,162,39,0.2);border-radius:16px;padding:32px;position:relative;overflow:hidden}
-        .why-panel::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.12),transparent 65%)}
+        .why-panel{background:var(--ink);border:1px solid rgba(201,162,39,0.25);border-radius:20px;padding:36px;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.15)}
+        .why-panel::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.15),transparent 65%)}
+        .why-panel::after{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,rgba(201,162,39,0.03),transparent);pointer-events:none}
         .why-title{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:6px;letter-spacing:-0.01em;position:relative;z-index:1}
         .why-sub{font-size:13px;font-weight:400;color:rgba(255,255,255,0.35);margin-bottom:20px;position:relative;z-index:1}
         .why-list{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
@@ -237,11 +260,14 @@ export default function Home() {
 
         /* ── TEAM ──────────────────────────────────────────────────── */
         .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
-        .team-card{background:var(--white);border:1px solid var(--rule);border-radius:16px;overflow:hidden;transition:all 0.25s}
-        .team-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.08);border-color:rgba(201,162,39,0.3)}
+        .team-card{background:var(--white);border:1px solid var(--rule);border-radius:20px;overflow:hidden;transition:all 0.35s;position:relative}
+        .team-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.12);border-color:rgba(201,162,39,0.4)}
+        .team-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
+        .team-card:hover::after{opacity:1}
         .team-img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;background:var(--surface);display:block}
-        .team-placeholder{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);display:flex;align-items:center;justify-content:center}
-        .team-placeholder svg{width:48px;height:48px;stroke:rgba(201,162,39,0.3);fill:none;stroke-width:1.2}
+        .team-placeholder{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);display:flex;align-items:center;justify-content:center;position:relative}
+        .team-placeholder::before{content:'';position:absolute;inset:12px;border-radius:50%;border:2px solid rgba(201,162,39,0.2)}
+        .team-placeholder svg{width:48px;height:48px;stroke:rgba(201,162,39,0.4);fill:none;stroke-width:1.2}
         .team-body{padding:22px}
         .team-name{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-0.01em}
         .team-role{font-size:12px;font-weight:600;color:var(--gold);margin-bottom:10px}
@@ -258,8 +284,10 @@ export default function Home() {
 
         /* ── PROJECTS ──────────────────────────────────────────────── */
         .projects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
-        .proj-card{border:1px solid var(--rule);border-radius:16px;padding:28px;display:flex;flex-direction:column;background:var(--white);transition:all 0.25s}
-        .proj-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,0.08);border-color:rgba(201,162,39,0.25)}
+        .proj-card{border:1px solid var(--rule);border-radius:18px;padding:28px;display:flex;flex-direction:column;background:var(--white);transition:all 0.3s;position:relative;overflow:hidden}
+        .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
+        .proj-card:hover::before{opacity:1}
+        .proj-card:hover{transform:translateY(-6px);box-shadow:0 16px 44px rgba(0,0,0,0.1);border-color:rgba(201,162,39,0.3)}
         .proj-card.feat{background:var(--ink);border-color:rgba(201,162,39,0.2)}
         .proj-card.feat:hover{border-color:rgba(201,162,39,0.4);box-shadow:0 12px 36px rgba(0,0,0,0.25)}
         .proj-badge{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:5px 10px;border-radius:5px;margin-bottom:16px;display:inline-block}
@@ -276,8 +304,10 @@ export default function Home() {
 
         /* ── INSTITUTIONAL ─────────────────────────────────────────── */
         .inst-section{background:linear-gradient(135deg,#0a0a0f 0%,#0d0d0d 100%);position:relative;overflow:hidden}
-        .inst-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:64px 64px}
-        .inst-section::after{content:'';position:absolute;top:-20%;right:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.07),transparent 60%);pointer-events:none}
+        .inst-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:64px 64px;animation:gridPulse 12s ease-in-out infinite}
+        .inst-section::after{content:'';position:absolute;top:-20%;right:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.1),transparent 60%);pointer-events:none;animation:instGlow 10s ease-in-out infinite alternate}
+        @keyframes gridPulse{0%,100%{opacity:1}50%{opacity:0.5}}
+        @keyframes instGlow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-20px,15px) scale(1.1)}}
         .inst-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
         .inst-feats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,162,39,0.1);border-radius:16px;overflow:hidden}
         .inst-feat{background:rgba(255,255,255,0.025);padding:28px;transition:background 0.15s}
@@ -287,8 +317,10 @@ export default function Home() {
         .if-t{font-size:14px;font-weight:600;color:rgba(255,255,255,0.88);margin-bottom:7px}
         .if-b{font-size:13px;font-weight:300;color:rgba(255,255,255,0.36);line-height:1.72}
         .inst-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-        .btn-gold{background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:8px;transition:all 0.15s;letter-spacing:-0.01em}
-        .btn-gold:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 6px 20px var(--gold-glow)}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;transition:all 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
+        .btn-gold:hover::before{transform:translateX(100%)}
+        .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
         .btn-ghost-dark{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);padding:12px 24px;border-radius:8px;transition:all 0.15s}
         .btn-ghost-dark:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.28)}
 
@@ -317,7 +349,8 @@ export default function Home() {
         .soc{width:38px;height:38px;border:1px solid var(--rule);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);text-decoration:none;transition:all 0.15s}
         .soc:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
         .soc svg{width:15px;height:15px;fill:currentColor;stroke:currentColor;stroke-width:1.5}
-        .form-panel{background:var(--off);border:1px solid var(--rule);border-radius:20px;padding:48px}
+        .form-panel{background:var(--off);border:1px solid var(--rule);border-radius:24px;padding:48px;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.04)}
+        .form-panel::before{content:'';position:absolute;top:-80px;right:-80px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.08),transparent 60%);pointer-events:none}
         .form-title{font-size:22px;font-weight:300;letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px}
         .form-sub{font-size:14px;font-weight:400;color:var(--ink-3);margin-bottom:32px}
         .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -327,8 +360,10 @@ export default function Home() {
         .f-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-subtle)}
         .f-inp::placeholder{color:var(--ink-4)}
         textarea.f-inp{min-height:130px;resize:vertical}
-        .f-sub{width:100%;background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;padding:15px;border-radius:10px;transition:all 0.2s;letter-spacing:-0.01em}
-        .f-sub:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 6px 20px var(--gold-glow)}
+        .f-sub{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;padding:15px;border-radius:12px;transition:all 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .f-sub::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
+        .f-sub:hover::before{transform:translateX(100%)}
+        .f-sub:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
         .f-sub:disabled{opacity:0.5;cursor:default;transform:none;box-shadow:none}
         .f-done{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;gap:16px}
         .f-done-icon{width:56px;height:56px;border-radius:50%;background:var(--gold-subtle);display:flex;align-items:center;justify-content:center;color:var(--gold)}
@@ -355,6 +390,8 @@ export default function Home() {
         .f-sister a:hover{text-decoration:underline}
 
         /* ── RESPONSIVE ────────────────────────────────────────────── */
+        .fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+        .fade-in.visible{opacity:1;transform:translateY(0)}
         @media(max-width:1100px){
           :root{--pad:36px}
           .hero-inner{grid-template-columns:1fr}
@@ -486,7 +523,7 @@ export default function Home() {
       </div>
 
       {/* ── ABOUT ── */}
-      <section id="about" className="sec bg-w">
+      <section id="about" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="about-grid">
             <div>
@@ -517,7 +554,7 @@ export default function Home() {
       </section>
 
       {/* ── SERVICES ── */}
-      <section id="services" className="sec bg-off">
+      <section id="services" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Services</div>
           <h2 className="h2">Comprehensive IT solutions. <b>Professional expertise.</b></h2>
@@ -545,7 +582,7 @@ export default function Home() {
       </section>
 
       {/* ── SUPPLY CHAIN / PRODUCTS ── */}
-      <section id="products" className="sec bg-w">
+      <section id="products" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Our Supply Chain</div>
           <h2 className="h2">Premium IT products. <b>End-to-end support.</b></h2>
@@ -575,7 +612,7 @@ export default function Home() {
       </section>
 
       {/* ── TEAM ── */}
-      <section id="team" className="sec bg-off">
+      <section id="team" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Our Team</div>
           <h2 className="h2">Dedicated professionals. <b>Exceptional expertise.</b></h2>
@@ -622,7 +659,7 @@ export default function Home() {
       </section>
 
       {/* ── PROJECTS ── */}
-      <section id="projects" className="sec bg-off">
+      <section id="projects" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Projects & Innovation</div>
           <h2 className="h2">Practical digital work <b>beyond supply and repairs.</b></h2>
@@ -644,7 +681,7 @@ export default function Home() {
       </section>
 
       {/* ── INSTITUTIONAL ── */}
-      <section id="institutional" className="sec inst-section">
+      <section id="institutional" className="sec inst-section fade-in">
         <div className="wrap">
           <div className="inst-grid">
             <div>
@@ -700,7 +737,7 @@ export default function Home() {
       </section>
 
       {/* ── CONTACT ── */}
-      <section id="contact" className="sec bg-w">
+      <section id="contact" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="contact-grid">
             <div>
