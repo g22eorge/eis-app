@@ -45,7 +45,7 @@ export default function Home() {
   function send(e: React.FormEvent) {
     e.preventDefault();
     setFState("sending");
-    fetch("http://localhost:3001/api/contact", {
+    fetch("/.netlify/functions/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
