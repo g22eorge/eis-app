@@ -13,12 +13,12 @@ exports.handler = async (event) => {
     }
 
     const transporter = nodemailer.createTransport({
-      host: 'box.eagleinfosolutions.com',
-      port: 465,
+      host: process.env.SMTP_HOST || 'box.eagleinfosolutions.com',
+      port: parseInt(process.env.SMTP_PORT) || 465,
       secure: true,
       auth: {
-        user: 'george@eagleinfosolutions.com',
-        pass: 'xMPNvDV43XZz',
+        user: process.env.SMTP_USER || 'george@eagleinfosolutions.com',
+        pass: process.env.SMTP_PASS || 'xMPNvDV43XZz',
       },
     });
 
