@@ -22,7 +22,18 @@ const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical &
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
 const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"We deliver reliable products and services that meet client expectations, on time and without compromise." },{ title:"Integrity & Ethical Practice", body:"We conduct all operations with transparency, honesty, and full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"Our team is continuously trained and certified, held to the highest quality standards in everything we do." }];
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"https://www.eagleinfosolutions.com/assets/images/team/george.png" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"https://www.eagleinfosolutions.com/assets/images/team/rest.png" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"https://www.eagleinfosolutions.com/assets/images/team/kk.png" },{ name:"Pollar Brian", role:"Full-Stack Developer", bio:"Specialises in full-stack web development, server management, and scalable system architecture.", img:"https://www.eagleinfosolutions.com/assets/images/team/pb.jpg" }];
-const PARTNERS: { name: string; desc: string }[]   = [];
+const PARTNERS = [
+  { name:"Apple",      desc:"Authorised reseller & ACMT-certified repairs",  color:"#555" },
+  { name:"Microsoft",  desc:"Genuine software & Microsoft 365 licensing",     color:"#00a4ef" },
+  { name:"Dell",       desc:"Business laptops, desktops & workstations",      color:"#007db8" },
+  { name:"HP",         desc:"Printers, laptops & enterprise hardware",        color:"#0096d6" },
+  { name:"Lenovo",     desc:"ThinkPad, IdeaPad & server solutions",           color:"#e2231a" },
+  { name:"Adobe",      desc:"Creative Cloud & document licensing",            color:"#ff0000" },
+  { name:"Kaspersky",  desc:"Endpoint protection & cybersecurity",            color:"#006d5b" },
+  { name:"APC",        desc:"UPS systems & power infrastructure",             color:"#ed1c24" },
+  { name:"AutoCAD",    desc:"Design & engineering software",                  color:"#e51937" },
+  { name:"ArchiCAD",   desc:"BIM & architectural design solutions",           color:"#e8222a" },
+];
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Stay Close To Nature In Uganda — A verified accommodation and booking platform digitising the hospitality sector in Kasese and the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"MRMS", body:"A repair management system for device intake, diagnostics, client approvals, technician assignments, and end-to-end repair tracking with client-facing status updates.", href:"https://mrms-eight.vercel.app", live:true },{ tag:"Live", title:"Flowly", body:"Streamline your business operations with Flowly — automation, workflow management, and productivity tools.", href:"https://flowly.ug", live:true },{ tag:"Dev", title:"MaliYangu", body:"A comprehensive business management platform helping organizations streamline operations, finances, and customer relations.", href:"#contact", live:false },{ tag:"Dev", title:"BeiPoa", body:"E-commerce solutions enabling businesses to sell online with secure payments, inventory management, and order tracking.", href:"#contact", live:false },{ tag:"Dev", title:"SpanaBoy", body:"On-demand auto services connecting vehicle owners with mechanics, towing, and maintenance services across Uganda.", href:"#contact", live:false },{ tag:"Dev", title:"Smart Attendance", body:"A QR-based attendance and time management system for schools and institutions with analytics dashboards and administrative reporting.", href:"#contact", live:false },{ tag:"Dev", title:"SME Digitization", body:"Digital operations platforms for SACCOs and small businesses covering records, transactions, and communication through accessible local technology.", href:"#contact", live:false }];
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
 const INST_FEATS = [{ title:"Quotation Support", body:"We prepare accurate quotations with full product specifications and correct commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"We handle RFQ, EOI, and ITB responses along with company profiles, compliance policies, certifications, and all required procurement documentation.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"We supply, deploy, and configure devices at your location anywhere across Uganda, with full technical setup included.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"We stay accountable after delivery, providing warranty management, scheduled maintenance, and responsive technical follow-up.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
@@ -91,8 +102,15 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", fn);
+    const fn = () => {
+      setScrolled(window.scrollY > 60);
+      const el = document.querySelector('.scroll-progress') as HTMLElement;
+      if (el) {
+        const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        el.style.width = `${Math.min(pct, 100)}%`;
+      }
+    };
+    window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
@@ -115,6 +133,49 @@ export default function Home() {
     }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Count-up for about stats
+    const countEls = document.querySelectorAll('.an-val[data-target]');
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target as HTMLElement;
+        const raw = el.dataset.target || '';
+        const num = parseInt(raw);
+        if (isNaN(num)) return;
+        const suffix = raw.replace(String(num), '');
+        let start = 0;
+        const duration = 1200;
+        const step = (timestamp: number) => {
+          if (!start) start = timestamp;
+          const progress = Math.min((timestamp - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * num) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    countEls.forEach(el => countObs.observe(el));
+    return () => countObs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hero = document.querySelector('.hero') as HTMLElement;
+    const glow = document.querySelector('.hero-cursor-glow') as HTMLElement;
+    if (!hero || !glow) return;
+    const move = (e: MouseEvent) => {
+      const rect = hero.getBoundingClientRect();
+      glow.style.left = `${e.clientX - rect.left}px`;
+      glow.style.top = `${e.clientY - rect.top}px`;
+    };
+    hero.addEventListener('mousemove', move);
+    return () => hero.removeEventListener('mousemove', move);
   }, []);
 
   function send(e: React.FormEvent) {
@@ -144,7 +205,7 @@ export default function Home() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
 
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         html{width:100%;scroll-behavior:smooth}
@@ -153,6 +214,9 @@ export default function Home() {
         .skip-link{position:absolute;top:-100%;left:8px;background:var(--gold);color:var(--ink);padding:8px 16px;border-radius:0 0 8px 8px;font-size:13px;font-weight:700;text-decoration:none;z-index:9999}
         .skip-link:focus{top:0}
         @media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
+        .scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,162,39,0.4));z-index:9999;transition:width 0.1s linear;pointer-events:none}
+        .hero-cursor-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.07) 0%,transparent 70%);pointer-events:none;transform:translate(-50%,-50%);transition:opacity 0.3s;opacity:0;z-index:1}
+        .hero:hover .hero-cursor-glow{opacity:1}
 
         :root{
           --ink:#0f0f0f;
@@ -220,7 +284,7 @@ export default function Home() {
         .hero-inner{flex:1;width:100%;padding:0 var(--pad);display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:flex-end;position:relative;z-index:2}
         .hero-overline{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.85);margin-bottom:28px}
         .hero-overline-rule{width:24px;height:1px;background:var(--gold);flex-shrink:0}
-        .hero-h1{font-size:clamp(46px,5.5vw,74px);font-weight:200;line-height:1.07;letter-spacing:-0.04em;color:#fff;margin-bottom:26px}
+        .hero-h1{font-size:clamp(46px,5.5vw,74px);font-weight:400;line-height:1.07;letter-spacing:-0.02em;color:#fff;margin-bottom:26px;font-family:'DM Serif Display',Georgia,serif}
         .hero-h1 b{font-weight:800}
         .hero-h1 span{color:var(--gold)}
         .hero-body{font-size:17px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.82;margin-bottom:40px;letter-spacing:-0.005em}
@@ -238,7 +302,7 @@ export default function Home() {
         .hero-contact-item svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
         .hero-panel{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
         .hero-kpi{border:1px solid rgba(201,162,39,0.18);background:rgba(201,162,39,0.06);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-        .hero-kpi:hover{background:rgba(201,162,39,0.12);border-color:rgba(201,162,39,0.35);transform:translateX(4px);box-shadow:0 4px 20px rgba(201,162,39,0.1)}
+        .hero-kpi:hover{background:rgba(201,162,39,0.13);border-color:rgba(201,162,39,0.42);transform:translateX(4px);box-shadow:0 4px 32px rgba(201,162,39,0.22),0 0 0 1px rgba(201,162,39,0.08) inset}
         .kpi-val{font-size:26px;font-weight:200;letter-spacing:-0.04em;color:#fff;margin-bottom:2px}
         .kpi-label{font-size:11px;font-weight:500;color:rgba(255,255,255,0.65);letter-spacing:0.02em}
         .kpi-icon svg{width:22px;height:22px;stroke:rgba(201,162,39,0.3);fill:none;stroke-width:1.5}
@@ -267,7 +331,7 @@ export default function Home() {
         .bg-dark{background:var(--ink)}
         .sec-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
         .sec-rule{width:20px;height:1.5px;background:var(--gold);flex-shrink:0}
-        .h2{font-size:clamp(30px,3.8vw,50px);font-weight:200;letter-spacing:-0.03em;color:var(--ink);line-height:1.1;margin-bottom:18px}
+        .h2{font-size:clamp(30px,3.8vw,50px);font-weight:400;letter-spacing:-0.01em;color:var(--ink);line-height:1.12;margin-bottom:18px;font-family:'DM Serif Display',Georgia,serif}
         .h2 b{font-weight:800}
         .h2-w{color:#fff}
         .lead{font-size:17px;font-weight:300;color:var(--ink-3);line-height:1.8;letter-spacing:-0.005em}
@@ -341,11 +405,12 @@ export default function Home() {
         .team-footer p{font-size:15px;font-weight:400;color:var(--ink-3);margin-bottom:16px}
 
         /* ── PARTNERS ──────────────────────────────────────────────── */
-        .partners-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
-        .partner-card{border:1px solid var(--rule);border-radius:14px;padding:28px 22px;background:var(--white);transition:all 0.2s;text-align:center}
-        .partner-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,0.07)}
-        .partner-name{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-0.01em}
-        .partner-desc{font-size:12px;font-weight:400;color:var(--ink-3)}
+        .partners-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+        .partner-card{border:1px solid var(--rule);border-radius:14px;padding:24px 18px 20px;background:var(--white);transition:all 0.25s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+        .partner-card:hover{border-color:rgba(0,0,0,0.18);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+        .partner-initial{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;letter-spacing:-0.02em;flex-shrink:0}
+        .partner-name{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+        .partner-desc{font-size:11px;font-weight:400;color:var(--ink-3);line-height:1.5}
 
         /* ── PROJECTS ──────────────────────────────────────────────── */
         .projects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
@@ -437,7 +502,8 @@ export default function Home() {
         .f-done-b{font-size:14px;font-weight:400;color:var(--ink-3)}
 
         /* ── FOOTER ────────────────────────────────────────────────── */
-        .footer{background:var(--ink)}
+        .footer{background:var(--ink);position:relative;overflow:hidden}
+        .footer-watermark{position:absolute;right:-40px;bottom:-60px;width:420px;opacity:0.028;pointer-events:none;filter:invert(1);user-select:none}
         .footer-top{width:100%;padding:68px var(--pad) 52px;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:52px;border-bottom:1px solid rgba(201,162,39,0.1)}
         .f-name{font-size:16px;font-weight:700;letter-spacing:-0.02em;color:#fff;margin-bottom:10px}
         .f-desc{font-size:13px;font-weight:300;color:rgba(255,255,255,0.28);line-height:1.8;margin-bottom:20px}
@@ -546,7 +612,7 @@ export default function Home() {
 
           .supply-grid{grid-template-columns:1fr 1fr}
           .team-grid{grid-template-columns:1fr 1fr}
-          .partners-grid,.projects-grid{grid-template-columns:1fr 1fr}
+          .partners-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:1fr 1fr}
           .footer-top{grid-template-columns:1fr 1fr;gap:36px}
           .svc-layout{grid-template-columns:220px 1fr}
         }
@@ -566,7 +632,7 @@ export default function Home() {
           .svc-content{padding:32px}
           .supply-grid{grid-template-columns:1fr}
           .team-grid{grid-template-columns:1fr 1fr}
-          .partners-grid,.projects-grid{grid-template-columns:1fr 1fr}
+          .partners-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:1fr 1fr}
           .mid-grid{grid-template-columns:1fr}
           .ind-chips{grid-template-columns:1fr}
           .frow{grid-template-columns:1fr}
@@ -579,6 +645,7 @@ export default function Home() {
         }
       `}</style>
 
+      <div className="scroll-progress" style={{width:"0%"}}/>
       <a className="skip-link" href="#services">Skip to main content</a>
 
       {/* ── NAV ── */}
@@ -621,10 +688,11 @@ export default function Home() {
         <div className="hero-grid-bg"/>
         <div className="hero-glow"/>
         <div className="hero-glow-2"/>
+        <div className="hero-cursor-glow"/>
         <div className="hero-inner">
           <div>
             <div className="hero-overline"><span className="hero-overline-rule"/>Eagle Info Solutions SMC Limited · Kampala, Uganda</div>
-            <h1 className="hero-h1"><b>Delivering excellence</b><br/>in <span>IT solutions.</span></h1>
+            <h1 className="hero-h1">Delivering excellence<br/>in <span style={{fontStyle:"italic"}}>IT solutions.</span></h1>
             <p className="hero-body">Genuine Apple and Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement. Backed by 24/7 support across Uganda.</p>
             <div className="hero-actions">
               <button className="btn-primary" onClick={()=>scrollTo("contact")}>Request a Quotation</button>
@@ -784,8 +852,8 @@ export default function Home() {
               <p className="about-body">Eagle Info Solutions supplies premium Apple and Windows devices, provides ACMT-certified repairs, and delivers comprehensive ICT support across Uganda. From network setup to software licensing, we serve homes, SMEs, NGOs, and institutions.</p>
               <p className="about-body">We also handle institutional procurement and tender supply, including RFQs, compliance documentation, delivery, and after-sales support, combining in-house professionals with vetted specialists for scalable, accountable solutions.</p>
               <div className="about-nums">
-                {[["ACMT","Apple Certified"],["24/7","Support Available"],["6+","Service Lines"]].map(([v,l])=>(
-                  <div key={l} className="an"><div className="an-val">{v}</div><div className="an-label">{l}</div></div>
+                {([["ACMT","Apple Certified",null],["24/7","Support Available",null],["6+","Service Lines","6"]] as [string,string,string|null][]).map(([v,l,t])=>(
+                  <div key={l} className="an"><div className="an-val" data-target={t||undefined}>{v}</div><div className="an-label">{l}</div></div>
                 ))}
               </div>
             </div>
@@ -1123,6 +1191,7 @@ export default function Home() {
           <div className="partners-grid">
             {PARTNERS.map(p=>(
               <div key={p.name} className="partner-card">
+                <div className="partner-initial" style={{background:p.color}}>{p.name.slice(0,2).toUpperCase()}</div>
                 <div className="partner-name">{p.name}</div>
                 <div className="partner-desc">{p.desc}</div>
               </div>
@@ -1279,6 +1348,7 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer className="footer">
+        <img src="/Eagle Logo Black.png" className="footer-watermark" alt="" aria-hidden="true"/>
         <div className="footer-top">
           <div>
             <div className="f-name">Eagle Info Solutions SMC Limited</div>
