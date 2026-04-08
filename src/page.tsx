@@ -837,10 +837,11 @@ export default function Home() {
 
         /* ── PRODUCT VISUAL SHOWCASE ──────────────────────────────── */
         .products-visual{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 52px}
-        .pv-card{background:var(--ink);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:32px 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:all 0.35s;position:relative;overflow:hidden}
+        .pv-card{background:var(--ink);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px 20px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:all 0.35s;position:relative;overflow:hidden}
         .pv-card::before{content:'';position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.1),transparent 65%);pointer-events:none}
         .pv-card:hover{border-color:rgba(201,162,39,0.28);transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.35)}
-        .pv-visual{height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.55));transition:filter 0.3s;position:relative;z-index:1}
+        .pv-visual{height:120px;width:100%;max-width:180px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.55));transition:filter 0.3s;position:relative;z-index:1;flex-shrink:0;overflow:hidden}
+        .pv-visual svg{max-width:100%;max-height:120px;width:auto;height:auto}
         .pv-card:hover .pv-visual{filter:drop-shadow(0 14px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 30px rgba(201,162,39,0.12))}
         .pv-badge{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:rgba(201,162,39,0.1);border:1px solid rgba(201,162,39,0.2);border-radius:5px;padding:4px 10px;margin-bottom:10px;position:relative;z-index:1}
         .pv-label{font-size:15px;font-weight:600;color:#fff;letter-spacing:-0.02em;margin-bottom:4px;position:relative;z-index:1}
@@ -874,8 +875,9 @@ export default function Home() {
         .cat-cta-row{display:flex;align-items:center;gap:10px;padding:16px 36px 20px;border-top:1px solid var(--rule);flex-shrink:0}
         .cat-enquire{flex:1;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:14px 24px;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s}
         .cat-enquire:hover{opacity:0.85}
-        .pv-view-btn{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);background:transparent;border:1px solid rgba(201,162,39,0.35);border-radius:8px;padding:7px 16px;cursor:pointer;transition:all 0.2s;position:relative;z-index:2}
+        .pv-view-btn{margin-top:12px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;color:var(--gold);background:transparent;border:1px solid rgba(201,162,39,0.35);border-radius:7px;padding:6px 12px;cursor:pointer;transition:all 0.2s;position:relative;z-index:2;flex-shrink:0}
         .pv-view-btn:hover{background:rgba(201,162,39,0.1);border-color:var(--gold)}
+        .pv-btn-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;position:relative;z-index:2}
         @media(max-width:768px){
           .cat-header{padding:20px 20px 16px}
           .cat-tabs{padding:12px 20px 0}
@@ -938,6 +940,13 @@ export default function Home() {
           .svc-content{padding:32px}
           .supply-grid{grid-template-columns:1fr}
           .team-grid{grid-template-columns:1fr 1fr}
+          .products-visual{grid-template-columns:1fr 1fr;gap:10px}
+          .pv-card{padding:16px 12px 14px}
+          .pv-visual{height:70px;margin-bottom:12px}.pv-visual svg{max-height:70px;max-width:120px}
+          .pv-badge{padding:3px 8px;font-size:9px;margin-bottom:7px}
+          .pv-label{font-size:12px;margin-bottom:2px}.pv-sub{display:none}
+          .pv-view-btn{font-size:9px;padding:5px 8px;margin-top:8px;width:100%;box-sizing:border-box;letter-spacing:0.04em}
+          .pv-btn-row{gap:4px;margin-top:8px}.pv-btn-row .pv-view-btn{flex:1;width:auto}
           .partners-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:1fr 1fr}
           .mid-grid{grid-template-columns:1fr}
           .ind-chips{grid-template-columns:1fr}
@@ -1331,7 +1340,7 @@ export default function Home() {
               <div className="pv-badge">Windows</div>
               <div className="pv-label">Laptops & Desktops</div>
               <div className="pv-sub">Dell · HP · Lenovo · All leading brands</div>
-              <div style={{display:"flex",gap:"8px",flexWrap:"wrap",justifyContent:"center"}}>
+              <div className="pv-btn-row">
                 <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Dell",key:"dell"})}>Dell →</button>
                 <button className="pv-view-btn" onClick={()=>setCatalog({brand:"HP",key:"hp"})}>HP →</button>
                 <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Lenovo",key:"lenovo"})}>Lenovo →</button>
