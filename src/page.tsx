@@ -418,6 +418,7 @@ export default function Home() {
   const [menuOpen,   setMenuOpen]   = useState(false);
   const [form,       setForm]       = useState({ name:"", org:"", email:"", phone:"", service:"", message:"" });
   const [fState,     setFState]     = useState<"idle"|"sending"|"done">("idle");
+  const [fError,     setFError]     = useState<string|null>(null);
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
   const [catalog, setCatalog] = useState<{brand:string;key:string}|null>(null);
 
@@ -516,6 +517,7 @@ export default function Home() {
 
   function send(e: React.FormEvent) {
     e.preventDefault();
+    setFError(null);
     setFState("sending");
     fetch("/.netlify/functions/contact", {
       method: "POST",
@@ -526,7 +528,7 @@ export default function Home() {
       .then((data) => {
         if (data.error) {
           console.error("Email error:", data.error);
-          alert("Failed to send: " + data.error);
+          setFError("Something went wrong sending your message. Please try WhatsApp or email us directly at info@eagleinfosolutions.com.");
           setFState("idle");
         } else {
           setFState("done");
@@ -534,6 +536,7 @@ export default function Home() {
       })
       .catch((err) => {
         console.error("Request error:", err);
+        setFError("Could not reach the server. Please check your connection or contact us via WhatsApp.");
         setFState("idle");
       });
   }
@@ -660,7 +663,7 @@ export default function Home() {
         .sec::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.3}
         .sec:first-of-type::before{display:none}
         .sec-sm{padding:72px var(--pad)}
-        .wrap{width:100%}
+        .wrap{width:100%;max-width:1320px;margin-left:auto;margin-right:auto}
         .bg-w{background:var(--white)}
         .bg-off{background:var(--off)}
         .bg-surf{background:var(--surface)}
@@ -831,6 +834,7 @@ export default function Home() {
         .f-sub:hover::before{transform:translateX(100%)}
         .f-sub:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
         .f-sub:disabled{opacity:0.5;cursor:default;transform:none;box-shadow:none}
+        .f-error{background:#fff5f5;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;font-size:13px;color:#b91c1c;margin-bottom:14px;line-height:1.6}
         .f-done{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;gap:16px}
         .f-done-icon{width:56px;height:56px;border-radius:50%;background:var(--gold-subtle);display:flex;align-items:center;justify-content:center;color:var(--gold)}
         .f-done-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -1035,7 +1039,7 @@ export default function Home() {
       {/* ── NAV ── */}
       <header className={`nav${scrolled?" up":""}`}>
         <div className="nav-inner">
-          <a className="brand" onClick={()=>scrollTo("top")}>
+          <a className="brand" href="#top" onClick={(e)=>{e.preventDefault();scrollTo("top")}}>
             <div className="brand-mark">
               <img src="/Eagle Logo Black.png" alt="Eagle Info Solutions" />
             </div>
@@ -1046,7 +1050,7 @@ export default function Home() {
           </a>
           <nav className="nav-links">
             {["About","Services","Products","Team","Projects","Contact"].map(l=>(
-              <a key={l} onClick={()=>scrollTo(l.toLowerCase())}>{l}</a>
+              <a key={l} href={`#${l.toLowerCase()}`} onClick={(e)=>{e.preventDefault();scrollTo(l.toLowerCase())}}>{l}</a>
             ))}
           </nav>
           <div className="nav-right">
@@ -1700,21 +1704,23 @@ export default function Home() {
                   <div className="f-done-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
                   <div className="f-done-t">Inquiry received.</div>
                   <div className="f-done-b">We will respond within 24 hours. Thank you for contacting Eagle Info Solutions.</div>
+                  <button className="f-sub" style={{marginTop:"8px",maxWidth:"260px"}} onClick={()=>{setFState("idle");setForm({name:"",org:"",email:"",phone:"",service:"",message:""});}}>Send Another Message</button>
                 </div>
               ):(
                 <form onSubmit={send}>
                   <div className="form-title">Send Us a Message</div>
                   <div className="form-sub">Fill in your details and we will respond within 24 hours.</div>
+                  {fError && <div className="f-error" role="alert">{fError}</div>}
                   <div className="frow">
-                    <div className="field"><label className="f-lbl">Full Name *</label><input type="text" className="f-inp" placeholder="Your full name" autoComplete="name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/></div>
-                    <div className="field"><label className="f-lbl">Organisation</label><input type="text" className="f-inp" placeholder="Company or institution" autoComplete="organization" value={form.org} onChange={e=>setForm({...form,org:e.target.value})}/></div>
+                    <div className="field"><label className="f-lbl" htmlFor="f-name">Full Name *</label><input id="f-name" type="text" className="f-inp" placeholder="Your full name" autoComplete="name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/></div>
+                    <div className="field"><label className="f-lbl" htmlFor="f-org">Organisation</label><input id="f-org" type="text" className="f-inp" placeholder="Company or institution" autoComplete="organization" value={form.org} onChange={e=>setForm({...form,org:e.target.value})}/></div>
                   </div>
                   <div className="frow">
-                    <div className="field"><label className="f-lbl">Email Address *</label><input type="email" className="f-inp" placeholder="your@email.com" autoComplete="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div>
-                    <div className="field"><label className="f-lbl">Phone / WhatsApp</label><input type="tel" className="f-inp" placeholder="+256 …" autoComplete="tel" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
+                    <div className="field"><label className="f-lbl" htmlFor="f-email">Email Address *</label><input id="f-email" type="email" className="f-inp" placeholder="your@email.com" autoComplete="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div>
+                    <div className="field"><label className="f-lbl" htmlFor="f-phone">Phone / WhatsApp</label><input id="f-phone" type="tel" className="f-inp" placeholder="+256 …" autoComplete="tel" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
                   </div>
-                  <div className="field"><label className="f-lbl">Service Required</label>
-                    <select className="f-inp" value={form.service} onChange={e=>setForm({...form,service:e.target.value})}>
+                  <div className="field"><label className="f-lbl" htmlFor="f-service">Service Required</label>
+                    <select id="f-service" className="f-inp" value={form.service} onChange={e=>setForm({...form,service:e.target.value})}>
                       <option value="">Select a service</option>
                       <option>Device Sales (Apple & Windows)</option>
                       <option>ACMT-Certified Apple Repairs</option>
@@ -1727,7 +1733,7 @@ export default function Home() {
                       <option>Other</option>
                     </select>
                   </div>
-                  <div className="field"><label className="f-lbl">Message *</label><textarea className="f-inp" placeholder="Describe your requirement in as much detail as possible…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required/></div>
+                  <div className="field"><label className="f-lbl" htmlFor="f-message">Message *</label><textarea id="f-message" className="f-inp" placeholder="Describe your requirement in as much detail as possible…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required/></div>
                   <button type="submit" className="f-sub" disabled={fState==="sending"}>{fState==="sending"?"Sending…":"Send Message"}</button>
                 </form>
               )}
@@ -1779,7 +1785,7 @@ export default function Home() {
               <a href="tel:+256772006344" className="f-lnk">+256 772 006 344</a>
               <a href="mailto:info@eagleinfosolutions.com" className="f-lnk">Email Us</a>
               <a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer" className="f-lnk">WhatsApp</a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="f-lnk">LinkedIn</a>
+              <a href="https://www.linkedin.com/company/104326797/" target="_blank" rel="noopener noreferrer" className="f-lnk">LinkedIn</a>
               <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>
             </div>
           </div>
