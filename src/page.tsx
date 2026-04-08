@@ -211,7 +211,7 @@ export default function Home() {
         .mob-link:hover{color:var(--gold)}
 
         /* ── HERO ──────────────────────────────────────────────────── */
-        .hero{background:var(--ink);min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding-bottom:80px}
+        .hero{background:var(--ink);min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding-bottom:80px;padding-top:86px}
         .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,black 30%,transparent 100%)}
         .hero-glow{position:absolute;top:10%;right:8%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.14),transparent 68%);pointer-events:none;animation:heroGlow 8s ease-in-out infinite alternate}
         .hero-glow-2{position:absolute;bottom:-15%;left:-5%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.05),transparent 65%);pointer-events:none;animation:heroGlow2 10s ease-in-out infinite alternate}
