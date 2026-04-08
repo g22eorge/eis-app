@@ -85,6 +85,264 @@ const REVIEWER_DATA = [
   { name:"A A",               stars:5, date:"2 years ago", text:null, meta:"2 reviews · 2 photos" },
 ];
 
+/* ─── PRODUCT CATALOG ─────────────────────────────────────────────────────── */
+
+type ModelEntry = { model:string; year:string; chip:string; specs:string; badge?:string };
+type CatalogSection = { title:string; items:ModelEntry[] };
+type BrandCatalog = { accent:string; sections:CatalogSection[] };
+
+const CATALOG: Record<string,BrandCatalog> = {
+  apple:{
+    accent:"#1d1d1f",
+    sections:[
+      { title:"MacBook Air", items:[
+        { model:'MacBook Air 13"', year:"2018", chip:"Intel Core i5",        specs:"Up to 16GB RAM · Up to 512GB SSD · Retina display · Touch ID" },
+        { model:'MacBook Air 13"', year:"2019", chip:"Intel Core i5",        specs:"Up to 16GB RAM · Up to 1TB SSD · True Tone · Touch ID" },
+        { model:'MacBook Air 13"', year:"2020", chip:"Intel Core i5/i7",     specs:"Up to 16GB RAM · Up to 2TB SSD · Magic Keyboard · Touch ID" },
+        { model:'MacBook Air 13"', year:"2020", chip:"Apple M1",             specs:"Up to 16GB · Up to 2TB SSD · 18-hr battery · Fanless", badge:"M1" },
+        { model:'MacBook Air 13"', year:"2022", chip:"Apple M2",             specs:"Up to 24GB · Up to 2TB SSD · Liquid Retina · MagSafe 3", badge:"M2" },
+        { model:'MacBook Air 15"', year:"2023", chip:"Apple M2",             specs:"Up to 24GB · Up to 2TB SSD · 15.3\" Liquid Retina · MagSafe 3", badge:"M2" },
+        { model:'MacBook Air 13"', year:"2024", chip:"Apple M3",             specs:"Up to 24GB · Up to 2TB SSD · Wi-Fi 6E · Hardware ray tracing", badge:"M3" },
+        { model:'MacBook Air 15"', year:"2024", chip:"Apple M3",             specs:"Up to 24GB · Up to 2TB SSD · 15.3\" · Wi-Fi 6E", badge:"M3" },
+      ]},
+      { title:"MacBook Pro", items:[
+        { model:'MacBook Pro 13"', year:"2018", chip:"Intel Core i5/i7",     specs:"Up to 16GB · Up to 2TB · Touch Bar · True Tone" },
+        { model:'MacBook Pro 15"', year:"2018", chip:"Intel Core i7/i9",     specs:"Up to 32GB · Up to 4TB · AMD Radeon Pro · Touch Bar" },
+        { model:'MacBook Pro 13"', year:"2019", chip:"Intel Core i5",        specs:"Up to 16GB · Up to 2TB · Touch Bar · True Tone" },
+        { model:'MacBook Pro 16"', year:"2019", chip:"Intel Core i7/i9",     specs:"Up to 64GB · Up to 8TB · AMD Radeon Pro · Touch Bar" },
+        { model:'MacBook Pro 13"', year:"2020", chip:"Intel / Apple M1",     specs:"Up to 16GB · Up to 2TB · Touch Bar · Magic Keyboard", badge:"M1" },
+        { model:'MacBook Pro 14"', year:"2021", chip:"M1 Pro / M1 Max",      specs:"Up to 64GB · Up to 8TB · Mini-LED ProMotion 120Hz · MagSafe 3", badge:"M1 Pro" },
+        { model:'MacBook Pro 16"', year:"2021", chip:"M1 Pro / M1 Max",      specs:"Up to 64GB · Up to 8TB · 16.2\" Mini-LED · HDMI · SD card", badge:"M1 Max" },
+        { model:'MacBook Pro 13"', year:"2022", chip:"Apple M2",             specs:"Up to 24GB · Up to 2TB · Touch Bar · MagSafe 3", badge:"M2" },
+        { model:'MacBook Pro 14"', year:"2023", chip:"M2 Pro / M2 Max",      specs:"Up to 96GB · Up to 8TB · ProMotion 120Hz · Notch display", badge:"M2 Pro" },
+        { model:'MacBook Pro 16"', year:"2023", chip:"M2 Pro / M2 Max",      specs:"Up to 96GB · Up to 8TB · 16.2\" Liquid Retina XDR", badge:"M2 Max" },
+        { model:'MacBook Pro 14"', year:"2024", chip:"M3 / M3 Pro / M3 Max", specs:"Up to 128GB · Up to 8TB · Space Black option · Wi-Fi 6E", badge:"M3" },
+        { model:'MacBook Pro 16"', year:"2024", chip:"M3 Pro / M3 Max",      specs:"Up to 128GB · Up to 8TB · 16.2\" · HDMI 2.1 · SD card", badge:"M3 Max" },
+      ]},
+      { title:"iMac", items:[
+        { model:'iMac 21.5"', year:"2019", chip:"Intel Core i3/i5/i7",      specs:"Up to 32GB · Up to 1TB SSD · Radeon Pro 555X · 4K Retina" },
+        { model:'iMac 27"',   year:"2019", chip:"Intel Core i5/i9",         specs:"Up to 128GB · Up to 3TB Fusion · Radeon Pro 580X · 5K Retina" },
+        { model:'iMac 27"',   year:"2020", chip:"Intel Core i5/i9",         specs:"Up to 128GB · Up to 8TB SSD · Radeon Pro 5700 · Nano-texture option" },
+        { model:'iMac 24"',   year:"2021", chip:"Apple M1",                 specs:"Up to 16GB · Up to 2TB SSD · 4.5K Retina · 7 colors · Touch ID", badge:"M1" },
+        { model:'iMac 24"',   year:"2023", chip:"Apple M3",                 specs:"Up to 24GB · Up to 2TB SSD · 4.5K Retina · Wi-Fi 6E · 7 colors", badge:"M3" },
+      ]},
+      { title:"iPhone", items:[
+        { model:"iPhone XS / XS Max",       year:"2018", chip:"A12 Bionic",  specs:"5.8\" / 6.5\" Super Retina OLED · Face ID · Dual 12MP cameras" },
+        { model:"iPhone XR",                year:"2018", chip:"A12 Bionic",  specs:"6.1\" Liquid Retina · Face ID · 128/256GB · Dual SIM" },
+        { model:"iPhone 11",                year:"2019", chip:"A13 Bionic",  specs:"6.1\" · Dual 12MP cameras · Night mode · 64/128/256GB" },
+        { model:"iPhone 11 Pro / Pro Max",  year:"2019", chip:"A13 Bionic",  specs:"5.8\" / 6.5\" Super Retina XDR · Triple camera · Deep Fusion" },
+        { model:"iPhone 12 / mini",         year:"2020", chip:"A14 Bionic",  specs:"6.1\" / 5.4\" Super Retina XDR · 5G · MagSafe · OLED", badge:"5G" },
+        { model:"iPhone 12 Pro / Pro Max",  year:"2020", chip:"A14 Bionic",  specs:"6.1\" / 6.7\" · LiDAR · 5G · ProRAW · Night Portrait", badge:"5G" },
+        { model:"iPhone 13 / mini",         year:"2021", chip:"A15 Bionic",  specs:"6.1\" / 5.4\" · Cinematic mode · Photographic Styles · 5G" },
+        { model:"iPhone 13 Pro / Pro Max",  year:"2021", chip:"A15 Bionic",  specs:"6.1\" / 6.7\" · ProMotion 120Hz · Macro · ProRes video", badge:"Pro" },
+        { model:"iPhone 14 / Plus",         year:"2022", chip:"A15 Bionic",  specs:"6.1\" / 6.7\" · Crash Detection · Emergency SOS · eSIM" },
+        { model:"iPhone 14 Pro / Pro Max",  year:"2022", chip:"A16 Bionic",  specs:"6.1\" / 6.7\" · Dynamic Island · Always-On Display · 48MP", badge:"Pro" },
+        { model:"iPhone 15 / Plus",         year:"2023", chip:"A16 Bionic",  specs:"6.1\" / 6.7\" · USB-C · Dynamic Island · 48MP main" },
+        { model:"iPhone 15 Pro / Pro Max",  year:"2023", chip:"A17 Pro",     specs:"6.1\" / 6.7\" · Titanium · Action Button · USB 3 · 5× zoom", badge:"Pro" },
+        { model:"iPhone 16 / Plus",         year:"2024", chip:"A18",         specs:"6.1\" / 6.7\" · Camera Control · Apple Intelligence · USB-C", badge:"New" },
+        { model:"iPhone 16 Pro / Pro Max",  year:"2024", chip:"A18 Pro",     specs:"6.3\" / 6.9\" · Camera Control · 4K 120fps · 5× Tetraprism", badge:"New" },
+      ]},
+      { title:"iPad", items:[
+        { model:"iPad 6th Gen",               year:"2018", chip:"A10 Fusion",   specs:"9.7\" Retina · 32/128GB · Touch ID · Apple Pencil 1st gen" },
+        { model:'iPad Pro 11" / 12.9"',       year:"2018", chip:"A12X Bionic",  specs:"Face ID · USB-C · Apple Pencil 2 · Smart Keyboard Folio" },
+        { model:"iPad mini 5th Gen",          year:"2019", chip:"A12 Bionic",   specs:"7.9\" Retina · 64/256GB · Touch ID · Apple Pencil 1st gen" },
+        { model:"iPad Air 3rd Gen",           year:"2019", chip:"A12 Bionic",   specs:"10.5\" · Touch ID · Apple Pencil 1 · Smart Keyboard" },
+        { model:"iPad 7th Gen",               year:"2019", chip:"A10 Fusion",   specs:"10.2\" · Smart Connector · Apple Pencil 1 · 32/128GB" },
+        { model:'iPad Pro 11" / 12.9"',       year:"2020", chip:"A12Z Bionic",  specs:"LiDAR · Magic Keyboard support · Wi-Fi 6 · USB-C" },
+        { model:"iPad 8th Gen",               year:"2020", chip:"A12 Bionic",   specs:"10.2\" · Neural Engine · 32/128GB · Smart Connector" },
+        { model:"iPad Air 4th Gen",           year:"2020", chip:"A14 Bionic",   specs:"10.9\" · USB-C · Apple Pencil 2 · Touch ID top button" },
+        { model:'iPad Pro 11" / 12.9"',       year:"2021", chip:"Apple M1",     specs:"5G · Thunderbolt/USB 4 · Mini-LED (12.9\") · Center Stage", badge:"M1" },
+        { model:"iPad mini 6th Gen",          year:"2021", chip:"A15 Bionic",   specs:"8.3\" · USB-C · 5G · Apple Pencil 2 · Touch ID side button", badge:"5G" },
+        { model:"iPad 9th Gen",               year:"2021", chip:"A13 Bionic",   specs:"10.2\" · True Tone · 64/256GB · Apple Pencil 1 · Neural Engine" },
+        { model:"iPad Air 5th Gen",           year:"2022", chip:"Apple M1",     specs:"10.9\" · 5G · USB-C · Center Stage · M1 chip", badge:"M1" },
+        { model:"iPad 10th Gen",              year:"2022", chip:"A14 Bionic",   specs:"10.9\" · USB-C · 5G · Front landscape camera · Wi-Fi 6" },
+        { model:'iPad Pro 11" / 12.9"',       year:"2022", chip:"Apple M2",     specs:"Wi-Fi 6E · Apple Pencil hover · ProRes video · Bluetooth 5.3", badge:"M2" },
+        { model:'iPad Pro 11" / 13"',         year:"2024", chip:"Apple M4",     specs:"Ultra Retina XDR OLED · Nano-texture glass · Thinnest Apple device", badge:"M4" },
+        { model:'iPad Air 11" / 13"',         year:"2024", chip:"Apple M2",     specs:"First 13\" iPad Air · 5G · USB-C · Center Stage · Wi-Fi 6E", badge:"M2" },
+        { model:"iPad mini 7th Gen",          year:"2024", chip:"A17 Pro",      specs:"8.3\" · Apple Intelligence · Wi-Fi 6E · USB-C · Neural Engine", badge:"New" },
+      ]},
+    ],
+  },
+  hp:{
+    accent:"#0096D6",
+    sections:[
+      { title:"EliteBook", items:[
+        { model:"EliteBook 840 G5/G6",    year:"2018–19", chip:"Intel Core i5/i7 8th/10th Gen", specs:"14\" · Up to 32GB · vPro · MIL-SPEC · HP Sure View optional" },
+        { model:"EliteBook 840 G7/G8",    year:"2020–21", chip:"Intel 10th/11th Gen",           specs:"14\" · Up to 64GB · HP Sure View · 4G LTE optional · Wolf Security" },
+        { model:"EliteBook 840 G9/G10",   year:"2022–23", chip:"Intel 12th/13th Gen",           specs:"14\" · Up to 64GB · OLED option · HP Wolf Pro Security · Wi-Fi 6E", badge:"Popular" },
+        { model:"EliteBook 860 G10",      year:"2023",    chip:"Intel 13th Gen",                specs:"16\" · Up to 64GB · HP Wolf Security · OLED display option" },
+        { model:"EliteBook 850 G5/G6/G7", year:"2018–20", chip:"Intel Core i5/i7",             specs:"15.6\" · Up to 64GB · HP Sure View · Bang & Olufsen audio" },
+        { model:"EliteBook 1040 G9/G10",  year:"2022–23", chip:"Intel 12th/13th Gen vPro",     specs:"14\" · Up to 64GB · 5G option · HP Sure View · Ultra-thin" },
+      ]},
+      { title:"ProBook", items:[
+        { model:"ProBook 440 G5/G6/G7",   year:"2018–20", chip:"Intel Core i3/i5/i7",          specs:"14\" · Up to 32GB · Fingerprint reader · HP Fast Charge" },
+        { model:"ProBook 450 G6/G7",      year:"2019–20", chip:"Intel Core i3/i5/i7",          specs:"15.6\" · Up to 32GB · Numeric keypad · HP Fast Charge" },
+        { model:"ProBook 440/450 G8/G9",  year:"2021–22", chip:"Intel 11th/12th Gen",          specs:"14\"/15.6\" · Up to 32GB · Thunderbolt 4 · Fast Charge" },
+        { model:"ProBook 440/450 G10",    year:"2023",    chip:"Intel 13th Gen",               specs:"14\"/15.6\" · Up to 32GB · AI noise cancellation · Wi-Fi 6E" },
+      ]},
+      { title:"Spectre & Envy", items:[
+        { model:"Spectre x360 13/14",     year:"2021–24", chip:"Intel Evo / Core Ultra",       specs:"13.5\"/14\" OLED · 2-in-1 · Up to 32GB · HP Tilt Pen · 2TB SSD" },
+        { model:"Spectre x360 16",        year:"2023–24", chip:"Intel Core Ultra",             specs:"16\" OLED · 2-in-1 · Up to 32GB · NVIDIA RTX · 120Hz", badge:"Premium" },
+        { model:"Envy x360 13/14",        year:"2022–24", chip:"Intel/AMD Ryzen 5/7",          specs:"13.3\"/14\" · 2-in-1 · OLED option · Up to 32GB · Wi-Fi 6E" },
+        { model:"Envy x360 15/16",        year:"2022–24", chip:"Intel/AMD Ryzen 7",            specs:"15.6\"/16\" · 2-in-1 · OLED option · Up to 32GB · Fast Charge" },
+      ]},
+      { title:"ZBook Workstations", items:[
+        { model:"ZBook Firefly 14 G9/G10", year:"2022–23", chip:"Intel 12th/13th Gen vPro",    specs:"14\" · Up to 64GB · NVIDIA RTX T500 · ISV certified · MIL-SPEC" },
+        { model:"ZBook Firefly 16 G10",    year:"2023",    chip:"Intel 13th Gen",              specs:"16\" · Up to 64GB · NVIDIA RTX · OLED option · Wolf Security" },
+        { model:"ZBook Studio G9/G10",     year:"2022–23", chip:"Intel 12th/13th Gen",         specs:"16\" OLED · Up to 128GB · NVIDIA RTX 5000 Ada · Creator workstation", badge:"Workstation" },
+        { model:"ZBook Power G9/G10",      year:"2022–23", chip:"Intel 12th/13th Gen",         specs:"15.6\" · Up to 128GB · NVIDIA RTX 3000 Ada · ISV certified" },
+      ]},
+    ],
+  },
+  dell:{
+    accent:"#007DB8",
+    sections:[
+      { title:"XPS Series", items:[
+        { model:"Dell XPS 13 9310",       year:"2020–21", chip:"Intel 11th Gen Core i5/i7",    specs:"13.4\" InfinityEdge · Up to 32GB · Thunderbolt 4 · Up to 2TB SSD" },
+        { model:"Dell XPS 13 9315/9320",  year:"2022",    chip:"Intel 12th Gen",               specs:"13.4\" OLED option · Up to 32GB · 60W USB-C · Wi-Fi 6E", badge:"Popular" },
+        { model:"Dell XPS 13 9340",       year:"2024",    chip:"Intel Core Ultra",             specs:"13.4\" · Up to 64GB · Thunderbolt 4 · AI-Enhanced · OLED option", badge:"New" },
+        { model:"Dell XPS 15 9510/9520",  year:"2021–22", chip:"Intel 11th/12th Gen",          specs:"15.6\" OLED · Up to 64GB · NVIDIA RTX 3050 Ti · SD card reader" },
+        { model:"Dell XPS 15 9530",       year:"2023",    chip:"Intel 13th Gen",               specs:"15.6\" · Up to 64GB · NVIDIA RTX 4070 · OLED 3.5K · Wi-Fi 6E" },
+        { model:"Dell XPS 17 9710/9720",  year:"2021–22", chip:"Intel 11th/12th Gen",          specs:"17.3\" · Up to 64GB · NVIDIA RTX 3060 · SD card · Thunderbolt 4" },
+        { model:"Dell XPS 17 9730",       year:"2023",    chip:"Intel 13th Gen",               specs:"17.3\" OLED option · Up to 64GB · NVIDIA RTX 4080 · Wi-Fi 6E" },
+      ]},
+      { title:"Latitude Business", items:[
+        { model:"Latitude 5420/5520",     year:"2021",    chip:"Intel 11th Gen Core i5/i7",    specs:"14\"/15.6\" · Up to 32GB · vPro option · 4G LTE · Thunderbolt 4" },
+        { model:"Latitude 5430/5530",     year:"2022",    chip:"Intel 12th Gen",               specs:"14\"/15.6\" · Up to 32GB · Wi-Fi 6E · Thunderbolt 4 · LTE optional" },
+        { model:"Latitude 5440/5540",     year:"2023",    chip:"Intel 13th Gen",               specs:"14\"/15.6\" · Up to 64GB · AI Ready · Wi-Fi 6E · MIL-SPEC 810H", badge:"Popular" },
+        { model:"Latitude 7420/7520",     year:"2021",    chip:"Intel 11th Gen vPro",          specs:"14\"/15.6\" · Up to 32GB · Carbon fiber · 4G LTE · Thunderbolt 4" },
+        { model:"Latitude 7440/7540",     year:"2023",    chip:"Intel 13th Gen vPro",          specs:"14\"/15.6\" · Up to 64GB · AI · Dell SafeScreen · Thunderbolt 4" },
+        { model:"Latitude 9420/9520",     year:"2021–22", chip:"Intel 11th/12th Gen vPro",     specs:"14\"/15\" 2-in-1 · Up to 32GB · 5G option · Carbon fiber · Premium" },
+      ]},
+      { title:"Inspiron & Vostro", items:[
+        { model:"Inspiron 14 5420",       year:"2022–24", chip:"Intel 12th/13th Gen",          specs:"14\" · Up to 32GB · 2.8K display option · Intel Arc graphics" },
+        { model:"Inspiron 16 Plus 7620",  year:"2022–24", chip:"Intel 12th/13th Gen",          specs:"16\" · Up to 32GB · NVIDIA RTX 3060 · QHD+ display" },
+        { model:"Vostro 3420/3520",       year:"2022–24", chip:"Intel 12th/13th Gen",          specs:"14\"/15.6\" · Up to 32GB · Business class · HD webcam · Fast Charge" },
+        { model:"Vostro 5620/5625",       year:"2022–23", chip:"Intel/AMD Ryzen",              specs:"16\" · Up to 32GB · Slim design · FHD+ display · Fast Charge" },
+      ]},
+      { title:"Precision Workstations", items:[
+        { model:"Precision 3580/3581",    year:"2023",    chip:"Intel 13th Gen",               specs:"15.6\" · Up to 64GB · NVIDIA RTX A1000 · ISV certified · vPro", badge:"Workstation" },
+        { model:"Precision 5580/5590",    year:"2023–24", chip:"Intel 13th/Core Ultra Gen",    specs:"15.6\" OLED · Up to 128GB · NVIDIA RTX 5000 Ada · Thunderbolt 4" },
+        { model:"Precision 7680/7780",    year:"2023",    chip:"Intel 13th Gen HX",            specs:"16\"/17.3\" · Up to 128GB · NVIDIA RTX 5000 Ada · Dual storage", badge:"Workstation" },
+      ]},
+    ],
+  },
+  lenovo:{
+    accent:"#E60012",
+    sections:[
+      { title:"ThinkPad X1 Series", items:[
+        { model:"ThinkPad X1 Carbon Gen 6/7", year:"2018–19", chip:"Intel 8th/10th Gen",      specs:"14\" · Up to 16GB · MIL-SPEC 12 standards · LTE option · IPS" },
+        { model:"ThinkPad X1 Carbon Gen 8/9", year:"2020–21", chip:"Intel 10th/11th Gen",     specs:"14\" · Up to 32GB · Wi-Fi 6 · Thunderbolt 4 · 65W USB-C" },
+        { model:"ThinkPad X1 Carbon Gen 10",  year:"2022",    chip:"Intel 12th Gen vPro",     specs:"14\" · Up to 64GB · Wi-Fi 6E · OLED option · 5G optional", badge:"Popular" },
+        { model:"ThinkPad X1 Carbon Gen 11",  year:"2023",    chip:"Intel 13th Gen vPro",     specs:"14\" · Up to 64GB · AI-Ready · OLED 2.8K · Thunderbolt 4", badge:"Popular" },
+        { model:"ThinkPad X1 Carbon Gen 12",  year:"2024",    chip:"Intel Core Ultra vPro",   specs:"14\" · Up to 64GB · AI features · Wi-Fi 7 · OLED 2.8K", badge:"New" },
+        { model:"ThinkPad X1 Yoga Gen 6–9",   year:"2021–24", chip:"Intel 11th–Core Ultra",   specs:"14\" 2-in-1 · OLED option · Up to 32GB · Integrated stylus" },
+      ]},
+      { title:"ThinkPad T Series", items:[
+        { model:"ThinkPad T14 Gen 1/2",   year:"2020–21", chip:"Intel/AMD Ryzen Pro",         specs:"14\" · Up to 32GB · LTE option · Thunderbolt 4 · MIL-SPEC" },
+        { model:"ThinkPad T14s Gen 1/2",  year:"2020–21", chip:"Intel/AMD Ryzen Pro",         specs:"14\" Slim · Up to 32GB · Wi-Fi 6 · Fingerprint · Thunderbolt 4" },
+        { model:"ThinkPad T14 Gen 3/4/5", year:"2022–24", chip:"Intel 12th/13th/Core Ultra", specs:"14\" · Up to 64GB · Wi-Fi 6E · OLED option · AI Ready", badge:"Popular" },
+        { model:"ThinkPad T16 Gen 1/2",   year:"2022–23", chip:"Intel 12th/13th Gen",        specs:"16\" · Up to 64GB · IPS · 165W USB-C charging · LTE optional" },
+        { model:"ThinkPad T16 Gen 3",     year:"2024",    chip:"Intel Core Ultra",           specs:"16\" · Up to 64GB · AI features · Wi-Fi 6E · OLED option", badge:"New" },
+      ]},
+      { title:"ThinkPad L & E Series", items:[
+        { model:"ThinkPad L14 / L15 Gen 1/2", year:"2020–21", chip:"Intel/AMD",              specs:"14\"/15.6\" · Up to 32GB · LTE option · MIL-SPEC · Business" },
+        { model:"ThinkPad L14 / L15 Gen 3/4", year:"2022–23", chip:"Intel 12th/13th Gen",   specs:"14\"/15.6\" · Up to 32GB · Wi-Fi 6E · Fast Charge · Numeric pad" },
+        { model:"ThinkPad E14 / E15 Gen 2–5", year:"2020–23", chip:"Intel/AMD Ryzen",       specs:"14\"/15.6\" · Up to 40GB · Business · FHD IPS · Fast Charge" },
+      ]},
+      { title:"IdeaPad & Legion", items:[
+        { model:"IdeaPad 5 / Slim 5",     year:"2021–24", chip:"Intel/AMD Ryzen 5/7",        specs:"14\"/16\" · Up to 32GB · OLED option · Wi-Fi 6 · Backlit KB" },
+        { model:"IdeaPad Pro 5",          year:"2023–24", chip:"Intel Core Ultra/AMD",       specs:"14\"/16\" · Up to 32GB · OLED 2.8K · 120Hz · AI features", badge:"Premium" },
+        { model:"Legion 5 / 5i Gen 6–9",  year:"2021–24", chip:"Intel/AMD + NVIDIA RTX",    specs:"15.6\"/16\" · Up to 32GB · RTX 3060–4070 · 165Hz display", badge:"Gaming" },
+        { model:"Legion 7 / 7i Gen 7–9",  year:"2022–24", chip:"Intel/AMD + NVIDIA RTX",    specs:"16\" · Up to 64GB · RTX 4080/4090 · 240Hz · Vapor chamber", badge:"Gaming" },
+        { model:"Legion Pro 5/7",         year:"2023–24", chip:"Intel Core HX + NVIDIA RTX", specs:"16\" · Up to 64GB · RTX 4080 · 240Hz MiniLED · PCIe 5.0", badge:"Gaming" },
+      ]},
+    ],
+  },
+};
+
+/* ─── CATALOG OVERLAY COMPONENT ──────────────────────────────────────────── */
+
+function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}; onClose:()=>void }) {
+  const data = CATALOG[catalog.key];
+  const [tab, setTab] = useState(0);
+
+  useEffect(()=>{
+    const esc = (e:KeyboardEvent) => { if(e.key==="Escape") onClose(); };
+    document.addEventListener("keydown",esc);
+    document.body.style.overflow="hidden";
+    return ()=>{ document.removeEventListener("keydown",esc); document.body.style.overflow=""; };
+  },[onClose]);
+
+  const section = data.sections[tab];
+
+  const scrollToContact = () => {
+    onClose();
+    setTimeout(()=>{
+      const el = document.getElementById("contact");
+      if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    }, 300);
+  };
+
+  const brandLogos: Record<string, React.ReactNode> = {
+    apple: <svg viewBox="0 0 24 24" height="26" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>,
+    hp:    <svg viewBox="0 0 24 24" height="26" fill="#0096D6"><path d="M12.0069 24h-.3572l2.459-6.7453h3.3796c.5907 0 1.2364-.4533 1.4424-1.0166l2.6652-7.3085c.4396-1.1952-.2473-2.1706-1.525-2.1706h-4.6983l-3.929 10.798-2.2255 6.127C3.929 22.434 0 17.6806 0 12.007 0 6.498 3.7092 1.8546 8.7647.4396L6.4705 6.759 2.6514 17.2547h2.5415L8.4488 8.339h1.9095l-3.2558 8.9158H9.644l3.0223-8.3251c.4396-1.1952-.2473-2.1706-1.525-2.1706h-2.143l2.459-6.7453C11.636 0 11.8145 0 11.9931 0 18.6285 0 24 5.3715 24 12.007c.0137 6.6216-5.3578 11.993-11.9931 11.993zM19.2742 8.325h-1.9096l-2.6789 7.336h1.9096l2.6789-7.336z"/></svg>,
+    dell:  <svg viewBox="0 0 24 24" height="26" fill="#007DB8"><path d="M17.963 14.6V9.324h1.222v4.204h2.14v1.07h-3.362zm-9.784-3.288l2.98-2.292c.281.228.56.458.841.687l-2.827 2.14.611.535 2.827-2.216c.281.228.56.458.841.688a295.83 295.83 0 0 1-2.827 2.216l.61.536 2.83-2.295-.001-1.986h1.223v4.204h2.216v1.07h-3.362v-1.987c-.995.763-1.987 1.529-2.981 2.292l-2.981-2.292c-.144.729-.653 1.36-1.312 1.694-.285.147-.597.24-.915.276-.183.022-.367.017-.551.017H3.516V9.325H5.69a2.544 2.544 0 0 1 1.563.557c.454.36.778.872.927 1.43m-3.516-.917v3.21l.953-.001a1.377 1.377 0 0 0 1.036-.523 1.74 1.74 0 0 0 .182-1.889 1.494 1.494 0 0 0-.976-.766c-.166-.04-.338-.03-.507-.032h-.688zM11.82 0h.337a11.94 11.94 0 0 1 5.405 1.373 12.101 12.101 0 0 1 4.126 3.557A11.93 11.93 0 0 1 24 11.82v.36a11.963 11.963 0 0 1-3.236 8.033A11.967 11.967 0 0 1 12.182 24h-.361a11.993 11.993 0 0 1-4.145-.806 12.04 12.04 0 0 1-4.274-2.836A12.057 12.057 0 0 1 .576 15.67 12.006 12.006 0 0 1 0 12.181v-.361a11.924 11.924 0 0 1 1.992-6.396 12.211 12.211 0 0 1 4.71-4.172A11.875 11.875 0 0 1 11.82 0m-.153 1.23a10.724 10.724 0 0 0-6.43 2.375 10.78 10.78 0 0 0-3.319 4.573 10.858 10.858 0 0 0 .193 8.12 10.788 10.788 0 0 0 3.546 4.421 10.698 10.698 0 0 0 4.786 1.946c1.456.209 2.955.124 4.376-.26a10.756 10.756 0 0 0 5.075-3.062 10.742 10.742 0 0 0 2.686-5.28 10.915 10.915 0 0 0-.122-4.682 10.77 10.77 0 0 0-7.098-7.626 10.78 10.78 0 0 0-3.693-.525z"/></svg>,
+    lenovo:<svg viewBox="0 0 24 24" height="22" fill="#E60012"><path d="M21.044 12.288c0 .5-.343.867-.815.867-.464 0-.827-.38-.827-.867 0-.51.343-.868.815-.868.464 0 .827.381.827.868zm-14.305-.92a.787.787 0 0 0-.651.307.991.991 0 0 0-.172.738l1.479-.614a.708.708 0 0 0-.656-.43zm6.963.052c-.472 0-.816.358-.816.868 0 .486.364.867.828.867.472 0 .815-.368.815-.867 0-.487-.363-.868-.827-.868zM24 7.997v8.006H0V7.997h24zM5.01 13.05H3.088V9.825H2.23v4.003h2.78v-.777zm1.137-.094l2.163-.897a1.667 1.667 0 0 0-.37-.86c-.284-.33-.704-.505-1.216-.505-.931 0-1.633.686-1.633 1.593 0 .93.704 1.593 1.726 1.593.572 0 1.158-.272 1.432-.589l-.535-.411c-.357.264-.56.326-.885.326-.292 0-.52-.09-.682-.25zm5.57-1.039c0-.709-.507-1.223-1.252-1.223a1.28 1.28 0 0 0-1.005.494v-.442h-.846v3.081h.846v-1.753c0-.316.245-.651.698-.651.35 0 .712.243.712.651v1.753h.847v-1.91zm3.647.37c0-.904-.725-1.593-1.65-1.593-.933 0-1.663.7-1.663 1.593 0 .903.726 1.592 1.651 1.592.932 0 1.662-.7 1.662-1.592zm2.066 1.54l1.268-3.081h-.967l-.765 2.099-.765-2.1h-.966l1.268 3.081h.927zm4.449-1.54c0-.904-.725-1.593-1.65-1.593-.932 0-1.662.7-1.662 1.593 0 .903.725 1.592 1.65 1.592.932 0 1.662-.7 1.662-1.592z"/></svg>,
+  };
+
+  return (
+    <div className="cat-overlay" onClick={(e)=>{ if(e.target===e.currentTarget) onClose(); }}>
+      <div className="cat-sheet">
+        {/* Header */}
+        <div className="cat-header">
+          <div className="cat-brand-dot" style={{background:`${data.accent}12`,border:`1px solid ${data.accent}22`}}>
+            {brandLogos[catalog.key]}
+          </div>
+          <div className="cat-title">
+            <h3>{catalog.brand} Product Catalogue</h3>
+            <p>{data.sections.reduce((a,s)=>a+s.items.length,0)} models available · 2018 to latest</p>
+          </div>
+          <button className="cat-close" onClick={onClose} aria-label="Close">×</button>
+        </div>
+
+        {/* Category tabs */}
+        <div className="cat-tabs">
+          {data.sections.map((s,i)=>(
+            <button key={s.title} className={`cat-tab${tab===i?" active":""}`} onClick={()=>setTab(i)}>{s.title}</button>
+          ))}
+        </div>
+
+        {/* Model grid */}
+        <div className="cat-body">
+          {section.items.map((item,i)=>(
+            <div key={i} className="cat-card">
+              <div className="cat-card-top">
+                <div>
+                  <div className="cat-model">
+                    {item.model}
+                    {item.badge && <span className="cat-badge">{item.badge}</span>}
+                  </div>
+                  <div className="cat-chip">{item.chip}</div>
+                </div>
+                <span className="cat-year">{item.year}</span>
+              </div>
+              <div className="cat-specs">{item.specs}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer CTA */}
+        <div className="cat-cta-row">
+          <button className="cat-enquire" onClick={scrollToContact}>
+            Enquire about {catalog.brand} products →
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── PAGE ────────────────────────────────────────────────────────────────── */
 
 export default function Home() {
@@ -94,6 +352,7 @@ export default function Home() {
   const [form,       setForm]       = useState({ name:"", org:"", email:"", phone:"", service:"", message:"" });
   const [fState,     setFState]     = useState<"idle"|"sending"|"done">("idle");
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
+  const [catalog, setCatalog] = useState<{brand:string;key:string}|null>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -587,6 +846,43 @@ export default function Home() {
         .pv-label{font-size:15px;font-weight:600;color:#fff;letter-spacing:-0.02em;margin-bottom:4px;position:relative;z-index:1}
         .pv-sub{font-size:12px;font-weight:400;color:rgba(255,255,255,0.32);position:relative;z-index:1;line-height:1.6}
 
+        /* ── PRODUCT CATALOG OVERLAY ──────────────────────────────── */
+        .cat-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:catFadeIn 0.25s ease}
+        @keyframes catFadeIn{from{opacity:0}to{opacity:1}}
+        .cat-sheet{background:#fff;border-radius:28px 28px 0 0;width:100%;max-height:90vh;display:flex;flex-direction:column;animation:catSlideUp 0.35s cubic-bezier(0.34,1.08,0.64,1)}
+        @keyframes catSlideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+        .cat-header{display:flex;align-items:center;gap:16px;padding:28px 36px 20px;border-bottom:1px solid var(--rule);flex-shrink:0}
+        .cat-brand-dot{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .cat-title{flex:1}
+        .cat-title h3{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;margin:0 0 2px}
+        .cat-title p{font-size:13px;color:var(--ink-4);margin:0;font-weight:400}
+        .cat-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:18px;color:var(--ink-3);transition:all 0.15s}
+        .cat-close:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+        .cat-tabs{display:flex;gap:6px;padding:16px 36px 0;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+        .cat-tabs::-webkit-scrollbar{display:none}
+        .cat-tab{font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:7px 16px;border-radius:20px;border:1px solid var(--rule);background:transparent;color:var(--ink-4);cursor:pointer;white-space:nowrap;transition:all 0.15s;flex-shrink:0}
+        .cat-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+        .cat-body{flex:1;overflow-y:auto;padding:24px 36px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-content:start}
+        .cat-card{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s,box-shadow 0.2s;background:#fff}
+        .cat-card:hover{border-color:rgba(201,162,39,0.4);box-shadow:0 4px 24px rgba(0,0,0,0.08)}
+        .cat-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+        .cat-model{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.3}
+        .cat-year{font-size:11px;font-weight:600;color:var(--ink-4);background:var(--bg);border-radius:5px;padding:3px 8px;white-space:nowrap;flex-shrink:0}
+        .cat-chip{font-size:12px;font-weight:600;color:var(--ink-3);margin-top:2px}
+        .cat-specs{font-size:12px;color:var(--ink-4);line-height:1.7;border-top:1px solid var(--rule);padding-top:8px;margin-top:2px}
+        .cat-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--gold-subtle);color:var(--gold-dark,#8a6b00);border:1px solid rgba(201,162,39,0.25);margin-left:6px;vertical-align:middle}
+        .cat-cta-row{display:flex;align-items:center;gap:10px;padding:16px 36px 20px;border-top:1px solid var(--rule);flex-shrink:0}
+        .cat-enquire{flex:1;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:14px 24px;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s}
+        .cat-enquire:hover{opacity:0.85}
+        .pv-view-btn{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);background:transparent;border:1px solid rgba(201,162,39,0.35);border-radius:8px;padding:7px 16px;cursor:pointer;transition:all 0.2s;position:relative;z-index:2}
+        .pv-view-btn:hover{background:rgba(201,162,39,0.1);border-color:var(--gold)}
+        @media(max-width:768px){
+          .cat-header{padding:20px 20px 16px}
+          .cat-tabs{padding:12px 20px 0}
+          .cat-body{padding:16px 20px 32px;grid-template-columns:1fr}
+          .cat-cta-row{padding:12px 20px}
+        }
+
         /* ── REVIEWER PILL / EXPAND ───────────────────────────────── */
         .reviewer-pill{font-size:12px;font-weight:500;color:var(--ink-3);background:var(--white);border:1px solid var(--rule);border-radius:20px;padding:5px 14px;text-decoration:none;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
         .reviewer-pill:hover,.reviewer-pill.active{border-color:var(--gold);color:var(--ink);background:var(--white)}
@@ -946,6 +1242,7 @@ export default function Home() {
               <div className="pv-badge">Apple</div>
               <div className="pv-label">MacBook Pro & Air</div>
               <div className="pv-sub">M-series chips · New & Certified Refurbished</div>
+              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all models →</button>
             </div>
 
             {/* iPhone */}
@@ -974,6 +1271,7 @@ export default function Home() {
               <div className="pv-badge">Apple</div>
               <div className="pv-label">iPhone & Accessories</div>
               <div className="pv-sub">Latest models · Genuine sealed stock</div>
+              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all models →</button>
             </div>
 
             {/* iPad */}
@@ -1005,6 +1303,7 @@ export default function Home() {
               <div className="pv-badge">Apple</div>
               <div className="pv-label">iPad & Tablets</div>
               <div className="pv-sub">iPad Air · iPad Pro · All storage configs</div>
+              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all models →</button>
             </div>
 
             {/* Windows Laptop */}
@@ -1032,6 +1331,11 @@ export default function Home() {
               <div className="pv-badge">Windows</div>
               <div className="pv-label">Laptops & Desktops</div>
               <div className="pv-sub">Dell · HP · Lenovo · All leading brands</div>
+              <div style={{display:"flex",gap:"8px",flexWrap:"wrap",justifyContent:"center"}}>
+                <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Dell",key:"dell"})}>Dell →</button>
+                <button className="pv-view-btn" onClick={()=>setCatalog({brand:"HP",key:"hp"})}>HP →</button>
+                <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Lenovo",key:"lenovo"})}>Lenovo →</button>
+              </div>
             </div>
           </div>
 
@@ -1355,6 +1659,9 @@ export default function Home() {
       </section>
 
       </main>
+
+      {/* ── PRODUCT CATALOG OVERLAY ── */}
+      {catalog && <CatalogOverlay catalog={catalog} onClose={()=>setCatalog(null)}/>}
 
       {/* ── FOOTER ── */}
       <footer className="footer">
