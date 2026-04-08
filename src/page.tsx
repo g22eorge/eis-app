@@ -451,10 +451,10 @@ export default function Home() {
         .svc-icon-wrap svg{width:24px;height:24px}
 
         /* ── HERO SHOWCASE ──────────────────────────────────────────── */
-        .hero-showcase{position:relative;margin-bottom:14px;padding:10px 8px 16px}
+        .hero-showcase{position:relative;margin-bottom:14px;padding:10px 8px 16px;width:fit-content;align-self:center}
         .showcase-macbook{display:block;filter:drop-shadow(0 24px 48px rgba(0,0,0,0.75)) drop-shadow(0 0 60px rgba(201,162,39,0.1));transform:perspective(1100px) rotateY(-9deg) rotateX(2deg);transition:transform 0.9s ease}
         .hero-panel:hover .showcase-macbook{transform:perspective(1100px) rotateY(-4deg) rotateX(0.5deg)}
-        .showcase-iphone{position:absolute;bottom:-6px;right:-8px;filter:drop-shadow(0 10px 24px rgba(0,0,0,0.65));transform:perspective(700px) rotateY(-6deg) rotateX(1deg);transition:transform 0.9s ease}
+        .showcase-iphone{position:absolute;bottom:-6px;right:-8px;filter:drop-shadow(0 0 0 1px rgba(255,255,255,0.08)) drop-shadow(0 12px 28px rgba(0,0,0,0.9)) drop-shadow(0 0 24px rgba(201,162,39,0.12));transform:perspective(700px) rotateY(-6deg) rotateX(1deg);transition:transform 0.9s ease}
         .hero-panel:hover .showcase-iphone{transform:perspective(700px) rotateY(-2deg) rotateX(0deg)}
         .showcase-badge{position:absolute;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:0.05em;border-radius:9px;padding:7px 13px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);white-space:nowrap;z-index:2}
         .badge-acmt{top:-2px;left:-2px;background:rgba(201,162,39,0.13);border:1px solid rgba(201,162,39,0.32);color:var(--gold);animation:badgeFloat 4s ease-in-out infinite}
