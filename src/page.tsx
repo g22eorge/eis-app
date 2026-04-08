@@ -9,23 +9,23 @@ function scrollTo(id: string) {
 /* ─── DATA ────────────────────────────────────────────────────────────────── */
 
 const SERVICES = [
-  { num:"01", short:"Device Sales",  title:"Device Sales — Apple & Windows",      tag:"Supply",          body:"Brand-new and certified-refurbished Apple and Windows devices with full warranty. MacBooks, iMacs, Windows laptops and desktops — sourced, delivered, and configured." },
-  { num:"02", short:"Apple Repairs", title:"ACMT-Certified Apple Repairs",         tag:"Certified",       body:"Repairs by ACMT-Certified Technicians — factory-level expertise for screen replacements, logic board repairs, data recovery, and full diagnostics." },
-  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"24/7 Support",    body:"System setup, troubleshooting, preventive maintenance, and ongoing technical advisory for offices and institutions — with 24/7 support." },
-  { num:"04", short:"Networking",    title:"Network & ICT Infrastructure",         tag:"Infrastructure",  body:"LAN, Wi-Fi, structured cabling, and full ICT infrastructure designed, supplied, and deployed for offices, schools, hotels, and institutions across Uganda." },
-  { num:"05", short:"Power",         title:"Power & Backup Solutions",             tag:"Power",           body:"UPS systems, surge protectors, and backup power solutions — protecting your devices and operations from Uganda's power instability." },
-  { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"Genuine licensed software for professionals and organisations — Adobe Creative Suite, Microsoft 365, Windows OS, antivirus, and productivity tools." },
+  { num:"01", short:"Device Sales",  title:"Device Sales — Apple & Windows",      tag:"Supply",          body:"We supply brand-new and certified-refurbished Apple and Windows devices with full warranty. MacBooks, iMacs, Windows laptops and desktops, sourced, delivered, and configured for you." },
+  { num:"02", short:"Apple Repairs", title:"ACMT-Certified Apple Repairs",         tag:"Certified",       body:"Our technicians are ACMT-certified, giving you factory-level expertise for screen replacements, logic board repairs, data recovery, and full device diagnostics." },
+  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"24/7 Support",    body:"From system setup to ongoing technical advisory, we keep offices and institutions running smoothly with 24/7 support and scheduled maintenance." },
+  { num:"04", short:"Networking",    title:"Network & ICT Infrastructure",         tag:"Infrastructure",  body:"We design, supply, and deploy LAN, Wi-Fi, structured cabling, and full ICT infrastructure for offices, schools, hotels, and institutions across Uganda." },
+  { num:"05", short:"Power",         title:"Power & Backup Solutions",             tag:"Power",           body:"We supply and install UPS systems, surge protectors, and backup power solutions to protect your devices and keep operations running despite power instability." },
+  { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"We supply genuine, licensed software for professionals and organisations including Adobe Creative Suite, Microsoft 365, Windows OS, antivirus, and productivity tools." },
 ];
 
 const PRODUCTS   = ["Laptops & Desktops","Apple Products","Tablets & iPads","Networking Equipment","Office Equipment","Power Solutions","Genuine Software Licenses","ICT Accessories"];
 const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical & financial proposal preparation","Company profiles, policies & certifications","Timely delivery, installation & after-sales support"];
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
-const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"Reliable products and services that consistently meet client expectations — delivered on time, every time." },{ title:"Integrity & Ethical Practice", body:"All operations conducted with transparency and ethical standards, in full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"A competent workforce continuously trained, certified, and held to defined quality standards." }];
+const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"We deliver reliable products and services that meet client expectations, on time and without compromise." },{ title:"Integrity & Ethical Practice", body:"We conduct all operations with transparency, honesty, and full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"Our team is continuously trained and certified, held to the highest quality standards in everything we do." }];
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"https://www.eagleinfosolutions.com/assets/images/team/george.png" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"https://www.eagleinfosolutions.com/assets/images/team/rest.png" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"https://www.eagleinfosolutions.com/assets/images/team/kk.png" },{ name:"Pollar Brian", role:"Full-Stack Developer", bio:"Specialises in full-stack web development, server management, and scalable system architecture.", img:"https://www.eagleinfosolutions.com/assets/images/team/pb.jpg" }];
 const PARTNERS: { name: string; desc: string }[]   = [];
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Stay Close To Nature In Uganda — A verified accommodation and booking platform digitising the hospitality sector in Kasese and the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"MRMS", body:"A repair management system for device intake, diagnostics, client approvals, technician assignments, and end-to-end repair tracking with client-facing status updates.", href:"https://mrms-eight.vercel.app", live:true },{ tag:"Live", title:"Flowly", body:"Streamline your business operations with Flowly — automation, workflow management, and productivity tools.", href:"https://flowly.ug", live:true },{ tag:"Dev", title:"MaliYangu", body:"A comprehensive business management platform helping organizations streamline operations, finances, and customer relations.", href:"#contact", live:false },{ tag:"Dev", title:"BeiPoa", body:"E-commerce solutions enabling businesses to sell online with secure payments, inventory management, and order tracking.", href:"#contact", live:false },{ tag:"Dev", title:"SpanaBoy", body:"On-demand auto services connecting vehicle owners with mechanics, towing, and maintenance services across Uganda.", href:"#contact", live:false },{ tag:"Dev", title:"Smart Attendance", body:"A QR-based attendance and time management system for schools and institutions with analytics dashboards and administrative reporting.", href:"#contact", live:false },{ tag:"Dev", title:"SME Digitization", body:"Digital operations platforms for SACCOs and small businesses covering records, transactions, and communication through accessible local technology.", href:"#contact", live:false }];
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
-const INST_FEATS = [{ title:"Quotation Support", body:"Accurate quotations with product specs and correct commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"RFQ/EOI/ITB support — company profiles, compliance policies, certifications, and full procurement documentation.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Supply, deployment, device configuration, and technical setup at your location anywhere across Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive follow-up — accountable long after delivery.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
+const INST_FEATS = [{ title:"Quotation Support", body:"We prepare accurate quotations with full product specifications and correct commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"We handle RFQ, EOI, and ITB responses along with company profiles, compliance policies, certifications, and all required procurement documentation.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"We supply, deploy, and configure devices at your location anywhere across Uganda, with full technical setup included.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"We stay accountable after delivery, providing warranty management, scheduled maintenance, and responsive technical follow-up.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
 
 const SVC_ICONS = [
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
@@ -180,7 +180,7 @@ export default function Home() {
         .nav.up .hamburger span{background:var(--ink)}
         .nav-inner{width:100%;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:40px}
         .brand{display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none;flex-shrink:0}
-        .brand-mark{width:40px;height:40px;background:var(--ink);border-radius:9px;display:flex;align-items:center;justify-content-center;overflow:hidden}
+        .brand-mark{width:40px;height:40px;background:var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
         .nav:not(.up) .brand-mark{background:transparent}
         .brand-mark img{width:32px;height:32px;object-fit:contain;filter:invert(1)}
         .brand-name{font-size:15px;font-weight:700;letter-spacing:-0.02em;line-height:1.15}
@@ -625,7 +625,7 @@ export default function Home() {
           <div>
             <div className="hero-overline"><span className="hero-overline-rule"/>Eagle Info Solutions SMC Limited · Kampala, Uganda</div>
             <h1 className="hero-h1"><b>Delivering excellence</b><br/>in <span>IT solutions.</span></h1>
-            <p className="hero-body">Genuine Apple &amp; Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement — backed by 24/7 support across Uganda.</p>
+            <p className="hero-body">Genuine Apple and Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement. Backed by 24/7 support across Uganda.</p>
             <div className="hero-actions">
               <button className="btn-primary" onClick={()=>scrollTo("contact")}>Request a Quotation</button>
               <button className="btn-ghost"   onClick={()=>scrollTo("services")}>Our Services</button>
@@ -781,8 +781,8 @@ export default function Home() {
             <div>
               <div className="sec-label"><span className="sec-rule"/>About Us</div>
               <h2 className="h2">A leading ICT & device solutions company <b>dedicated to Uganda.</b></h2>
-              <p className="about-body">Eagle Info Solutions supplies premium Apple and Windows devices, provides ACMT-certified repairs, and delivers comprehensive ICT support across Uganda — from network setup to software licensing — serving homes, SMEs, NGOs, and institutions.</p>
-              <p className="about-body">We also handle institutional procurement and tender supply — RFQs, compliance documentation, delivery, and after-sales — combining in-house professionals with vetted specialists for scalable, accountable solutions.</p>
+              <p className="about-body">Eagle Info Solutions supplies premium Apple and Windows devices, provides ACMT-certified repairs, and delivers comprehensive ICT support across Uganda. From network setup to software licensing, we serve homes, SMEs, NGOs, and institutions.</p>
+              <p className="about-body">We also handle institutional procurement and tender supply, including RFQs, compliance documentation, delivery, and after-sales support, combining in-house professionals with vetted specialists for scalable, accountable solutions.</p>
               <div className="about-nums">
                 {[["ACMT","Apple Certified"],["24/7","Support Available"],["6+","Service Lines"]].map(([v,l])=>(
                   <div key={l} className="an"><div className="an-val">{v}</div><div className="an-label">{l}</div></div>
@@ -809,7 +809,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Services</div>
           <h2 className="h2">Comprehensive IT solutions. <b>Professional expertise.</b></h2>
-          <p className="lead">Tailored services backed by 24/7 support — from device supply to full ICT infrastructure.</p>
+          <p className="lead">Tailored services backed by 24/7 support, from device supply to full ICT infrastructure.</p>
           <div className="svc-layout">
             <div className="svc-sidebar">
               {SERVICES.map((s,i)=>(
@@ -839,7 +839,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Our Supply Chain</div>
           <h2 className="h2">Premium IT products. <b>End-to-end support.</b></h2>
-          <p className="lead">Genuine products from leading global providers — delivered and configured with local expertise and competitive pricing.</p>
+          <p className="lead">Genuine products from leading global providers, delivered and configured with local expertise and competitive pricing.</p>
 
           {/* ── Product Device Showcase ── */}
           <div className="products-visual">
@@ -1069,7 +1069,7 @@ export default function Home() {
           </div>
           {/* Reviewer pills — click to expand */}
           <div style={{marginTop:"32px"}}>
-            <div style={{fontSize:"12px",fontWeight:500,color:"var(--ink-4)",marginBottom:"12px",letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center"}}>Also reviewed by — click to view</div>
+            <div style={{fontSize:"12px",fontWeight:500,color:"var(--ink-4)",marginBottom:"12px",letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center"}}>Also reviewed by · click to view</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:"8px",justifyContent:"center"}}>
               {REVIEWER_DATA.map((r)=>(
                 <button key={r.name} onClick={()=>setActiveReviewer(activeReviewer===r.name?null:r.name)} className={`reviewer-pill${activeReviewer===r.name?" active":""}`}>
@@ -1093,7 +1093,7 @@ export default function Home() {
                     <div className="re-stars">{[1,2,3,4,5].map(j=><span key={j} className="re-star" style={{opacity:j<=r.stars?1:0.2}}>★</span>)}</div>
                     {r.text
                       ? <p className="re-text">"{r.text}"</p>
-                      : <p className="re-notext">Left a {r.stars}-star rating — no written review yet. Share a few words about your experience!</p>
+                      : <p className="re-notext">Left a {r.stars}-star rating with no written review yet. Share a few words about your experience!</p>
                     }
                     <a href="https://g.page/r/CWWQ5YM1JfUsEAE/review" target="_blank" rel="noopener noreferrer" className="re-cta">
                       {r.text ? "Update your review on Google" : "Add a written review on Google"}
@@ -1163,7 +1163,7 @@ export default function Home() {
                 Bids & Institutional Supply
               </div>
               <h2 className="h2 h2-w">Procurement-ready support for <b>institutions across Uganda.</b></h2>
-              <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant ICT supply, professional installation, and full procurement documentation for government, NGOs, schools, and private sector — including RFQ/RFP/ITB responses and company certifications.</p>
+              <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant ICT supply, professional installation, and full procurement documentation for government, NGOs, schools, and private sector organisations, including RFQ/RFP/ITB responses and company certifications.</p>
               <div className="inst-actions">
                 <a href="/Eagle_Info_Solutions_Company_Profile_2025.pdf" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>Download Company Profile</a>
                 <button className="btn-ghost-dark" onClick={()=>scrollTo("contact")}>Request Institutional Support</button>
