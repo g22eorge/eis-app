@@ -9,23 +9,23 @@ function scrollTo(id: string) {
 /* ─── DATA ────────────────────────────────────────────────────────────────── */
 
 const SERVICES = [
-  { num:"01", short:"Device Sales",  title:"Device Sales — Apple & Windows",      tag:"Supply",          body:"We supply brand-new and certified-refurbished Apple and Windows devices backed with full warranty and professional setup support. From MacBooks and iMacs to Windows laptops and desktops — sourced, delivered, and configured for you." },
-  { num:"02", short:"Apple Repairs", title:"ACMT-Certified Apple Repairs",         tag:"Certified",       body:"Our Apple repairs are performed by ACMT-Certified Technicians — Apple Certified Macintosh Technicians — ensuring factory-level expertise and safe device handling. Screen replacements, logic board repairs, data recovery, and full diagnostics." },
-  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"24/7 Support",    body:"Fast, reliable, and professional ICT services for individuals, offices, and institutions. System setup, troubleshooting, preventive maintenance, and ongoing technical advisory — available with 24/7 support to ensure your operations never miss a beat." },
-  { num:"04", short:"Networking",    title:"Network & ICT Infrastructure",         tag:"Infrastructure",  body:"We design, supply, and deploy efficient, secure network setups that keep your office productive. LAN, Wi-Fi, structured cabling, and full ICT infrastructure for offices, schools, hotels, and institutions across Uganda." },
-  { num:"05", short:"Power",         title:"Power & Backup Solutions",             tag:"Power",           body:"Stable power is essential for ICT systems. We supply and install UPS systems, surge protectors, and backup power solutions — protecting your devices and critical operations from Uganda's power instability." },
-  { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"We supply genuine, legally licensed software for professionals, students, and organisations. Adobe Creative Suite, Microsoft 365, Windows OS, antivirus, and productivity utilities — procured, installed, and activated." },
+  { num:"01", short:"Device Sales",  title:"Device Sales — Apple & Windows",      tag:"Supply",          body:"Brand-new and certified-refurbished Apple and Windows devices with full warranty. MacBooks, iMacs, Windows laptops and desktops — sourced, delivered, and configured." },
+  { num:"02", short:"Apple Repairs", title:"ACMT-Certified Apple Repairs",         tag:"Certified",       body:"Repairs by ACMT-Certified Technicians — factory-level expertise for screen replacements, logic board repairs, data recovery, and full diagnostics." },
+  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"24/7 Support",    body:"System setup, troubleshooting, preventive maintenance, and ongoing technical advisory for offices and institutions — with 24/7 support." },
+  { num:"04", short:"Networking",    title:"Network & ICT Infrastructure",         tag:"Infrastructure",  body:"LAN, Wi-Fi, structured cabling, and full ICT infrastructure designed, supplied, and deployed for offices, schools, hotels, and institutions across Uganda." },
+  { num:"05", short:"Power",         title:"Power & Backup Solutions",             tag:"Power",           body:"UPS systems, surge protectors, and backup power solutions — protecting your devices and operations from Uganda's power instability." },
+  { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"Genuine licensed software for professionals and organisations — Adobe Creative Suite, Microsoft 365, Windows OS, antivirus, and productivity tools." },
 ];
 
 const PRODUCTS   = ["Laptops & Desktops","Apple Products","Tablets & iPads","Networking Equipment","Office Equipment","Power Solutions","Genuine Software Licenses","ICT Accessories"];
 const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical & financial proposal preparation","Company profiles, policies & certifications","Timely delivery, installation & after-sales support"];
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
-const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"To consistently deliver reliable products and services that meet or exceed customer expectations through timely, dependable, and high-quality service delivery." },{ title:"Integrity & Ethical Practice", body:"To conduct all business operations with the highest level of integrity, transparency, and ethical standards while complying with legal, regulatory, and stakeholder requirements." },{ title:"Professional Excellence", body:"To maintain a highly competent and professional workforce through continuous training, certification, and adherence to defined quality standards and procedures." }];
+const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"Reliable products and services that consistently meet client expectations — delivered on time, every time." },{ title:"Integrity & Ethical Practice", body:"All operations conducted with transparency and ethical standards, in full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"A competent workforce continuously trained, certified, and held to defined quality standards." }];
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"https://www.eagleinfosolutions.com/assets/images/team/george.png" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"https://www.eagleinfosolutions.com/assets/images/team/rest.png" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"https://www.eagleinfosolutions.com/assets/images/team/kk.png" },{ name:"Pollar Brian", role:"Full-Stack Developer", bio:"Specialises in full-stack web development, server management, and scalable system architecture.", img:"https://www.eagleinfosolutions.com/assets/images/team/pb.jpg" }];
 const PARTNERS: { name: string; desc: string }[]   = [];
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Stay Close To Nature In Uganda — A verified accommodation and booking platform digitising the hospitality sector in Kasese and the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"MRMS", body:"A repair management system for device intake, diagnostics, client approvals, technician assignments, and end-to-end repair tracking with client-facing status updates.", href:"https://mrms-eight.vercel.app", live:true },{ tag:"Live", title:"Flowly", body:"Streamline your business operations with Flowly — automation, workflow management, and productivity tools.", href:"https://flowly.ug", live:true },{ tag:"Dev", title:"MaliYangu", body:"A comprehensive business management platform helping organizations streamline operations, finances, and customer relations.", href:"#contact", live:false },{ tag:"Dev", title:"BeiPoa", body:"E-commerce solutions enabling businesses to sell online with secure payments, inventory management, and order tracking.", href:"#contact", live:false },{ tag:"Dev", title:"SpanaBoy", body:"On-demand auto services connecting vehicle owners with mechanics, towing, and maintenance services across Uganda.", href:"#contact", live:false },{ tag:"Dev", title:"Smart Attendance", body:"A QR-based attendance and time management system for schools and institutions with analytics dashboards and administrative reporting.", href:"#contact", live:false },{ tag:"Dev", title:"SME Digitization", body:"Digital operations platforms for SACCOs and small businesses covering records, transactions, and communication through accessible local technology.", href:"#contact", live:false }];
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
-const INST_FEATS = [{ title:"Quotation Support", body:"Professional quotations with accurate product descriptions, technical specifications, and correct commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"Full support for RFQs, EOIs, and formal tenders. Company profiles, compliance policies, certifications, and all procurement documentation prepared.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Coordinated supply, professional deployment, device configuration, and technical setup at your location anywhere across Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive technical follow-up. We remain accountable long after delivery is complete.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
+const INST_FEATS = [{ title:"Quotation Support", body:"Accurate quotations with product specs and correct commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"RFQ/EOI/ITB support — company profiles, compliance policies, certifications, and full procurement documentation.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Supply, deployment, device configuration, and technical setup at your location anywhere across Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive follow-up — accountable long after delivery.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
 
 const SVC_ICONS = [
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
@@ -615,6 +615,7 @@ export default function Home() {
         <button className="btn-gold" style={{marginTop:"28px",width:"100%",padding:"16px"}} onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Get a Quote</button>
       </div>
 
+      <main>
       {/* ── HERO ── */}
       <section id="top" className="hero">
         <div className="hero-grid-bg"/>
@@ -624,7 +625,7 @@ export default function Home() {
           <div>
             <div className="hero-overline"><span className="hero-overline-rule"/>Eagle Info Solutions SMC Limited · Kampala, Uganda</div>
             <h1 className="hero-h1"><b>Delivering excellence</b><br/>in <span>IT solutions.</span></h1>
-            <p className="hero-body">We deliver reliable ICT products and services backed by 24/7 support to ensure your business operations never miss a beat. Genuine Apple &amp; Windows devices, ACMT-certified repairs, network infrastructure, and full institutional supply support across Uganda.</p>
+            <p className="hero-body">Genuine Apple &amp; Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement — backed by 24/7 support across Uganda.</p>
             <div className="hero-actions">
               <button className="btn-primary" onClick={()=>scrollTo("contact")}>Request a Quotation</button>
               <button className="btn-ghost"   onClick={()=>scrollTo("services")}>Our Services</button>
@@ -780,9 +781,8 @@ export default function Home() {
             <div>
               <div className="sec-label"><span className="sec-rule"/>About Us</div>
               <h2 className="h2">A leading ICT & device solutions company <b>dedicated to Uganda.</b></h2>
-              <p className="about-body">Eagle Info Solutions is a leading ICT and device solutions company dedicated to delivering reliable, high-quality technology products and services across Uganda. We specialise in the supply of premium Apple and Windows computers, complemented by ACMT-certified Apple repair and maintenance services that meet global standards for quality and safety.</p>
-              <p className="about-body">Beyond hardware, we provide comprehensive ICT support services including system setup and maintenance, network support, software licensing, and ongoing technical advisory services tailored to homes, schools, SMEs, NGOs, and corporate organisations.</p>
-              <p className="about-body">We also support institutions and businesses with professional tender and bidding supplies, ensuring compliance, accuracy, and timely delivery for both public and private sector engagements. Our approach combines in-house professionals with carefully vetted outsourced specialists, delivering scalable, client-ready solutions with efficiency, accountability, and innovation.</p>
+              <p className="about-body">Eagle Info Solutions supplies premium Apple and Windows devices, provides ACMT-certified repairs, and delivers comprehensive ICT support across Uganda — from network setup to software licensing — serving homes, SMEs, NGOs, and institutions.</p>
+              <p className="about-body">We also handle institutional procurement and tender supply — RFQs, compliance documentation, delivery, and after-sales — combining in-house professionals with vetted specialists for scalable, accountable solutions.</p>
               <div className="about-nums">
                 {[["ACMT","Apple Certified"],["24/7","Support Available"],["6+","Service Lines"]].map(([v,l])=>(
                   <div key={l} className="an"><div className="an-val">{v}</div><div className="an-label">{l}</div></div>
@@ -809,7 +809,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Services</div>
           <h2 className="h2">Comprehensive IT solutions. <b>Professional expertise.</b></h2>
-          <p className="lead">Tailored to meet your business needs with excellence and reliability — backed by 24/7 support to ensure your operations never miss a beat.</p>
+          <p className="lead">Tailored services backed by 24/7 support — from device supply to full ICT infrastructure.</p>
           <div className="svc-layout">
             <div className="svc-sidebar">
               {SERVICES.map((s,i)=>(
@@ -839,7 +839,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Our Supply Chain</div>
           <h2 className="h2">Premium IT products. <b>End-to-end support.</b></h2>
-          <p className="lead">Our robust supply chain ensures seamless delivery of cutting-edge IT solutions across Uganda — partnering with leading global technology providers with local expertise for fast turnaround and competitive pricing.</p>
+          <p className="lead">Genuine products from leading global providers — delivered and configured with local expertise and competitive pricing.</p>
 
           {/* ── Product Device Showcase ── */}
           <div className="products-visual">
@@ -986,11 +986,11 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Our Team</div>
           <h2 className="h2">Dedicated professionals. <b>Exceptional expertise.</b></h2>
-          <p className="lead">Meet our team committed to delivering exceptional IT solutions through expertise, integrity, and innovation. We also collaborate with carefully vetted outsourced specialists who meet our strict quality and professional standards.</p>
+          <p className="lead">A dedicated team delivering IT solutions through expertise, integrity, and innovation.</p>
           <div className="team-grid">
             {TEAM.map(m=>(
               <div key={m.name} className="team-card">
-                <img src={m.img} alt={m.name} className="team-img" onError={e=>{(e.target as HTMLImageElement).style.display="none";const next=((e.target as HTMLImageElement).nextElementSibling as HTMLElement);if(next)next.style.display="flex"}}/>
+                <img src={m.img} alt={m.name} className="team-img" loading="lazy" decoding="async" onError={e=>{(e.target as HTMLImageElement).style.display="none";const next=((e.target as HTMLImageElement).nextElementSibling as HTMLElement);if(next)next.style.display="flex"}}/>
                 <div className="team-placeholder" style={{display:"none"}}>
                   <div className="team-initials">{m.name.split(" ").map(w=>w[0]).slice(0,2).join("")}</div>
                 </div>
@@ -1136,7 +1136,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Projects & Innovation</div>
           <h2 className="h2">Practical digital work <b>beyond supply and repairs.</b></h2>
-          <p className="lead">Eagle Info Solutions builds digital platforms and technology systems that reflect our broader capability in software, product design, and digital transformation.</p>
+          <p className="lead">Digital platforms and technology systems built by our in-house team.</p>
           <div className="projects-grid">
             {PROJECTS.map(p=>(
               <div key={p.title} className={`proj-card${p.live?" feat":""}`}>
@@ -1163,8 +1163,7 @@ export default function Home() {
                 Bids & Institutional Supply
               </div>
               <h2 className="h2 h2-w">Procurement-ready support for <b>institutions across Uganda.</b></h2>
-              <p className="lead lead-w" style={{marginBottom:"16px"}}>We support government entities, NGOs, schools, universities, and private companies with compliant ICT supply, comprehensive technical documentation, professional installation, and structured after-sales service.</p>
-              <p className="lead lead-w">Our team is experienced in preparing compliant RFQ/RFP/ITB responses, technical and financial proposals, and providing all necessary company certifications and compliance documentation.</p>
+              <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant ICT supply, professional installation, and full procurement documentation for government, NGOs, schools, and private sector — including RFQ/RFP/ITB responses and company certifications.</p>
               <div className="inst-actions">
                 <a href="/Eagle_Info_Solutions_Company_Profile_2025.pdf" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>Download Company Profile</a>
                 <button className="btn-ghost-dark" onClick={()=>scrollTo("contact")}>Request Institutional Support</button>
@@ -1246,12 +1245,12 @@ export default function Home() {
                   <div className="form-title">Send Us a Message</div>
                   <div className="form-sub">Fill in your details and we will respond within 24 hours.</div>
                   <div className="frow">
-                    <div className="field"><label className="f-lbl">Full Name *</label><input className="f-inp" placeholder="Your full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/></div>
-                    <div className="field"><label className="f-lbl">Organisation</label><input className="f-inp" placeholder="Company or institution" value={form.org} onChange={e=>setForm({...form,org:e.target.value})}/></div>
+                    <div className="field"><label className="f-lbl">Full Name *</label><input type="text" className="f-inp" placeholder="Your full name" autoComplete="name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/></div>
+                    <div className="field"><label className="f-lbl">Organisation</label><input type="text" className="f-inp" placeholder="Company or institution" autoComplete="organization" value={form.org} onChange={e=>setForm({...form,org:e.target.value})}/></div>
                   </div>
                   <div className="frow">
-                    <div className="field"><label className="f-lbl">Email Address *</label><input type="email" className="f-inp" placeholder="your@email.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div>
-                    <div className="field"><label className="f-lbl">Phone / WhatsApp</label><input className="f-inp" placeholder="+256 …" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
+                    <div className="field"><label className="f-lbl">Email Address *</label><input type="email" className="f-inp" placeholder="your@email.com" autoComplete="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div>
+                    <div className="field"><label className="f-lbl">Phone / WhatsApp</label><input type="tel" className="f-inp" placeholder="+256 …" autoComplete="tel" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
                   </div>
                   <div className="field"><label className="f-lbl">Service Required</label>
                     <select className="f-inp" value={form.service} onChange={e=>setForm({...form,service:e.target.value})}>
@@ -1275,6 +1274,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* ── FOOTER ── */}
       <footer className="footer">
