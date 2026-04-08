@@ -350,7 +350,7 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
         <div className="cat-cta-row">
           <a
             className="cat-whatsapp"
-            href={`https://wa.me/256772006344?text=${encodeURIComponent(`Hi Eagle Info Solutions, I'd like to enquire about ${catalog.brand} products.`)}`}
+            href={`https://wa.me/256772006344?text=${encodeURIComponent(`Hi Eagle Info Solutions 👋\n\nI was browsing your *${catalog.brand} — ${section.title}* catalogue on your website and I'd like to enquire about availability and pricing.\n\n🔗 https://eagleinfosolutions.com\n\nPlease assist. Thank you!`)}`}
             target="_blank"
             rel="noopener noreferrer"
           >
