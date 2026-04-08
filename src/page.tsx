@@ -301,7 +301,7 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
           </div>
           <div className="cat-title">
             <h3>{catalog.brand} Product Catalogue</h3>
-            <p>{data.sections.reduce((a,s)=>a+s.items.length,0)} models available · 2018 to latest</p>
+            <p>{data.sections.reduce((a,s)=>a+s.items.length,0)} models available across {data.sections.length} categories</p>
           </div>
           <button className="cat-close" onClick={onClose} aria-label="Close">×</button>
         </div>
