@@ -17,8 +17,8 @@ exports.handler = async (event) => {
       port: parseInt(process.env.SMTP_PORT) || 465,
       secure: true,
       auth: {
-        user: process.env.SMTP_USER || 'george@eagleinfosolutions.com',
-        pass: process.env.SMTP_PASS || 'xMPNvDV43XZz',
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
       },
     });
 

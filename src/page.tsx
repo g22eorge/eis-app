@@ -75,6 +75,7 @@ export default function Home() {
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const parallax = () => {
       const y = window.scrollY;
       if (y > window.innerHeight) return;
@@ -94,6 +95,13 @@ export default function Home() {
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
   }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [menuOpen]);
 
   useEffect(() => {
     const els = document.querySelectorAll(".fade-in");
@@ -141,6 +149,10 @@ export default function Home() {
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         html{width:100%;scroll-behavior:smooth}
         body{width:100%;min-height:100vh;font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#111;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+        :focus-visible{outline:2px solid rgba(201,162,39,0.8);outline-offset:3px;border-radius:4px}
+        .skip-link{position:absolute;top:-100%;left:8px;background:var(--gold);color:var(--ink);padding:8px 16px;border-radius:0 0 8px 8px;font-size:13px;font-weight:700;text-decoration:none;z-index:9999}
+        .skip-link:focus{top:0}
+        @media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
 
         :root{
           --ink:#0f0f0f;
@@ -567,12 +579,14 @@ export default function Home() {
         }
       `}</style>
 
+      <a className="skip-link" href="#services">Skip to main content</a>
+
       {/* ── NAV ── */}
       <header className={`nav${scrolled?" up":""}`}>
         <div className="nav-inner">
           <a className="brand" onClick={()=>scrollTo("top")}>
             <div className="brand-mark">
-              <img src="/Eagle Logo Black.png" alt="Eagle Logo" />
+              <img src="/Eagle Logo Black.png" alt="Eagle Info Solutions" />
             </div>
             <div>
               <div className="brand-name">Eagle Info Solutions</div>
@@ -588,7 +602,7 @@ export default function Home() {
             <a href="/Eagle_Info_Solutions_Company_Profile_2025.pdf" target="_blank" rel="noopener noreferrer" className="nav-ghost" style={{textDecoration:"none"}}>Company Profile</a>
             <button className="nav-cta"  onClick={()=>scrollTo("contact")}>Get a Quote</button>
           </div>
-          <button className="hamburger" onClick={()=>setMenuOpen(true)} aria-label="Menu"><span/><span/><span/></button>
+          <button className="hamburger" onClick={()=>setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen}><span/><span/><span/></button>
         </div>
       </header>
 
