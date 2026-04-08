@@ -22,17 +22,27 @@ const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical &
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
 const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"We deliver reliable products and services that meet client expectations, on time and without compromise." },{ title:"Integrity & Ethical Practice", body:"We conduct all operations with transparency, honesty, and full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"Our team is continuously trained and certified, held to the highest quality standards in everything we do." }];
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"https://www.eagleinfosolutions.com/assets/images/team/george.png" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"https://www.eagleinfosolutions.com/assets/images/team/rest.png" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"https://www.eagleinfosolutions.com/assets/images/team/kk.png" },{ name:"Pollar Brian", role:"Full-Stack Developer", bio:"Specialises in full-stack web development, server management, and scalable system architecture.", img:"https://www.eagleinfosolutions.com/assets/images/team/pb.jpg" }];
-const PARTNERS = [
-  { name:"Apple",      desc:"Authorised reseller & ACMT-certified repairs",  color:"#555" },
-  { name:"Microsoft",  desc:"Genuine software & Microsoft 365 licensing",     color:"#00a4ef" },
-  { name:"Dell",       desc:"Business laptops, desktops & workstations",      color:"#007db8" },
-  { name:"HP",         desc:"Printers, laptops & enterprise hardware",        color:"#0096d6" },
-  { name:"Lenovo",     desc:"ThinkPad, IdeaPad & server solutions",           color:"#e2231a" },
-  { name:"Adobe",      desc:"Creative Cloud & document licensing",            color:"#ff0000" },
-  { name:"Kaspersky",  desc:"Endpoint protection & cybersecurity",            color:"#006d5b" },
-  { name:"APC",        desc:"UPS systems & power infrastructure",             color:"#ed1c24" },
-  { name:"AutoCAD",    desc:"Design & engineering software",                  color:"#e51937" },
-  { name:"ArchiCAD",   desc:"BIM & architectural design solutions",           color:"#e8222a" },
+const PARTNERS: {name:string;desc:string;logo:React.ReactNode}[] = [
+  { name:"Apple", desc:"Authorised reseller & ACMT-certified repairs",
+    logo:<svg viewBox="0 0 24 24" height="38" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg> },
+  { name:"Microsoft", desc:"Genuine software & Microsoft 365 licensing",
+    logo:<svg viewBox="0 0 21 21" height="36"><rect x="0" y="0" width="10" height="10" fill="#f25022"/><rect x="11" y="0" width="10" height="10" fill="#7fba00"/><rect x="0" y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg> },
+  { name:"Dell", desc:"Business laptops, desktops & workstations",
+    logo:<svg viewBox="0 0 56 32" height="32"><path d="M4 2h14C26 2 34 8.3 34 16S26 30 18 30H4V2zm7 6v16h6c6 0 10-3.1 10-8S23 8 17 8h-6z" fill="#007db8"/><rect x="37" y="2" width="7" height="28" rx="1" fill="#007db8"/><path d="M47 2h8v22H47z" fill="#007db8"/><path d="M47 24h8v6h-8z" fill="#007db8"/></svg> },
+  { name:"HP", desc:"Printers, laptops & enterprise hardware",
+    logo:<svg viewBox="0 0 48 48" height="38"><circle cx="24" cy="24" r="23" fill="#0096d6"/><path d="M9 34V14h6v7h7v-7h6v20h-6v-8h-7v8H9zm22-20h9c4 0 7 2 7 6s-3 6-7 6h-3v8h-6V14zm6 8c2 0 3-1 3-2s-1-2-3-2h-3v4h3z" fill="#fff"/></svg> },
+  { name:"Lenovo", desc:"ThinkPad, IdeaPad & server solutions",
+    logo:<svg viewBox="0 0 110 32" height="28"><path d="M2 4h7v20h14v6H2V4z" fill="#e2231a"/><path d="M28 16c0-8 5-13 14-13s14 5 14 13-5 13-14 13-14-5-14-13zm7 0c0 4 3 7 7 7s7-3 7-7-3-7-7-7-7 3-7 7z" fill="#e2231a"/><path d="M60 4h8l7 14 7-14h8L78 26h-9L60 4z" fill="#e2231a"/><path d="M92 4h21v6h-14v4h11v5h-11v4h14v6H92V4z" fill="#e2231a"/></svg> },
+  { name:"Adobe", desc:"Creative Cloud & document licensing",
+    logo:<svg viewBox="0 0 24 24" height="40" fill="#ff0000"><path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H.496l8.388 19.248zm6.272 0l8.248 19.248h-8.36z"/></svg> },
+  { name:"Kaspersky", desc:"Endpoint protection & cybersecurity",
+    logo:<svg viewBox="0 0 48 48" height="38"><path d="M24 2L4 10v14c0 12 8.5 22.5 20 26 11.5-3.5 20-14 20-26V10L24 2z" fill="#006d5b"/><path d="M14 15h5v5.5l5-5.5h6l-7 7.5L31 34h-6l-5-6.5V34h-6V15z" fill="#fff"/></svg> },
+  { name:"APC", desc:"UPS systems & power infrastructure",
+    logo:<svg viewBox="0 0 80 32" height="32"><path d="M0 28L10 4h8l10 24h-7l-2-5H9l-2 5H0zm11-10h6l-3-8-3 8zm20-14h12c6 0 9 3 9 7 0 5-3 7-9 7h-5v7h-7V4zm7 9h4c2 0 3-1 3-2s-1-2-3-2h-4v4zm18 2c0-7 5-12 13-12 5 0 9 2 11 6l-6 3c-1-2-3-3-5-3-4 0-6 3-6 6s2 6 6 6c2 0 4-1 5-3l6 3c-2 4-6 6-11 6-8 0-13-5-13-12z" fill="#ed1c24"/></svg> },
+  { name:"AutoCAD", desc:"Design & engineering software",
+    logo:<svg viewBox="0 0 48 48" height="38"><rect width="48" height="48" rx="6" fill="#e51937"/><path d="M24 8l14 28h-6l-3-6H19l-3 6h-6L24 8zm0 10l-4 9h8l-4-9z" fill="#fff"/></svg> },
+  { name:"ArchiCAD", desc:"BIM & architectural design solutions",
+    logo:<svg viewBox="0 0 48 48" height="38"><rect width="48" height="48" rx="6" fill="#1a1a2e"/><path d="M10 38L21 10h6l11 28h-6l-2.5-7H18.5L16 38h-6zm10-12h8l-4-11-4 11z" fill="#e8222a"/><path d="M39 24c0-4 2.5-7 6-7v4c-1.5 0-2.5 1.3-2.5 3s1 3 2.5 3v4c-3.5 0-6-3-6-7z" fill="#e8222a"/></svg> },
 ];
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Stay Close To Nature In Uganda — A verified accommodation and booking platform digitising the hospitality sector in Kasese and the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"MRMS", body:"A repair management system for device intake, diagnostics, client approvals, technician assignments, and end-to-end repair tracking with client-facing status updates.", href:"https://mrms-eight.vercel.app", live:true },{ tag:"Live", title:"Flowly", body:"Streamline your business operations with Flowly — automation, workflow management, and productivity tools.", href:"https://flowly.ug", live:true },{ tag:"Dev", title:"MaliYangu", body:"A comprehensive business management platform helping organizations streamline operations, finances, and customer relations.", href:"#contact", live:false },{ tag:"Dev", title:"BeiPoa", body:"E-commerce solutions enabling businesses to sell online with secure payments, inventory management, and order tracking.", href:"#contact", live:false },{ tag:"Dev", title:"SpanaBoy", body:"On-demand auto services connecting vehicle owners with mechanics, towing, and maintenance services across Uganda.", href:"#contact", live:false },{ tag:"Dev", title:"Smart Attendance", body:"A QR-based attendance and time management system for schools and institutions with analytics dashboards and administrative reporting.", href:"#contact", live:false },{ tag:"Dev", title:"SME Digitization", body:"Digital operations platforms for SACCOs and small businesses covering records, transactions, and communication through accessible local technology.", href:"#contact", live:false }];
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
@@ -406,9 +416,9 @@ export default function Home() {
 
         /* ── PARTNERS ──────────────────────────────────────────────── */
         .partners-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
-        .partner-card{border:1px solid var(--rule);border-radius:14px;padding:24px 18px 20px;background:var(--white);transition:all 0.25s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
-        .partner-card:hover{border-color:rgba(0,0,0,0.18);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
-        .partner-initial{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;letter-spacing:-0.02em;flex-shrink:0}
+        .partner-card{border:1px solid var(--rule);border-radius:14px;padding:28px 16px 22px;background:var(--white);transition:all 0.25s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+        .partner-card:hover{border-color:rgba(0,0,0,0.15);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+        .partner-logo{height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .partner-name{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
         .partner-desc{font-size:11px;font-weight:400;color:var(--ink-3);line-height:1.5}
 
@@ -1191,7 +1201,7 @@ export default function Home() {
           <div className="partners-grid">
             {PARTNERS.map(p=>(
               <div key={p.name} className="partner-card">
-                <div className="partner-initial" style={{background:p.color}}>{p.name.slice(0,2).toUpperCase()}</div>
+                <div className="partner-logo">{p.logo}</div>
                 <div className="partner-name">{p.name}</div>
                 <div className="partner-desc">{p.desc}</div>
               </div>
