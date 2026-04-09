@@ -141,7 +141,7 @@ function Txt({ id, placeholder, value, onChange, error, rows = 4 }: {
   );
 }
 
-function RadioCard({ value, selected, onSelect, title, sub, icon }: {
+function RadioCard({ selected, onSelect, title, sub, icon }: {
   value: string; selected: boolean; onSelect: () => void;
   title: string; sub: string; icon: ReactNode;
 }) {
