@@ -313,15 +313,11 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
       if (res.ok) {
         setSuccess({ request_number: data.request_number || data.id || `REQ-${Date.now()}` });
-      } else if (res.status === 422 && data.errors) {
-        // Map MRMS field validation errors back to form
-        const fieldErrs: FieldErrors = {};
-        Object.entries(data.errors as Record<string, string | string[]>).forEach(([k, v]) => {
-          fieldErrs[k as keyof RepairFormData] = Array.isArray(v) ? v[0] : String(v);
-        });
-        setErrors({ ...fieldErrs, submit: "Please correct the highlighted fields and try again." });
       } else {
-        setErrors({ submit: data.message || data.error || "Submission failed. Please try again or contact us directly." });
+        const msg = (Array.isArray(data?.errors) ? (data.errors as string[]).join(", ") : null)
+          || data?.message
+          || "Submission failed. Please try again or contact us directly.";
+        setErrors({ submit: msg });
       }
     } catch {
       setErrors({ submit: "Network error. Please check your connection and try again, or reach us on WhatsApp." });
