@@ -1034,7 +1034,7 @@ export default function Home() {
 
         /* ── FLOATING WHATSAPP ─────────────────────────────────────── */
         .wa-float{
-          position:fixed;bottom:24px;right:24px;z-index:8000;
+          position:fixed;bottom:80px;right:24px;z-index:8000;
           width:52px;height:52px;border-radius:50%;
           background:#25D366;
           display:flex;align-items:center;justify-content:center;
@@ -1048,7 +1048,7 @@ export default function Home() {
         }
         .wa-float:active{transform:scale(0.96)}
         @media(max-width:768px){
-          .wa-float{bottom:16px;right:16px;width:48px;height:48px}
+          .wa-float{bottom:72px;right:16px;width:48px;height:48px}
         }
       `}</style>
 
