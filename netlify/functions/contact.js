@@ -23,11 +23,16 @@ exports.handler = async (event) => {
       return { statusCode: 400, body: JSON.stringify({ error: 'Name, email, and message are required' }) };
     }
 
-    const smtpUser = process.env.SMTP_USER || 'george@eagleinfosolutions.com';
-    const smtpPass = process.env.SMTP_PASS || 'xMPNvDV43XZz';
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
+    const smtpHost = process.env.SMTP_HOST;
+
+    if (!smtpUser || !smtpPass || !smtpHost) {
+      return { statusCode: 500, body: JSON.stringify({ error: 'Email service not configured' }) };
+    }
 
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'box.eagleinfosolutions.com',
+      host: smtpHost,
       port: parseInt(process.env.SMTP_PORT) || 465,
       secure: true,
       auth: {
