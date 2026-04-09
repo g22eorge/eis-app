@@ -64,6 +64,21 @@ const DEVICE_TYPES = [
   "Windows Laptop", "Windows Desktop / All-in-One",
   "Printer", "Other",
 ];
+const DEVICE_TYPE_MAP: Record<string, string> = {
+  "MacBook Air": "LAPTOP_MAC",
+  "MacBook Pro": "LAPTOP_MAC",
+  "iMac": "LAPTOP_MAC",
+  "Mac mini": "DESKTOP",
+  "Mac Studio": "DESKTOP",
+  "Mac Pro": "DESKTOP",
+  "iPhone": "PHONE_IPHONE",
+  "iPad": "TABLET",
+  "AirPods": "OTHER",
+  "Windows Laptop": "LAPTOP_WINDOWS",
+  "Windows Desktop / All-in-One": "DESKTOP",
+  "Printer": "OTHER",
+  "Other": "OTHER",
+};
 const BRANDS = ["Apple", "Dell", "HP", "Lenovo", "Acer", "Asus", "Samsung", "Huawei", "MSI", "Other"];
 const STEPS = ["Your Details", "Your Device", "The Problem", "Device Handover"];
 const GOLD = "#C9A227";
@@ -269,7 +284,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
       customer_name: form.customer_name.trim(),
       phone: form.phone.trim(),
       preferred_contact_method: form.preferred_contact_method,
-      device_type: form.device_type,
+      device_type: DEVICE_TYPE_MAP[form.device_type] ?? form.device_type,
       brand: form.brand,
       model: form.model.trim(),
       problem_description: form.problem_description.trim(),
