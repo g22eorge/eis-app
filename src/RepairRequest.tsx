@@ -330,11 +330,6 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
     }
   };
 
-  /* ── Tomorrow's date for min date fields ── */
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const minDate = tomorrow.toISOString().split("T")[0];
-
   /* ── RENDER ── */
   return (
     <>
