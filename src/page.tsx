@@ -732,7 +732,7 @@ export default function Home() {
         .team-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.12);border-color:rgba(201,162,39,0.4)}
         .team-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
         .team-card:hover::after{opacity:1}
-        .team-img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;background:var(--surface);display:block}
+        .team-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;background:var(--surface);display:block}
         .team-placeholder{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);display:flex;align-items:center;justify-content:center;position:relative}
         .team-placeholder::before{content:'';position:absolute;inset:12px;border-radius:50%;border:2px solid rgba(201,162,39,0.2)}
         .team-placeholder svg{width:48px;height:48px;stroke:rgba(201,162,39,0.4);fill:none;stroke-width:1.2}
