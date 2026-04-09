@@ -507,7 +507,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                       <p style={{ fontSize: "13px", color: INK3, margin: 0 }}>Describe what's wrong in as much detail as you can. This helps our technician prepare before your device arrives.</p>
                     </div>
                     <Field label="Problem Description" required error={err("problem_description")}
-                      helper='e.g. "Screen cracked after a drop — backlight still works but display is shattered", or "Won\'t turn on at all, no response to charger"'>
+                      helper={`e.g. "Screen cracked after a drop — backlight still works but display is shattered", or "Won't turn on at all, no response to charger"`}>
                       <Txt id="r-problem" rows={6}
                         placeholder="Describe the issue in detail — what happened, what symptoms you see, how long it's been happening…"
                         value={form.problem_description} onChange={set("problem_description")} error={err("problem_description")} />
