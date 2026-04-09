@@ -1922,7 +1922,7 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span className="f-copy">© {new Date().getFullYear()} Eagle Info Solutions SMC Limited · All rights reserved · Kampala, Uganda · System built by Almeida @2026</span>
+          <span className="f-copy">System built by Almeida @ 2026 all rights reserved</span>
           <span className="f-sister">A sister initiative: <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">EagleStays.ug</a></span>
         </div>
       </footer>
