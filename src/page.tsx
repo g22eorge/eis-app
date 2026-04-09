@@ -1031,6 +1031,25 @@ export default function Home() {
         @media(max-width:480px){
           .team-grid,.partners-grid,.projects-grid{grid-template-columns:1fr}
         }
+
+        /* ── FLOATING WHATSAPP ─────────────────────────────────────── */
+        .wa-float{
+          position:fixed;bottom:24px;right:24px;z-index:8000;
+          width:52px;height:52px;border-radius:50%;
+          background:#25D366;
+          display:flex;align-items:center;justify-content:center;
+          box-shadow:0 4px 20px rgba(37,211,102,0.45),0 2px 8px rgba(0,0,0,0.15);
+          transition:transform 0.2s,box-shadow 0.2s;
+          text-decoration:none;
+        }
+        .wa-float:hover{
+          transform:scale(1.1);
+          box-shadow:0 6px 28px rgba(37,211,102,0.55),0 4px 12px rgba(0,0,0,0.2);
+        }
+        .wa-float:active{transform:scale(0.96)}
+        @media(max-width:768px){
+          .wa-float{bottom:16px;right:16px;width:48px;height:48px}
+        }
       `}</style>
 
       <div className="scroll-progress" style={{width:"0%"}}/>
@@ -1795,6 +1814,19 @@ export default function Home() {
           <span className="f-sister">A sister initiative: <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">EagleStays.ug</a></span>
         </div>
       </footer>
+
+      {/* ── FLOATING WHATSAPP ── */}
+      <a
+        href="https://wa.me/256772006344"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="wa-float"
+        aria-label="Chat on WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="#fff">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0zm0 21.496c-1.71 0-3.39-.46-4.84-1.33l-.345-.208-3.6.752.765-3.506-.227-.361C2.508 15.27 2 13.426 2 11.498 2 6.245 6.245 2 11.498 2c5.254 0 9.498 4.245 9.498 9.498 0 5.254-4.244 9.498-9.498 9.498z"/>
+        </svg>
+      </a>
     </>
   );
 }
