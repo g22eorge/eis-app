@@ -229,27 +229,52 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"EliteBook 840 G5/G6",    year:"2018–19", chip:"Intel Core i5/i7 8th/10th Gen", specs:"14\" · Up to 32GB · vPro · MIL-SPEC · HP Sure View optional" },
         { model:"EliteBook 840 G7/G8",    year:"2020–21", chip:"Intel 10th/11th Gen",           specs:"14\" · Up to 64GB · HP Sure View · 4G LTE optional · Wolf Security" },
         { model:"EliteBook 840 G9/G10",   year:"2022–23", chip:"Intel 12th/13th Gen",           specs:"14\" · Up to 64GB · OLED option · HP Wolf Pro Security · Wi-Fi 6E", badge:"Popular" },
-        { model:"EliteBook 860 G10",      year:"2023",    chip:"Intel 13th Gen",                specs:"16\" · Up to 64GB · HP Wolf Security · OLED display option" },
+        { model:"EliteBook 860 G10/G11",  year:"2023–24", chip:"Intel 13th/Core Ultra",         specs:"16\" · Up to 64GB · HP Wolf Security · OLED display option · Wi-Fi 6E" },
         { model:"EliteBook 850 G5/G6/G7", year:"2018–20", chip:"Intel Core i5/i7",             specs:"15.6\" · Up to 64GB · HP Sure View · Bang & Olufsen audio" },
         { model:"EliteBook 1040 G9/G10",  year:"2022–23", chip:"Intel 12th/13th Gen vPro",     specs:"14\" · Up to 64GB · 5G option · HP Sure View · Ultra-thin" },
+        { model:"EliteBook Ultra 14 G1q", year:"2024",    chip:"Snapdragon X Elite",           specs:"14\" · Up to 64GB · Copilot+ PC · 45+ TOPS NPU · Wi-Fi 7", badge:"New" },
       ]},
       { title:"ProBook", items:[
         { model:"ProBook 440 G5/G6/G7",   year:"2018–20", chip:"Intel Core i3/i5/i7",          specs:"14\" · Up to 32GB · Fingerprint reader · HP Fast Charge" },
         { model:"ProBook 450 G6/G7",      year:"2019–20", chip:"Intel Core i3/i5/i7",          specs:"15.6\" · Up to 32GB · Numeric keypad · HP Fast Charge" },
         { model:"ProBook 440/450 G8/G9",  year:"2021–22", chip:"Intel 11th/12th Gen",          specs:"14\"/15.6\" · Up to 32GB · Thunderbolt 4 · Fast Charge" },
         { model:"ProBook 440/450 G10",    year:"2023",    chip:"Intel 13th Gen",               specs:"14\"/15.6\" · Up to 32GB · AI noise cancellation · Wi-Fi 6E" },
+        { model:"ProBook 445/455 G10",    year:"2023",    chip:"AMD Ryzen 5/7 Pro",            specs:"14\"/15.6\" · Up to 32GB · AMD Radeon · Business · Fast Charge", badge:"Popular" },
+        { model:"ProBook 460 G11",        year:"2024",    chip:"Intel Core Ultra 5/7",         specs:"16\" · Up to 32GB · AI-Ready · WUXGA IPS · Wi-Fi 6E" },
       ]},
       { title:"Spectre & Envy", items:[
         { model:"Spectre x360 13/14",     year:"2021–24", chip:"Intel Evo / Core Ultra",       specs:"13.5\"/14\" OLED · 2-in-1 · Up to 32GB · HP Tilt Pen · 2TB SSD" },
         { model:"Spectre x360 16",        year:"2023–24", chip:"Intel Core Ultra",             specs:"16\" OLED · 2-in-1 · Up to 32GB · NVIDIA RTX · 120Hz", badge:"Premium" },
         { model:"Envy x360 13/14",        year:"2022–24", chip:"Intel/AMD Ryzen 5/7",          specs:"13.3\"/14\" · 2-in-1 · OLED option · Up to 32GB · Wi-Fi 6E" },
         { model:"Envy x360 15/16",        year:"2022–24", chip:"Intel/AMD Ryzen 7",            specs:"15.6\"/16\" · 2-in-1 · OLED option · Up to 32GB · Fast Charge" },
+        { model:"Envy 17",                year:"2023–24", chip:"Intel Core Ultra",             specs:"17.3\" · Up to 32GB · NVIDIA RTX 4050 · QHD IPS · HDMI 2.1" },
+      ]},
+      { title:"Pavilion & Victus", items:[
+        { model:"Pavilion 14/15",         year:"2022–24", chip:"Intel Core i3/i5/AMD Ryzen",   specs:"14\"/15.6\" · Up to 16GB · FHD IPS · HP Fast Charge · Budget-friendly" },
+        { model:"Pavilion Plus 14/16",    year:"2023–24", chip:"Intel Core Ultra/AMD Ryzen 7", specs:"14\"/16\" OLED option · Up to 32GB · 2.8K display · Thin & light", badge:"Popular" },
+        { model:"Victus 15/16",           year:"2022–24", chip:"Intel/AMD + NVIDIA RTX",       specs:"15.6\"/16.1\" · Up to 16GB · RTX 3050–4060 · 144Hz · Gaming" },
+        { model:"Victus 15 AMD",          year:"2023–24", chip:"AMD Ryzen 5/7 + RX 6500M",    specs:"15.6\" · Up to 16GB · 144Hz · AMD FreeSync · Budget gaming" },
       ]},
       { title:"ZBook Workstations", items:[
         { model:"ZBook Firefly 14 G9/G10", year:"2022–23", chip:"Intel 12th/13th Gen vPro",    specs:"14\" · Up to 64GB · NVIDIA RTX T500 · ISV certified · MIL-SPEC" },
-        { model:"ZBook Firefly 16 G10",    year:"2023",    chip:"Intel 13th Gen",              specs:"16\" · Up to 64GB · NVIDIA RTX · OLED option · Wolf Security" },
+        { model:"ZBook Firefly 16 G10/G11",year:"2023–24", chip:"Intel 13th/Core Ultra",       specs:"16\" · Up to 64GB · NVIDIA RTX · OLED option · Wolf Security" },
         { model:"ZBook Studio G9/G10",     year:"2022–23", chip:"Intel 12th/13th Gen",         specs:"16\" OLED · Up to 128GB · NVIDIA RTX 5000 Ada · Creator workstation", badge:"Workstation" },
-        { model:"ZBook Power G9/G10",      year:"2022–23", chip:"Intel 12th/13th Gen",         specs:"15.6\" · Up to 128GB · NVIDIA RTX 3000 Ada · ISV certified" },
+        { model:"ZBook Power G9/G10/G11",  year:"2022–24", chip:"Intel 12th/13th/Core Ultra",  specs:"15.6\" · Up to 128GB · NVIDIA RTX 3000–4000 Ada · ISV certified" },
+        { model:"ZBook Ultra 14/16 G1a",   year:"2024",    chip:"AMD Ryzen AI Max Pro",         specs:"14\"/16\" · Up to 128GB · RDNA 3.5 integrated · Copilot+ · 5G", badge:"New" },
+      ]},
+      { title:"HP Desktops & All-in-One", items:[
+        { model:"HP EliteOne 800 G9",      year:"2022–23", chip:"Intel 12th/13th Gen",         specs:"27\" All-in-One · Up to 64GB · 4K UHD IPS · vPro · Wolf Security" },
+        { model:"HP ProOne 440 G9",        year:"2022–23", chip:"Intel 12th/13th Gen",         specs:"23.8\" All-in-One · Up to 32GB · FHD · Business · Integrated" },
+        { model:"HP Z2 Tower G9",          year:"2022–23", chip:"Intel 12th/13th Gen vPro",    specs:"Tower workstation · Up to 128GB · NVIDIA RTX 4000 · PCIe 5.0", badge:"Workstation" },
+        { model:"HP EliteDesk 800 G9",     year:"2022–23", chip:"Intel 12th/13th Gen vPro",    specs:"Mini/SFF/Tower · Up to 64GB · Thunderbolt 4 · Wolf Security" },
+        { model:"HP ProDesk 400/600 G9",   year:"2022–23", chip:"Intel 12th Gen",              specs:"SFF/Tower · Up to 32GB · Business grade · Fast Charge front port" },
+      ]},
+      { title:"HP Printers", items:[
+        { model:"HP LaserJet Pro M404/M428", year:"2020–23", chip:"—",                         specs:"Monochrome laser · Up to 40ppm · Auto duplex · USB & Ethernet · ADF" },
+        { model:"HP Color LaserJet Pro M454/M479", year:"2020–23", chip:"—",                   specs:"Colour laser · Up to 28ppm · Auto duplex · Touchscreen · ADF · Wi-Fi", badge:"Popular" },
+        { model:"HP OfficeJet Pro 8025e/9020e", year:"2021–24", chip:"—",                      specs:"Colour inkjet · 20ppm · All-in-one · ADF · Wi-Fi · HP+ subscription" },
+        { model:"HP DesignJet T230/T630",  year:"2022–24", chip:"—",                           specs:"24\"/36\" wide-format · CAD & GIS · USB · Ethernet · Wi-Fi optional" },
+        { model:"HP LaserJet Tank 2504/2604", year:"2023–24", chip:"—",                        specs:"Mono/Colour tank · High-yield · Low cost per page · USB · Wi-Fi" },
       ]},
     ],
   },
@@ -260,29 +285,50 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"Dell XPS 13 9310",       year:"2020–21", chip:"Intel 11th Gen Core i5/i7",    specs:"13.4\" InfinityEdge · Up to 32GB · Thunderbolt 4 · Up to 2TB SSD" },
         { model:"Dell XPS 13 9315/9320",  year:"2022",    chip:"Intel 12th Gen",               specs:"13.4\" OLED option · Up to 32GB · 60W USB-C · Wi-Fi 6E", badge:"Popular" },
         { model:"Dell XPS 13 9340",       year:"2024",    chip:"Intel Core Ultra",             specs:"13.4\" · Up to 64GB · Thunderbolt 4 · AI-Enhanced · OLED option", badge:"New" },
+        { model:"Dell XPS 14 9440",       year:"2024",    chip:"Intel Core Ultra",             specs:"14.5\" OLED 3.2K · Up to 64GB · NVIDIA RTX 4050 · Thunderbolt 4", badge:"New" },
         { model:"Dell XPS 15 9510/9520",  year:"2021–22", chip:"Intel 11th/12th Gen",          specs:"15.6\" OLED · Up to 64GB · NVIDIA RTX 3050 Ti · SD card reader" },
         { model:"Dell XPS 15 9530",       year:"2023",    chip:"Intel 13th Gen",               specs:"15.6\" · Up to 64GB · NVIDIA RTX 4070 · OLED 3.5K · Wi-Fi 6E" },
+        { model:"Dell XPS 16 9640",       year:"2024",    chip:"Intel Core Ultra",             specs:"16.3\" OLED 4K · Up to 64GB · NVIDIA RTX 4070 · Wi-Fi 7", badge:"New" },
         { model:"Dell XPS 17 9710/9720",  year:"2021–22", chip:"Intel 11th/12th Gen",          specs:"17.3\" · Up to 64GB · NVIDIA RTX 3060 · SD card · Thunderbolt 4" },
         { model:"Dell XPS 17 9730",       year:"2023",    chip:"Intel 13th Gen",               specs:"17.3\" OLED option · Up to 64GB · NVIDIA RTX 4080 · Wi-Fi 6E" },
       ]},
       { title:"Latitude Business", items:[
+        { model:"Latitude 3440/3540",     year:"2023",    chip:"Intel 13th Gen Core i3/i5",    specs:"14\"/15.6\" · Up to 16GB · Business entry · Fast Charge · FHD" },
         { model:"Latitude 5420/5520",     year:"2021",    chip:"Intel 11th Gen Core i5/i7",    specs:"14\"/15.6\" · Up to 32GB · vPro option · 4G LTE · Thunderbolt 4" },
         { model:"Latitude 5430/5530",     year:"2022",    chip:"Intel 12th Gen",               specs:"14\"/15.6\" · Up to 32GB · Wi-Fi 6E · Thunderbolt 4 · LTE optional" },
         { model:"Latitude 5440/5540",     year:"2023",    chip:"Intel 13th Gen",               specs:"14\"/15.6\" · Up to 64GB · AI Ready · Wi-Fi 6E · MIL-SPEC 810H", badge:"Popular" },
+        { model:"Latitude 5450/5550",     year:"2024",    chip:"Intel Core Ultra vPro",        specs:"14\"/15.6\" · Up to 64GB · Copilot+ · Wi-Fi 7 · 5G option", badge:"New" },
         { model:"Latitude 7420/7520",     year:"2021",    chip:"Intel 11th Gen vPro",          specs:"14\"/15.6\" · Up to 32GB · Carbon fiber · 4G LTE · Thunderbolt 4" },
         { model:"Latitude 7440/7540",     year:"2023",    chip:"Intel 13th Gen vPro",          specs:"14\"/15.6\" · Up to 64GB · AI · Dell SafeScreen · Thunderbolt 4" },
+        { model:"Latitude 7450",          year:"2024",    chip:"Intel Core Ultra 7 vPro",      specs:"14\" · Up to 64GB · Copilot+ · Wi-Fi 7 · Thunderbolt 5 · OLED", badge:"New" },
         { model:"Latitude 9420/9520",     year:"2021–22", chip:"Intel 11th/12th Gen vPro",     specs:"14\"/15\" 2-in-1 · Up to 32GB · 5G option · Carbon fiber · Premium" },
       ]},
       { title:"Inspiron & Vostro", items:[
         { model:"Inspiron 14 5420",       year:"2022–24", chip:"Intel 12th/13th Gen",          specs:"14\" · Up to 32GB · 2.8K display option · Intel Arc graphics" },
+        { model:"Inspiron 15 3530",       year:"2023–24", chip:"Intel 13th Gen Core i3/i5",    specs:"15.6\" · Up to 16GB · Entry-level · FHD · Numeric keypad" },
         { model:"Inspiron 16 Plus 7620",  year:"2022–24", chip:"Intel 12th/13th Gen",          specs:"16\" · Up to 32GB · NVIDIA RTX 3060 · QHD+ display" },
+        { model:"Inspiron 16 7640",       year:"2024",    chip:"Intel Core Ultra",             specs:"16\" OLED 3.2K · Up to 32GB · Intel Arc / NVIDIA · Thunderbolt 4", badge:"New" },
         { model:"Vostro 3420/3520",       year:"2022–24", chip:"Intel 12th/13th Gen",          specs:"14\"/15.6\" · Up to 32GB · Business class · HD webcam · Fast Charge" },
         { model:"Vostro 5620/5625",       year:"2022–23", chip:"Intel/AMD Ryzen",              specs:"16\" · Up to 32GB · Slim design · FHD+ display · Fast Charge" },
+        { model:"Vostro 5640/5650",       year:"2024",    chip:"Intel Core Ultra",             specs:"16\" · Up to 32GB · AI-Ready · FHD+ IPS · Wi-Fi 6E · Slim" },
+      ]},
+      { title:"Alienware & Gaming", items:[
+        { model:"Alienware m16 R1",       year:"2023",    chip:"Intel 13th Gen / AMD Ryzen",   specs:"16\" QHD+ 240Hz · Up to 32GB · NVIDIA RTX 4070 · Cherry MX KB" },
+        { model:"Alienware m16 R2",       year:"2024",    chip:"Intel Core Ultra",             specs:"16\" QHD+ 240Hz · Up to 64GB · RTX 4080 · Thunderbolt 4 · Cryo-Tech", badge:"New" },
+        { model:"Alienware x14 R2",       year:"2023",    chip:"Intel 13th Gen",               specs:"14\" FHD 165Hz · Ultra-thin · Up to 32GB · RTX 4060 · Cryo-Tech", badge:"Popular" },
+        { model:"Dell G15/G16",           year:"2022–24", chip:"Intel 12th/13th + NVIDIA RTX", specs:"15.6\"/16\" 165Hz · Up to 32GB · RTX 3050–4060 · Budget gaming" },
       ]},
       { title:"Precision Workstations", items:[
-        { model:"Precision 3580/3581",    year:"2023",    chip:"Intel 13th Gen",               specs:"15.6\" · Up to 64GB · NVIDIA RTX A1000 · ISV certified · vPro", badge:"Workstation" },
+        { model:"Precision 3480/3580",    year:"2023",    chip:"Intel 13th Gen",               specs:"14\"/15.6\" · Up to 64GB · NVIDIA RTX A500/A1000 · ISV certified" },
+        { model:"Precision 3581",         year:"2023",    chip:"Intel 13th Gen HX",            specs:"15.6\" · Up to 64GB · NVIDIA RTX 3500 Ada · Mobile workstation", badge:"Workstation" },
         { model:"Precision 5580/5590",    year:"2023–24", chip:"Intel 13th/Core Ultra Gen",    specs:"15.6\" OLED · Up to 128GB · NVIDIA RTX 5000 Ada · Thunderbolt 4" },
         { model:"Precision 7680/7780",    year:"2023",    chip:"Intel 13th Gen HX",            specs:"16\"/17.3\" · Up to 128GB · NVIDIA RTX 5000 Ada · Dual storage", badge:"Workstation" },
+      ]},
+      { title:"Dell Desktops & Monitors", items:[
+        { model:"OptiPlex 3000/5000/7000", year:"2022–24", chip:"Intel 12th/13th Gen",         specs:"Tower/SFF/Micro · Up to 64GB · Business grade · vPro option · Wi-Fi" },
+        { model:"OptiPlex All-in-One 7410", year:"2023",   chip:"Intel 13th Gen",              specs:"23.8\" FHD · Up to 64GB · vPro · Height-adjustable stand · Webcam", badge:"Popular" },
+        { model:"Dell U2422H/U2722D",     year:"2022–24", chip:"—",                            specs:"24\"/27\" IPS · 4K option · USB-C 90W · Daisy chain · USB hub" },
+        { model:"Dell P2422H/P2723D",     year:"2022–24", chip:"—",                            specs:"24\"/27\" IPS · FHD/QHD · VESA · USB hub · Height-adjustable" },
       ]},
     ],
   },
@@ -296,25 +342,48 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"ThinkPad X1 Carbon Gen 11",  year:"2023",    chip:"Intel 13th Gen vPro",     specs:"14\" · Up to 64GB · AI-Ready · OLED 2.8K · Thunderbolt 4", badge:"Popular" },
         { model:"ThinkPad X1 Carbon Gen 12",  year:"2024",    chip:"Intel Core Ultra vPro",   specs:"14\" · Up to 64GB · AI features · Wi-Fi 7 · OLED 2.8K", badge:"New" },
         { model:"ThinkPad X1 Yoga Gen 6–9",   year:"2021–24", chip:"Intel 11th–Core Ultra",   specs:"14\" 2-in-1 · OLED option · Up to 32GB · Integrated stylus" },
+        { model:"ThinkPad X1 Fold Gen 1/2",   year:"2021–23", chip:"Intel Core i5 / Evo",    specs:"16.3\" foldable OLED · Up to 16GB · Dual mode · Wireless keyboard" },
       ]},
       { title:"ThinkPad T Series", items:[
         { model:"ThinkPad T14 Gen 1/2",   year:"2020–21", chip:"Intel/AMD Ryzen Pro",         specs:"14\" · Up to 32GB · LTE option · Thunderbolt 4 · MIL-SPEC" },
         { model:"ThinkPad T14s Gen 1/2",  year:"2020–21", chip:"Intel/AMD Ryzen Pro",         specs:"14\" Slim · Up to 32GB · Wi-Fi 6 · Fingerprint · Thunderbolt 4" },
-        { model:"ThinkPad T14 Gen 3/4/5", year:"2022–24", chip:"Intel 12th/13th/Core Ultra", specs:"14\" · Up to 64GB · Wi-Fi 6E · OLED option · AI Ready", badge:"Popular" },
+        { model:"ThinkPad T14 Gen 3/4",   year:"2022–23", chip:"Intel 12th/13th Gen",        specs:"14\" · Up to 64GB · Wi-Fi 6E · OLED option · vPro", badge:"Popular" },
+        { model:"ThinkPad T14 Gen 5",     year:"2024",    chip:"Intel Core Ultra / Snapdragon X",specs:"14\" · Up to 64GB · Copilot+ option · Wi-Fi 7 · OLED", badge:"New" },
         { model:"ThinkPad T16 Gen 1/2",   year:"2022–23", chip:"Intel 12th/13th Gen",        specs:"16\" · Up to 64GB · IPS · 165W USB-C charging · LTE optional" },
         { model:"ThinkPad T16 Gen 3",     year:"2024",    chip:"Intel Core Ultra",           specs:"16\" · Up to 64GB · AI features · Wi-Fi 6E · OLED option", badge:"New" },
+      ]},
+      { title:"ThinkPad P Workstations", items:[
+        { model:"ThinkPad P14s Gen 3/4",  year:"2022–23", chip:"Intel 12th/13th Gen / AMD",  specs:"14\" · Up to 64GB · NVIDIA RTX A500 · ISV certified · vPro" },
+        { model:"ThinkPad P16s Gen 1/2",  year:"2022–23", chip:"Intel 12th/13th Gen / AMD",  specs:"16\" · Up to 64GB · NVIDIA RTX A500 · ISV certified · AMD Pro" },
+        { model:"ThinkPad P16 Gen 1/2",   year:"2022–23", chip:"Intel 12th/13th Gen HX",    specs:"16\" IPS · Up to 128GB · NVIDIA RTX A2000–A5500 · 4K option", badge:"Workstation" },
+        { model:"ThinkPad P1 Gen 6/7",    year:"2023–24", chip:"Intel 13th Gen / Core Ultra",specs:"16\" OLED 4K · Up to 128GB · NVIDIA RTX 5000 Ada · Thunderbolt 4", badge:"Workstation" },
       ]},
       { title:"ThinkPad L & E Series", items:[
         { model:"ThinkPad L14 / L15 Gen 1/2", year:"2020–21", chip:"Intel/AMD",              specs:"14\"/15.6\" · Up to 32GB · LTE option · MIL-SPEC · Business" },
         { model:"ThinkPad L14 / L15 Gen 3/4", year:"2022–23", chip:"Intel 12th/13th Gen",   specs:"14\"/15.6\" · Up to 32GB · Wi-Fi 6E · Fast Charge · Numeric pad" },
+        { model:"ThinkPad L13 / L13 Yoga",    year:"2022–23", chip:"Intel 12th Gen",         specs:"13.3\" · Up to 32GB · 2-in-1 option · MIL-SPEC · LTE optional" },
         { model:"ThinkPad E14 / E15 Gen 2–5", year:"2020–23", chip:"Intel/AMD Ryzen",       specs:"14\"/15.6\" · Up to 40GB · Business · FHD IPS · Fast Charge" },
+        { model:"ThinkPad E16 Gen 1/2",       year:"2023–24", chip:"Intel 13th/Core Ultra", specs:"16\" · Up to 48GB · IPS · Business entry · Fast Charge · Wi-Fi 6E" },
       ]},
-      { title:"IdeaPad & Legion", items:[
+      { title:"IdeaPad & Yoga", items:[
         { model:"IdeaPad 5 / Slim 5",     year:"2021–24", chip:"Intel/AMD Ryzen 5/7",        specs:"14\"/16\" · Up to 32GB · OLED option · Wi-Fi 6 · Backlit KB" },
         { model:"IdeaPad Pro 5",          year:"2023–24", chip:"Intel Core Ultra/AMD",       specs:"14\"/16\" · Up to 32GB · OLED 2.8K · 120Hz · AI features", badge:"Premium" },
+        { model:"Yoga 7 / Yoga 9",        year:"2022–24", chip:"Intel Core Ultra/AMD Ryzen", specs:"14\"/15\" 2-in-1 · OLED · Up to 32GB · Yoga Slim Pen 2 · 360°" },
+        { model:"Yoga Book 9i",           year:"2023",    chip:"Intel Core Ultra",           specs:"Dual OLED 13.3\" · Up to 16GB · Detachable keyboard · Stylus · Unique", badge:"Premium" },
+        { model:"IdeaPad Gaming 3 / 3i",  year:"2022–24", chip:"Intel/AMD + NVIDIA RTX",    specs:"15.6\" 120Hz · Up to 16GB · RTX 3050–4060 · Budget gaming" },
+      ]},
+      { title:"Legion Gaming", items:[
         { model:"Legion 5 / 5i Gen 6–9",  year:"2021–24", chip:"Intel/AMD + NVIDIA RTX",    specs:"15.6\"/16\" · Up to 32GB · RTX 3060–4070 · 165Hz display", badge:"Gaming" },
         { model:"Legion 7 / 7i Gen 7–9",  year:"2022–24", chip:"Intel/AMD + NVIDIA RTX",    specs:"16\" · Up to 64GB · RTX 4080/4090 · 240Hz · Vapor chamber", badge:"Gaming" },
         { model:"Legion Pro 5/7",         year:"2023–24", chip:"Intel Core HX + NVIDIA RTX", specs:"16\" · Up to 64GB · RTX 4080 · 240Hz MiniLED · PCIe 5.0", badge:"Gaming" },
+        { model:"Legion Go",              year:"2023–24", chip:"AMD Ryzen Z1 Extreme",       specs:"8.8\" QHD+ · Handheld gaming PC · Detachable controllers · 144Hz", badge:"Gaming" },
+        { model:"LOQ 15 / LOQ 16",        year:"2023–24", chip:"Intel Core i5/i7 + NVIDIA",  specs:"15.6\"/16\" 144Hz · Up to 16GB · RTX 3050–4060 · Budget gaming" },
+      ]},
+      { title:"ThinkCentre & Desktops", items:[
+        { model:"ThinkCentre M70s / M80s", year:"2022–24", chip:"Intel 12th/13th Gen",       specs:"SFF Tower · Up to 64GB · Business grade · vPro option · PCIe 4.0" },
+        { model:"ThinkCentre M90q / M75q", year:"2022–24", chip:"Intel/AMD Ryzen",           specs:"Tiny form factor · Up to 64GB · vPro · Thunderbolt · Space-saving", badge:"Popular" },
+        { model:"ThinkCentre Neo 50a",     year:"2023",    chip:"Intel 13th Gen",            specs:"23.8\" All-in-One · Up to 64GB · FHD IPS · Webcam · vPro option" },
+        { model:"IdeaCentre AIO 27",       year:"2023–24", chip:"Intel Core i5/i7",          specs:"27\" FHD/QHD · Up to 32GB · NVIDIA RTX 3050 · Wireless KB & mouse" },
       ]},
     ],
   },
@@ -421,6 +490,9 @@ export default function Home() {
   const [fError,     setFError]     = useState<string|null>(null);
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
   const [catalog, setCatalog] = useState<{brand:string;key:string}|null>(null);
+  const [cookieAccepted, setCookieAccepted] = useState(()=>typeof window!=="undefined"&&localStorage.getItem("eis_cookie")==="1");
+  const [repairForm, setRepairForm] = useState({name:"",phone:"",device:"",issue:""});
+  const [repairState, setRepairState] = useState<"idle"|"sending"|"done">("idle");
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1068,7 +1140,7 @@ export default function Home() {
             </div>
           </a>
           <nav className="nav-links">
-            {["About","Services","Products","Team","Projects","Contact"].map(l=>(
+            {["About","Services","Products","Repairs","Team","Projects","Contact"].map(l=>(
               <a key={l} href={`#${l.toLowerCase()}`} onClick={(e)=>{e.preventDefault();scrollTo(l.toLowerCase())}}>{l}</a>
             ))}
           </nav>
@@ -1083,7 +1155,7 @@ export default function Home() {
       {/* ── MOBILE MENU ── */}
       <div className={`mob-overlay${menuOpen?" show":""}`}>
         <button className="mob-link" style={{fontSize:"12px",fontWeight:600,letterSpacing:"0.1em",color:"var(--ink-3)",borderBottom:"none"}} onClick={()=>setMenuOpen(false)}>✕ CLOSE</button>
-        {["About","Services","Products","Team","Projects","Contact"].map(l=>(
+        {["About","Services","Products","Repairs","Team","Projects","Contact"].map(l=>(
           <button key={l} className="mob-link" onClick={()=>{scrollTo(l.toLowerCase());setMenuOpen(false)}}>{l}</button>
         ))}
         <button className="btn-gold" style={{marginTop:"28px",width:"100%",padding:"16px"}} onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Get a Quote</button>
@@ -1693,6 +1765,88 @@ export default function Home() {
       </section>
 
       {/* ── CONTACT ── */}
+      {/* ── REQUEST A REPAIR ── */}
+      <section id="repairs" className="sec bg-off fade-in">
+        <div className="wrap">
+          <div className="section-label">REPAIR SERVICES</div>
+          <h2 className="h2">Book a repair <b>request.</b></h2>
+          <p className="lead" style={{marginBottom:"40px"}}>Apple Mac, iPhone, iPad, or Windows laptop — describe the issue and we'll get back to you within 24 hours with a diagnosis and quote.</p>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"32px",maxWidth:"900px"}}>
+            <div style={{display:"flex",flexDirection:"column",gap:"24px"}}>
+              <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
+                <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
+                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>ACMT-Certified Technicians</div>
+                </div>
+                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>Every Apple repair handled by ACMT-certified staff to factory standards.</p>
+              </div>
+              <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
+                <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
+                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>24-Hour Response</div>
+                </div>
+                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>We respond to all repair requests within 24 hours with a diagnosis and quote.</p>
+              </div>
+              <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
+                <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
+                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  </div>
+                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>All Brands Covered</div>
+                </div>
+                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>MacBook, iMac, iPhone, iPad, Dell, HP, Lenovo, Acer — we repair them all.</p>
+              </div>
+            </div>
+            <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"24px",padding:"36px"}}>
+              {repairState==="done"?(
+                <div style={{textAlign:"center",padding:"40px 0"}}>
+                  <div style={{width:"56px",height:"56px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                  </div>
+                  <div style={{fontSize:"18px",fontWeight:700,marginBottom:"8px"}}>Request received!</div>
+                  <p style={{fontSize:"13px",color:"var(--ink-3)",marginBottom:"20px"}}>We'll contact you within 24 hours with a diagnosis and quote.</p>
+                  <button className="btn-gold" onClick={()=>{setRepairState("idle");setRepairForm({name:"",phone:"",device:"",issue:""})}}>Submit Another</button>
+                </div>
+              ):(
+                <form onSubmit={async(e)=>{
+                  e.preventDefault();
+                  setRepairState("sending");
+                  try{
+                    await fetch("/.netlify/functions/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:repairForm.name,phone:repairForm.phone,email:"repair@request.com",service:"Repair Request",message:`Device: ${repairForm.device}\n\nIssue: ${repairForm.issue}`})});
+                    setRepairState("done");
+                  }catch{setRepairState("idle");}
+                }}>
+                  <div style={{fontSize:"18px",fontWeight:700,marginBottom:"4px",letterSpacing:"-0.02em"}}>Request a Repair</div>
+                  <div style={{fontSize:"13px",color:"var(--ink-3)",marginBottom:"24px"}}>Fill in below — we respond within 24 hours.</div>
+                  <div style={{display:"flex",flexDirection:"column",gap:"14px"}}>
+                    <div><label className="f-lbl" htmlFor="r-name">Your Name *</label><input id="r-name" type="text" className="f-inp" placeholder="Full name" value={repairForm.name} onChange={e=>setRepairForm({...repairForm,name:e.target.value})} required/></div>
+                    <div><label className="f-lbl" htmlFor="r-phone">Phone / WhatsApp *</label><input id="r-phone" type="tel" className="f-inp" placeholder="+256 …" value={repairForm.phone} onChange={e=>setRepairForm({...repairForm,phone:e.target.value})} required/></div>
+                    <div><label className="f-lbl" htmlFor="r-device">Device *</label>
+                      <select id="r-device" className="f-inp" value={repairForm.device} onChange={e=>setRepairForm({...repairForm,device:e.target.value})} required>
+                        <option value="">Select device type</option>
+                        <option>MacBook (Air / Pro)</option>
+                        <option>iMac / Mac mini / Mac Studio</option>
+                        <option>iPhone</option>
+                        <option>iPad</option>
+                        <option>Windows Laptop (Dell / HP / Lenovo / Other)</option>
+                        <option>Windows Desktop</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div><label className="f-lbl" htmlFor="r-issue">Describe the Issue *</label><textarea id="r-issue" className="f-inp" rows={4} placeholder="e.g. Screen cracked, won't turn on, battery draining fast…" value={repairForm.issue} onChange={e=>setRepairForm({...repairForm,issue:e.target.value})} required style={{resize:"vertical"}}/></div>
+                    <button type="submit" className="f-sub" disabled={repairState==="sending"}>{repairState==="sending"?"Sending…":"Submit Repair Request"}</button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="contact-grid">
@@ -1815,6 +1969,19 @@ export default function Home() {
           <span className="f-sister">A sister initiative: <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">EagleStays.ug</a></span>
         </div>
       </footer>
+
+      {/* ── COOKIE NOTICE ── */}
+      {!cookieAccepted && (
+        <div style={{position:"fixed",bottom:0,left:0,right:0,zIndex:9999,background:"#0a0a0f",borderTop:"1px solid rgba(201,162,39,0.2)",padding:"16px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px",flexWrap:"wrap"}}>
+          <p style={{fontSize:"13px",color:"rgba(255,255,255,0.6)",margin:0,flex:1,minWidth:"260px"}}>
+            We use essential cookies to ensure this site works. By continuing, you agree to our use of cookies. <a href="/company-profile.html" style={{color:"var(--gold)",textDecoration:"none"}}>Learn more ↗</a>
+          </p>
+          <div style={{display:"flex",gap:"10px",flexShrink:0}}>
+            <button onClick={()=>{localStorage.setItem("eis_cookie","1");setCookieAccepted(true);}} style={{background:"var(--gold)",color:"#0a0a0f",border:"none",borderRadius:"8px",padding:"9px 20px",fontSize:"13px",fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif"}}>Accept</button>
+            <button onClick={()=>{localStorage.setItem("eis_cookie","1");setCookieAccepted(true);}} style={{background:"transparent",color:"rgba(255,255,255,0.4)",border:"1px solid rgba(255,255,255,0.15)",borderRadius:"8px",padding:"9px 16px",fontSize:"13px",cursor:"pointer",fontFamily:"'Manrope',sans-serif"}}>Dismiss</button>
+          </div>
+        </div>
+      )}
 
       {/* ── FLOATING WHATSAPP ── */}
       <a
