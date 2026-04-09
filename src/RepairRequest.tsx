@@ -61,6 +61,7 @@ const EMPTY: RepairFormData = {
 const DEVICE_TYPES = [
   "MacBook Air", "MacBook Pro", "iMac", "Mac mini", "Mac Studio", "Mac Pro",
   "iPhone", "iPad", "AirPods",
+  "Android Phone",
   "Windows Laptop", "Windows Desktop / All-in-One",
   "Printer", "Other",
 ];
@@ -74,6 +75,7 @@ const DEVICE_TYPE_MAP: Record<string, string> = {
   "iPhone": "PHONE_IPHONE",
   "iPad": "TABLET",
   "AirPods": "OTHER",
+  "Android Phone": "PHONE_ANDROID",
   "Windows Laptop": "WINDOWS_PC",
   "Windows Desktop / All-in-One": "WINDOWS_PC",
   "Printer": "OTHER",
