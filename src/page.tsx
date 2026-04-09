@@ -10,14 +10,14 @@ function scrollTo(id: string) {
 
 const SERVICES = [
   { num:"01", short:"Device Sales",  title:"Device Sales — Apple & Windows",      tag:"Supply",          body:"We supply brand-new and certified-refurbished Apple and Windows devices with full warranty. MacBooks, iMacs, Windows laptops and desktops, sourced, delivered, and configured for you." },
-  { num:"02", short:"Apple Repairs", title:"ACMT-Certified Apple Repairs",         tag:"Certified",       body:"Our technicians are ACMT-certified, giving you factory-level expertise for screen replacements, logic board repairs, data recovery, and full device diagnostics." },
+  { num:"02", short:"Repairs",        title:"Apple & Windows Computer Repairs",     tag:"Certified",       body:"Our ACMT-certified technicians handle Apple repairs at factory level — screens, logic boards, data recovery, and diagnostics. We also repair Windows laptops and desktops across all major brands." },
   { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"24/7 Support",    body:"From system setup to ongoing technical advisory, we keep offices and institutions running smoothly with 24/7 support and scheduled maintenance." },
   { num:"04", short:"Networking",    title:"Network & ICT Infrastructure",         tag:"Infrastructure",  body:"We design, supply, and deploy LAN, Wi-Fi, structured cabling, and full ICT infrastructure for offices, schools, hotels, and institutions across Uganda." },
   { num:"05", short:"Power",         title:"Power & Backup Solutions",             tag:"Power",           body:"We supply and install UPS systems, surge protectors, and backup power solutions to protect your devices and keep operations running despite power instability." },
   { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"We supply genuine, licensed software for professionals and organisations including Adobe Creative Suite, Microsoft 365, Windows OS, antivirus, and productivity tools." },
 ];
 
-const PRODUCTS   = ["Laptops & Desktops","Apple Products","Tablets & iPads","Networking Equipment","Office Equipment","Power Solutions","Genuine Software Licenses","ICT Accessories"];
+const PRODUCTS   = ["Laptops & Desktops","Apple Products","Tablets & iPads","Networking Equipment","Office Equipment","Power Solutions","Genuine Software Licenses","ICT Accessories","Windows Chargers & Adapters","External Hard Drives & Storage"];
 const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical & financial proposal preparation","Company profiles, policies & certifications","Timely delivery, installation & after-sales support"];
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
 const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"We deliver reliable products and services that meet client expectations, on time and without compromise." },{ title:"Integrity & Ethical Practice", body:"We conduct all operations with transparency, honesty, and full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"Our team is continuously trained and certified, held to the highest quality standards in everything we do." }];
@@ -1108,7 +1108,7 @@ export default function Home() {
             <div className="hero-contact-bar">
               <div className="hero-contact-item">
                 <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
-                <a href="tel:+256772006344">+256 772 006 344</a>
+                <a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a>
               </div>
               <div className="hero-contact-item">
                 <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
@@ -1243,8 +1243,8 @@ export default function Home() {
       {/* ── TICKER ── */}
       <div className="ticker">
         <div className="ticker-track">
-          {["Eagle Info Solutions","ACMT-Certified Apple Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Tender Ready","24/7 Support","Kampala Uganda","eagleinfosolutions.com",
-            "Eagle Info Solutions","ACMT-Certified Apple Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Tender Ready","24/7 Support","Kampala Uganda","eagleinfosolutions.com"
+          {["Eagle Info Solutions","Apple & Windows Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Windows Accessories","24/7 Support","Kampala Uganda","eagleinfosolutions.com",
+            "Eagle Info Solutions","Apple & Windows Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Windows Accessories","24/7 Support","Kampala Uganda","eagleinfosolutions.com"
           ].map((t,i)=><span key={i} className="ticker-item">{t} <span className="ticker-sep">·</span></span>)}
         </div>
       </div>
@@ -1701,7 +1701,7 @@ export default function Home() {
               <h2 className="h2">We're here to help. <b>Get in touch.</b></h2>
               <p className="lead">Reach out for quotations, repairs, institutional supply, or general technical assistance. We respond within 24 hours.</p>
               <div className="contact-facts">
-                {([["Phone",<a href="tel:+256772006344">+256 772 006 344</a>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location","Shop L28, Nalubega Complex, Kampala, Uganda"],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, React.ReactNode][]).map(([l,v])=>(
+                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location","Shop L28, Nalubega Complex, Kampala, Uganda"],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, React.ReactNode][]).map(([l,v])=>(
                   <div key={String(l)} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
@@ -1742,7 +1742,7 @@ export default function Home() {
                     <select id="f-service" className="f-inp" value={form.service} onChange={e=>setForm({...form,service:e.target.value})}>
                       <option value="">Select a service</option>
                       <option>Device Sales (Apple & Windows)</option>
-                      <option>ACMT-Certified Apple Repairs</option>
+                      <option>Apple &amp; Windows Computer Repairs</option>
                       <option>ICT Support & Maintenance</option>
                       <option>Network & ICT Infrastructure</option>
                       <option>Power & Backup Solutions</option>
@@ -1775,14 +1775,14 @@ export default function Home() {
             <div className="f-desc">Delivering innovative IT solutions and services to power your business growth and digital transformation across Uganda.</div>
             <div className="f-detail">
               <div>Shop L28, Nalubega Complex, Kampala, Uganda</div>
-              <div><a href="tel:+256772006344">+256 772 006 344</a></div>
+              <div><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></div>
               <div><a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a></div>
             </div>
           </div>
           <div>
             <div className="f-col-h">Services</div>
             <div className="f-links">
-              {["Device Sales","Apple Repairs","ICT Support","Networking","Power Solutions","Software Licensing"].map(s=>(
+              {["Device Sales","Apple & Windows Repairs","ICT Support","Networking","Power Solutions","Software Licensing"].map(s=>(
                 <button key={s} className="f-lnk" onClick={()=>scrollTo("services")}>{s}</button>
               ))}
             </div>
@@ -1802,6 +1802,7 @@ export default function Home() {
             <div className="f-col-h">Connect</div>
             <div className="f-links">
               <a href="tel:+256772006344" className="f-lnk">+256 772 006 344</a>
+              <a href="tel:+256754006344" className="f-lnk">+256 754 006 344</a>
               <a href="mailto:info@eagleinfosolutions.com" className="f-lnk">Email Us</a>
               <a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer" className="f-lnk">WhatsApp</a>
               <a href="https://www.linkedin.com/company/104326797/" target="_blank" rel="noopener noreferrer" className="f-lnk">LinkedIn</a>
