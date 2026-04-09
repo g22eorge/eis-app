@@ -492,7 +492,13 @@ export default function Home() {
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
   const [catalog, setCatalog] = useState<{brand:string;key:string}|null>(null);
   const [cookieAccepted, setCookieAccepted] = useState(()=>typeof window!=="undefined"&&localStorage.getItem("eis_cookie")==="1");
-  const [repairOpen, setRepairOpen] = useState(false);
+  const [repairOpen, setRepairOpen] = useState(() => window.location.hash === "#repair-request");
+
+  useEffect(() => {
+    if (window.location.hash === "#repair-request") {
+      history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
