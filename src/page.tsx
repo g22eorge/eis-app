@@ -1073,7 +1073,7 @@ export default function Home() {
             ))}
           </nav>
           <div className="nav-right">
-            <a href="/Eagle_Info_Solutions_Company_Profile_2025.pdf" target="_blank" rel="noopener noreferrer" className="nav-ghost" style={{textDecoration:"none"}}>Company Profile</a>
+            <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="nav-ghost" style={{textDecoration:"none"}}>Company Profile</a>
             <button className="nav-cta"  onClick={()=>scrollTo("contact")}>Get a Quote</button>
           </div>
           <button className="hamburger" onClick={()=>setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen}><span/><span/><span/></button>
@@ -1649,7 +1649,7 @@ export default function Home() {
               <h2 className="h2 h2-w">Procurement-ready support for <b>institutions across Uganda.</b></h2>
               <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant ICT supply, professional installation, and full procurement documentation for government, NGOs, schools, and private sector organisations, including RFQ/RFP/ITB responses and company certifications.</p>
               <div className="inst-actions">
-                <a href="/Eagle_Info_Solutions_Company_Profile_2025.pdf" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>Download Company Profile</a>
+                <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>View Company Profile</a>
                 <button className="btn-ghost-dark" onClick={()=>scrollTo("contact")}>Request Institutional Support</button>
               </div>
             </div>
@@ -1685,7 +1685,7 @@ export default function Home() {
                   <span key={d} className="doc-tag">{d}</span>
                 ))}
               </div>
-              <a href="/Eagle_Info_Solutions_Company_Profile_2025.pdf" target="_blank" rel="noopener noreferrer" style={{marginRight:"12px",textDecoration:"none",display:"inline-block"}} className="btn-ink">Download PDF</a>
+              <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" style={{marginRight:"12px",textDecoration:"none",display:"inline-block"}} className="btn-ink">View Company Profile</a>
               <button className="btn-ink" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-3)"}} onClick={()=>scrollTo("contact")}>Request More →</button>
             </div>
           </div>
