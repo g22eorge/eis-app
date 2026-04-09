@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode, type CSSProperties } from "react";
 
 /* ─── TYPES ────────────────────────────────────────────────────────────────── */
 
@@ -77,7 +77,7 @@ const RULE = "rgba(0,0,0,0.09)";
 /* ─── SHARED FIELD COMPONENTS ──────────────────────────────────────────────── */
 
 function Field({ label, error, helper, children, required }: {
-  label: string; error?: string; helper?: string; children: React.ReactNode; required?: boolean;
+  label: string; error?: string; helper?: string; children: ReactNode; required?: boolean;
 }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
@@ -94,7 +94,7 @@ function Field({ label, error, helper, children, required }: {
   );
 }
 
-const inputStyle = (err?: string): React.CSSProperties => ({
+const inputStyle = (err?: string): CSSProperties => ({
   width: "100%", padding: "11px 14px", fontSize: "14px", fontFamily: "'Manrope', sans-serif",
   border: `1.5px solid ${err ? "#fca5a5" : RULE}`, borderRadius: "10px",
   background: err ? "#fff5f5" : WHITE, color: INK, outline: "none",
@@ -117,7 +117,7 @@ function Inp({ id, type = "text", placeholder, value, onChange, error, autoCompl
 }
 
 function Sel({ id, value, onChange, error, children }: {
-  id: string; value: string; onChange: (v: string) => void; error?: string; children: React.ReactNode;
+  id: string; value: string; onChange: (v: string) => void; error?: string; children: ReactNode;
 }) {
   return (
     <select id={id} value={value} onChange={e => onChange(e.target.value)} style={{ ...inputStyle(error), cursor: "pointer" }}>
@@ -143,7 +143,7 @@ function Txt({ id, placeholder, value, onChange, error, rows = 4 }: {
 
 function RadioCard({ value, selected, onSelect, title, sub, icon }: {
   value: string; selected: boolean; onSelect: () => void;
-  title: string; sub: string; icon: React.ReactNode;
+  title: string; sub: string; icon: ReactNode;
 }) {
   return (
     <button type="button" onClick={onSelect} style={{

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { RepairRequestOverlay } from "./RepairRequest";
 
 function scrollTo(id: string) {
@@ -23,7 +23,7 @@ const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical &
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
 const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"We deliver reliable products and services that meet client expectations, on time and without compromise." },{ title:"Integrity & Ethical Practice", body:"We conduct all operations with transparency, honesty, and full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"Our team is continuously trained and certified, held to the highest quality standards in everything we do." }];
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"/George.jpg" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"/Rest.jpg" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"/Kakande.jpg" },{ name:"Pollar Brian", role:"Full-Stack Developer", bio:"Specialises in full-stack web development, server management, and scalable system architecture.", img:"/Brian.jpg" }];
-const PARTNERS: {name:string;desc:string;logo:React.ReactNode}[] = [
+const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"Apple", desc:"ACMT-certified Apple repairs",
     logo:<svg viewBox="0 0 24 24" height="38" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg> },
   { name:"Microsoft", desc:"Genuine software & Microsoft 365 licensing",
@@ -413,7 +413,7 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
     }, 300);
   };
 
-  const brandLogos: Record<string, React.ReactNode> = {
+  const brandLogos: Record<string, ReactNode> = {
     apple: <svg viewBox="0 0 24 24" height="26" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>,
     hp:    <svg viewBox="0 0 24 24" height="26" fill="#0096D6"><path d="M12.0069 24h-.3572l2.459-6.7453h3.3796c.5907 0 1.2364-.4533 1.4424-1.0166l2.6652-7.3085c.4396-1.1952-.2473-2.1706-1.525-2.1706h-4.6983l-3.929 10.798-2.2255 6.127C3.929 22.434 0 17.6806 0 12.007 0 6.498 3.7092 1.8546 8.7647.4396L6.4705 6.759 2.6514 17.2547h2.5415L8.4488 8.339h1.9095l-3.2558 8.9158H9.644l3.0223-8.3251c.4396-1.1952-.2473-2.1706-1.525-2.1706h-2.143l2.459-6.7453C11.636 0 11.8145 0 11.9931 0 18.6285 0 24 5.3715 24 12.007c.0137 6.6216-5.3578 11.993-11.9931 11.993zM19.2742 8.325h-1.9096l-2.6789 7.336h1.9096l2.6789-7.336z"/></svg>,
     dell:  <svg viewBox="0 0 24 24" height="26" fill="#007DB8"><path d="M17.963 14.6V9.324h1.222v4.204h2.14v1.07h-3.362zm-9.784-3.288l2.98-2.292c.281.228.56.458.841.687l-2.827 2.14.611.535 2.827-2.216c.281.228.56.458.841.688a295.83 295.83 0 0 1-2.827 2.216l.61.536 2.83-2.295-.001-1.986h1.223v4.204h2.216v1.07h-3.362v-1.987c-.995.763-1.987 1.529-2.981 2.292l-2.981-2.292c-.144.729-.653 1.36-1.312 1.694-.285.147-.597.24-.915.276-.183.022-.367.017-.551.017H3.516V9.325H5.69a2.544 2.544 0 0 1 1.563.557c.454.36.778.872.927 1.43m-3.516-.917v3.21l.953-.001a1.377 1.377 0 0 0 1.036-.523 1.74 1.74 0 0 0 .182-1.889 1.494 1.494 0 0 0-.976-.766c-.166-.04-.338-.03-.507-.032h-.688zM11.82 0h.337a11.94 11.94 0 0 1 5.405 1.373 12.101 12.101 0 0 1 4.126 3.557A11.93 11.93 0 0 1 24 11.82v.36a11.963 11.963 0 0 1-3.236 8.033A11.967 11.967 0 0 1 12.182 24h-.361a11.993 11.993 0 0 1-4.145-.806 12.04 12.04 0 0 1-4.274-2.836A12.057 12.057 0 0 1 .576 15.67 12.006 12.006 0 0 1 0 12.181v-.361a11.924 11.924 0 0 1 1.992-6.396 12.211 12.211 0 0 1 4.71-4.172A11.875 11.875 0 0 1 11.82 0m-.153 1.23a10.724 10.724 0 0 0-6.43 2.375 10.78 10.78 0 0 0-3.319 4.573 10.858 10.858 0 0 0 .193 8.12 10.788 10.788 0 0 0 3.546 4.421 10.698 10.698 0 0 0 4.786 1.946c1.456.209 2.955.124 4.376-.26a10.756 10.756 0 0 0 5.075-3.062 10.742 10.742 0 0 0 2.686-5.28 10.915 10.915 0 0 0-.122-4.682 10.77 10.77 0 0 0-7.098-7.626 10.78 10.78 0 0 0-3.693-.525z"/></svg>,
@@ -587,7 +587,7 @@ export default function Home() {
     return () => hero.removeEventListener('mousemove', move);
   }, []);
 
-  function send(e: React.FormEvent) {
+  function send(e: FormEvent) {
     e.preventDefault();
     setFError(null);
     setFState("sending");
@@ -1803,7 +1803,7 @@ export default function Home() {
               <h2 className="h2">We're here to help. <b>Get in touch.</b></h2>
               <p className="lead">Reach out for quotations, repairs, institutional supply, or general technical assistance. We respond within 24 hours.</p>
               <div className="contact-facts">
-                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location","Shop L28, Nalubega Complex, Kampala, Uganda"],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, React.ReactNode][]).map(([l,v])=>(
+                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location","Shop L28, Nalubega Complex, Kampala, Uganda"],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
                   <div key={String(l)} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
