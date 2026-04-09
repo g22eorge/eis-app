@@ -195,7 +195,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
   const [form, setForm] = useState<RepairFormData>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState<{ request_number: string } | null>(null);
+  const [success, setSuccess] = useState<{ request_number: string; message: string } | null>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -312,7 +312,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
-        setSuccess({ request_number: data.request_number || data.id || `REQ-${Date.now()}` });
+        setSuccess({ request_number: data.request_number || data.id || `REQ-${Date.now()}`, message: data.message || "Your repair request has been submitted." });
       } else {
         const msg = (Array.isArray(data?.errors) ? (data.errors as string[]).join(", ") : null)
           || data?.message
@@ -392,7 +392,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
               </div>
               <div style={{ fontSize: "26px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "8px", letterSpacing: "-0.02em" }}>Request received.</div>
               <p style={{ fontSize: "15px", color: INK3, lineHeight: 1.7, marginBottom: "32px" }}>
-                Your repair request has been submitted to our team. You will receive a <strong>WhatsApp confirmation</strong> shortly.
+                {success.message}
               </p>
               <div style={{ background: SURFACE, border: "1px solid rgba(201,162,39,0.25)", borderRadius: "16px", padding: "24px", marginBottom: "32px" }}>
                 <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD, marginBottom: "8px" }}>Your Request Reference</div>
