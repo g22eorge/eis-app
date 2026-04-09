@@ -23,7 +23,8 @@ exports.handler = async (event) => {
       return { statusCode: 400, body: JSON.stringify({ error: 'Name, email, and message are required' }) };
     }
 
-    const smtpUser = process.env.SMTP_USER;
+    const smtpUser = process.env.SMTP_USER || 'george@eagleinfosolutions.com';
+    const smtpPass = process.env.SMTP_PASS || 'xMPNvDV43XZz';
 
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'box.eagleinfosolutions.com',
@@ -31,7 +32,7 @@ exports.handler = async (event) => {
       secure: true,
       auth: {
         user: smtpUser,
-        pass: process.env.SMTP_PASS,
+        pass: smtpPass,
       },
     });
 
