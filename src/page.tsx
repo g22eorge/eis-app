@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { RepairRequestOverlay } from "./RepairRequest";
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
@@ -491,8 +492,7 @@ export default function Home() {
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
   const [catalog, setCatalog] = useState<{brand:string;key:string}|null>(null);
   const [cookieAccepted, setCookieAccepted] = useState(()=>typeof window!=="undefined"&&localStorage.getItem("eis_cookie")==="1");
-  const [repairForm, setRepairForm] = useState({name:"",phone:"",device:"",issue:""});
-  const [repairState, setRepairState] = useState<"idle"|"sending"|"done">("idle");
+  const [repairOpen, setRepairOpen] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1140,9 +1140,10 @@ export default function Home() {
             </div>
           </a>
           <nav className="nav-links">
-            {["About","Services","Products","Repairs","Team","Projects","Contact"].map(l=>(
+            {["About","Services","Products","Team","Projects","Contact"].map(l=>(
               <a key={l} href={`#${l.toLowerCase()}`} onClick={(e)=>{e.preventDefault();scrollTo(l.toLowerCase())}}>{l}</a>
             ))}
+            <a href="#repairs" onClick={(e)=>{e.preventDefault();setRepairOpen(true)}}>Repairs</a>
           </nav>
           <div className="nav-right">
             <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="nav-ghost" style={{textDecoration:"none"}}>Company Profile</a>
@@ -1155,9 +1156,10 @@ export default function Home() {
       {/* ── MOBILE MENU ── */}
       <div className={`mob-overlay${menuOpen?" show":""}`}>
         <button className="mob-link" style={{fontSize:"12px",fontWeight:600,letterSpacing:"0.1em",color:"var(--ink-3)",borderBottom:"none"}} onClick={()=>setMenuOpen(false)}>✕ CLOSE</button>
-        {["About","Services","Products","Repairs","Team","Projects","Contact"].map(l=>(
+        {["About","Services","Products","Team","Projects","Contact"].map(l=>(
           <button key={l} className="mob-link" onClick={()=>{scrollTo(l.toLowerCase());setMenuOpen(false)}}>{l}</button>
         ))}
+        <button className="mob-link" onClick={()=>{setRepairOpen(true);setMenuOpen(false)}}>Repairs</button>
         <button className="btn-gold" style={{marginTop:"28px",width:"100%",padding:"16px"}} onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Get a Quote</button>
       </div>
 
@@ -1764,86 +1766,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CONTACT ── */}
       {/* ── REQUEST A REPAIR ── */}
       <section id="repairs" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="section-label">REPAIR SERVICES</div>
           <h2 className="h2">Book a repair <b>request.</b></h2>
-          <p className="lead" style={{marginBottom:"40px"}}>Apple Mac, iPhone, iPad, or Windows laptop — describe the issue and we'll get back to you within 24 hours with a diagnosis and quote.</p>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"32px",maxWidth:"900px"}}>
-            <div style={{display:"flex",flexDirection:"column",gap:"24px"}}>
-              <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
+          <p className="lead" style={{marginBottom:"40px"}}>Apple Mac, iPhone, iPad, or Windows laptop — submit a repair request and we'll log it, assign a technician, and keep you updated end-to-end.</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"24px",maxWidth:"900px",marginBottom:"40px"}}>
+            {[
+              {icon:<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>, title:"ACMT-Certified Technicians", body:"Every Apple repair handled by ACMT-certified staff to factory standards."},
+              {icon:<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>, title:"24-Hour Response", body:"We respond to all repair requests within 24 hours with a diagnosis and quote."},
+              {icon:<><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></>, title:"All Brands Covered", body:"MacBook, iMac, iPhone, iPad, Dell, HP, Lenovo, Acer — we repair them all."},
+            ].map(({icon,title,body})=>(
+              <div key={title} style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
                 <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
                   <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2">{icon}</svg>
                   </div>
-                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>ACMT-Certified Technicians</div>
+                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>{title}</div>
                 </div>
-                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>Every Apple repair handled by ACMT-certified staff to factory standards.</p>
+                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>{body}</p>
               </div>
-              <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
-                <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
-                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  </div>
-                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>24-Hour Response</div>
-                </div>
-                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>We respond to all repair requests within 24 hours with a diagnosis and quote.</p>
-              </div>
-              <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
-                <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
-                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                  </div>
-                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>All Brands Covered</div>
-                </div>
-                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>MacBook, iMac, iPhone, iPad, Dell, HP, Lenovo, Acer — we repair them all.</p>
-              </div>
-            </div>
-            <div style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"24px",padding:"36px"}}>
-              {repairState==="done"?(
-                <div style={{textAlign:"center",padding:"40px 0"}}>
-                  <div style={{width:"56px",height:"56px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                  </div>
-                  <div style={{fontSize:"18px",fontWeight:700,marginBottom:"8px"}}>Request received!</div>
-                  <p style={{fontSize:"13px",color:"var(--ink-3)",marginBottom:"20px"}}>We'll contact you within 24 hours with a diagnosis and quote.</p>
-                  <button className="btn-gold" onClick={()=>{setRepairState("idle");setRepairForm({name:"",phone:"",device:"",issue:""})}}>Submit Another</button>
-                </div>
-              ):(
-                <form onSubmit={async(e)=>{
-                  e.preventDefault();
-                  setRepairState("sending");
-                  try{
-                    await fetch("/.netlify/functions/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:repairForm.name,phone:repairForm.phone,email:"repair@request.com",service:"Repair Request",message:`Device: ${repairForm.device}\n\nIssue: ${repairForm.issue}`})});
-                    setRepairState("done");
-                  }catch{setRepairState("idle");}
-                }}>
-                  <div style={{fontSize:"18px",fontWeight:700,marginBottom:"4px",letterSpacing:"-0.02em"}}>Request a Repair</div>
-                  <div style={{fontSize:"13px",color:"var(--ink-3)",marginBottom:"24px"}}>Fill in below — we respond within 24 hours.</div>
-                  <div style={{display:"flex",flexDirection:"column",gap:"14px"}}>
-                    <div><label className="f-lbl" htmlFor="r-name">Your Name *</label><input id="r-name" type="text" className="f-inp" placeholder="Full name" value={repairForm.name} onChange={e=>setRepairForm({...repairForm,name:e.target.value})} required/></div>
-                    <div><label className="f-lbl" htmlFor="r-phone">Phone / WhatsApp *</label><input id="r-phone" type="tel" className="f-inp" placeholder="+256 …" value={repairForm.phone} onChange={e=>setRepairForm({...repairForm,phone:e.target.value})} required/></div>
-                    <div><label className="f-lbl" htmlFor="r-device">Device *</label>
-                      <select id="r-device" className="f-inp" value={repairForm.device} onChange={e=>setRepairForm({...repairForm,device:e.target.value})} required>
-                        <option value="">Select device type</option>
-                        <option>MacBook (Air / Pro)</option>
-                        <option>iMac / Mac mini / Mac Studio</option>
-                        <option>iPhone</option>
-                        <option>iPad</option>
-                        <option>Windows Laptop (Dell / HP / Lenovo / Other)</option>
-                        <option>Windows Desktop</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                    <div><label className="f-lbl" htmlFor="r-issue">Describe the Issue *</label><textarea id="r-issue" className="f-inp" rows={4} placeholder="e.g. Screen cracked, won't turn on, battery draining fast…" value={repairForm.issue} onChange={e=>setRepairForm({...repairForm,issue:e.target.value})} required style={{resize:"vertical"}}/></div>
-                    <button type="submit" className="f-sub" disabled={repairState==="sending"}>{repairState==="sending"?"Sending…":"Submit Repair Request"}</button>
-                  </div>
-                </form>
-              )}
-            </div>
+            ))}
           </div>
+          <button className="btn-gold" style={{fontSize:"16px",padding:"16px 40px"}} onClick={()=>setRepairOpen(true)}>
+            Request a Repair →
+          </button>
         </div>
       </section>
 
@@ -1919,6 +1867,9 @@ export default function Home() {
 
       {/* ── PRODUCT CATALOG OVERLAY ── */}
       {catalog && <CatalogOverlay catalog={catalog} onClose={()=>setCatalog(null)}/>}
+
+      {/* ── REPAIR REQUEST OVERLAY ── */}
+      {repairOpen && <RepairRequestOverlay onClose={()=>setRepairOpen(false)}/>}
 
       {/* ── FOOTER ── */}
       <footer className="footer">
