@@ -213,6 +213,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<{ request_number: string; message: string } | null>(null);
+  const [honeypot, setHoneypot] = useState("");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -283,6 +284,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
     }
 
     const payload: Record<string, unknown> = {
+      _hp: honeypot,
       customer_name: form.customer_name.trim(),
       phone: form.phone.trim(),
       preferred_contact_method: form.preferred_contact_method,
@@ -453,6 +455,17 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                 {/* ── STEP 1: Your Details ── */}
                 {step === 0 && (
                   <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                    {/* Honeypot — hidden from real users, bots fill it */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0, pointerEvents: "none" }}
+                    />
                     <div>
                       <div style={{ fontSize: "22px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "6px" }}>Your Details</div>
                       <p style={{ fontSize: "13px", color: INK3, margin: 0 }}>We'll use this to send you a confirmation and keep you updated on your repair.</p>
