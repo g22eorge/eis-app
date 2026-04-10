@@ -428,6 +428,11 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0z"/></svg>
                   WhatsApp Us
                 </a>
+                <a href="https://eagleinfosolutions.com#contact" target="_blank" rel="noopener noreferrer"
+                  style={{ background: SURFACE, border: `1.5px solid ${RULE}`, borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 600, color: INK, cursor: "pointer", fontFamily: "'Manrope', sans-serif", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={INK3} strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                  Contact Page
+                </a>
                 <button onClick={() => { setSuccess(null); setForm(EMPTY); setStep(0); }}
                   style={{ background: "transparent", border: `1.5px solid ${RULE}`, borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 600, color: INK3, cursor: "pointer", fontFamily: "'Manrope', sans-serif" }}>
                   Submit Another Request
