@@ -1146,10 +1146,10 @@ export default function Home() {
             </div>
           </a>
           <nav className="nav-links">
-            {["About","Services","Products","Team","Projects","Contact"].map(l=>(
+            {["Services","Repairs","Products","About","Team","Institutional","Projects"].map(l=>(
               <a key={l} href={`#${l.toLowerCase()}`} onClick={(e)=>{e.preventDefault();scrollTo(l.toLowerCase())}}>{l}</a>
             ))}
-            <a href="#repairs" onClick={(e)=>{e.preventDefault();setRepairOpen(true)}}>Repairs</a>
+            <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact")}}>Contact</a>
           </nav>
           <div className="nav-right">
             <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="nav-ghost" style={{textDecoration:"none"}}>Company Profile</a>
@@ -1162,10 +1162,10 @@ export default function Home() {
       {/* ── MOBILE MENU ── */}
       <div className={`mob-overlay${menuOpen?" show":""}`}>
         <button className="mob-link" style={{fontSize:"12px",fontWeight:600,letterSpacing:"0.1em",color:"var(--ink-3)",borderBottom:"none"}} onClick={()=>setMenuOpen(false)}>✕ CLOSE</button>
-        {["About","Services","Products","Team","Projects","Contact"].map(l=>(
+        {["Services","Repairs","Products","About","Team","Institutional","Projects"].map(l=>(
           <button key={l} className="mob-link" onClick={()=>{scrollTo(l.toLowerCase());setMenuOpen(false)}}>{l}</button>
         ))}
-        <button className="mob-link" onClick={()=>{setRepairOpen(true);setMenuOpen(false)}}>Repairs</button>
+        <button className="mob-link" onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Contact</button>
         <button className="btn-gold" style={{marginTop:"28px",width:"100%",padding:"16px"}} onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Get a Quote</button>
       </div>
 
@@ -1181,10 +1181,10 @@ export default function Home() {
             <div className="hero-overline"><span className="hero-overline-rule"/>Eagle Info Solutions SMC Limited · Kampala, Uganda</div>
             <h1 className="hero-h1">Delivering excellence<br/>in <span style={{fontStyle:"italic"}}>IT solutions.</span></h1>
             <p className="hero-body">Genuine Apple and Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement. Backed by 24/7 support across Uganda.</p>
-            <div className="hero-actions">
-              <button className="btn-primary" onClick={()=>scrollTo("contact")}>Request a Quotation</button>
-              <button className="btn-ghost"   onClick={()=>scrollTo("services")}>Our Services</button>
-            </div>
+              <div className="hero-actions">
+                <button className="btn-primary" onClick={()=>scrollTo("services")}>Explore Our Services</button>
+                <button className="btn-ghost"   onClick={()=>scrollTo("contact")}>Get a Quote</button>
+              </div>
             <div className="hero-contact-bar">
               <div className="hero-contact-item">
                 <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
