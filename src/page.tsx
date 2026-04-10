@@ -1389,36 +1389,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── SERVICES ── */}
-      <section id="services" className="sec bg-off fade-in">
-        <div className="wrap">
-          <div className="sec-label"><span className="sec-rule"/>Services</div>
-          <h2 className="h2">Comprehensive IT solutions. <b>Professional expertise.</b></h2>
-          <p className="lead">Tailored services backed by 24/7 support, from device supply to full ICT infrastructure.</p>
-          <div className="svc-layout">
-            <div className="svc-sidebar">
-              {SERVICES.map((s,i)=>(
-                <button key={i} className={`svc-btn${activeSvc===i?" on":""}`} onClick={()=>setActiveSvc(i)}>
-                  <span className="svc-btn-icon">{SVC_ICONS[i]}</span>
-                  <span className="svc-btn-num">{s.num}</span>{s.short}
-                </button>
-              ))}
-            </div>
-            <div className="svc-content">
-              <div className="svc-icon-wrap">{SVC_ICONS[activeSvc]}</div>
-              <div className="svc-content-num">{SERVICES[activeSvc].num}</div>
-              <span className="svc-tag">{SERVICES[activeSvc].tag}</span>
-              <div className="svc-title">{SERVICES[activeSvc].title}</div>
-              <div className="svc-body">{SERVICES[activeSvc].body}</div>
-              <button className="svc-cta" onClick={()=>scrollTo("contact")}>
-                Enquire about this service
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── SUPPLY CHAIN / PRODUCTS ── */}
       <section id="products" className="sec bg-w fade-in">
         <div className="wrap">
