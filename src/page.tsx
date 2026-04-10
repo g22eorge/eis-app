@@ -1146,7 +1146,7 @@ export default function Home() {
             </div>
           </a>
           <nav className="nav-links">
-            {["Services","Repairs","Products","About","Team","Institutional","Projects"].map(l=>(
+            {["Services","Repairs","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
               <a key={l} href={`#${l.toLowerCase()}`} onClick={(e)=>{e.preventDefault();scrollTo(l.toLowerCase())}}>{l}</a>
             ))}
             <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact")}}>Contact</a>
@@ -1162,7 +1162,7 @@ export default function Home() {
       {/* ── MOBILE MENU ── */}
       <div className={`mob-overlay${menuOpen?" show":""}`}>
         <button className="mob-link" style={{fontSize:"12px",fontWeight:600,letterSpacing:"0.1em",color:"var(--ink-3)",borderBottom:"none"}} onClick={()=>setMenuOpen(false)}>✕ CLOSE</button>
-        {["Services","Repairs","Products","About","Team","Institutional","Projects"].map(l=>(
+        {["Services","Repairs","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
           <button key={l} className="mob-link" onClick={()=>{scrollTo(l.toLowerCase());setMenuOpen(false)}}>{l}</button>
         ))}
         <button className="mob-link" onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Contact</button>
@@ -1770,6 +1770,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── FAQ ── */}
+      <section id="faq" className="sec bg-w fade-in">
+        <div className="wrap">
+          <div className="sec-label"><span className="sec-rule"/>Frequently Asked Questions</div>
+          <h2 className="h2">Common questions <b>answered.</b></h2>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"24px",marginTop:"40px"}}>
+            {[
+              {q:"Do you offer warranties on products?",a:"Yes. All new devices come with manufacturer warranty. Refurbished devices include our 6-month warranty. Repairs are covered by our service guarantee."},
+              {q:"How long does an Apple repair take?",a:"Most screen repairs are completed within 24-48 hours. Complex logic board repairs may take 5-7 business days depending on parts availability."},
+              {q:"Do you deliver outside Kampala?",a:"Yes. We deliver across Uganda. For institutional clients, we offer on-site installation and setup in any location."},
+              {q:"What payment methods do you accept?",a:"We accept bank transfers, mobile money (MTN, Airtel), and cash. For institutions, we offer credit terms subject to approval."},
+              {q:"Can I get a quotation without committing?",a:"Absolutely. Fill out our contact form or call us for a no-obligation quotation. Quotations are valid for 30 days."},
+              {q:"Do you support NGO and government procurement?",a:"Yes. We have extensive experience with NGO and government tenders, including compliant documentation, tax clearance, and delivery to multiple locations."},
+            ].map(({q,a})=><div key={q} style={{background:"var(--off)",padding:"24px",borderRadius:"12px",border:"1px solid var(--rule)"}}><div style={{fontWeight:600,fontSize:"15px",marginBottom:"10px",color:"var(--ink)"}}>{q}</div><div style={{fontSize:"14px",color:"var(--ink-3)",lineHeight:1.7}}>{a}</div></div>)}
+          </div>
+        </div>
+      </section>
+
       {/* ── REQUEST A REPAIR ── */}
       <section id="repairs" className="sec bg-off fade-in">
         <div className="wrap">
@@ -1904,6 +1922,8 @@ export default function Home() {
               <button className="f-lnk" onClick={()=>scrollTo("projects")}>Projects</button>
               <button className="f-lnk" onClick={()=>scrollTo("institutional")}>Institutional Supply</button>
               <button className="f-lnk" onClick={()=>scrollTo("documents")}>Company Profile</button>
+              <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Privacy Policy</a>
+              <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Terms of Service</a>
               <a href="https://www.eagleinfosolutions.com/careers.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Careers</a>
             </div>
           </div>
