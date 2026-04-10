@@ -1567,9 +1567,7 @@ export default function Home() {
           </div>
           <div className="team-footer">
             <p>Want to join our team of experts?</p>
-            <a href="mailto:george@eagleinfosolutions.com?subject=Career Inquiry" target="_blank" rel="noopener noreferrer">
-              <button className="btn-ink">View Open Positions →</button>
-            </a>
+            <button className="btn-ink" onClick={()=>{scrollTo("contact");setForm(f=>({...f,service:"Other",message:"I am interested in joining your team. Please contact me about available positions."}))}}>View Open Positions →</button>
           </div>
         </div>
       </section>
