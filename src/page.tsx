@@ -1923,6 +1923,7 @@ export default function Home() {
               <button className="f-lnk" onClick={()=>scrollTo("institutional")}>Institutional Supply</button>
               <button className="f-lnk" onClick={()=>scrollTo("documents")}>Company Profile</button>
               <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Privacy Policy</a>
+              <a href="/data-deletion.html" target="_blank" rel="noopener noreferrer" className="f-lnk">User Data Deletion</a>
               <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Terms of Service</a>
               <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact");setForm(f=>({...f,service:"Other",message:"I am interested in career opportunities. Please contact me about available positions."}))}} className="f-lnk">Careers</a>
             </div>
