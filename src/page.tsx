@@ -548,8 +548,20 @@ export default function Home() {
       if (raw.toLowerCase() === "repair-request") return;
 
       const targetId = raw.toLowerCase() === "address" ? "Address" : raw;
-      // Defer until after layout/hydration.
-      setTimeout(() => scrollTo(targetId), 0);
+
+      // The DOM node might not exist yet on initial load; retry briefly.
+      const maxAttempts = 30;
+      let attempts = 0;
+      const tryScroll = () => {
+        const el = document.getElementById(targetId);
+        if (!el) {
+          attempts += 1;
+          if (attempts < maxAttempts) setTimeout(tryScroll, 50);
+          return;
+        }
+        el.scrollIntoView({ behavior: "smooth", block: targetId === "Address" ? "center" : "start" });
+      };
+      setTimeout(tryScroll, 0);
     };
 
     handleHash();
