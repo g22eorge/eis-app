@@ -7,6 +7,8 @@ function scrollTo(id: string) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Eagle%20Info%20Solutions%2C%20Shop%20L28%2C%201st%20Floor%2C%20Nalubega%20Complex%2C%20Bombo%20Road%2C%20Kampala%2C%20Uganda";
+
 /* ─── DATA ────────────────────────────────────────────────────────────────── */
 
 const SERVICES = [
@@ -1196,7 +1198,7 @@ export default function Home() {
               </div>
               <div className="hero-contact-item">
                 <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</span>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>
               </div>
             </div>
           </div>
@@ -1825,7 +1827,7 @@ export default function Home() {
               <h2 className="h2">We're here to help. <b>Get in touch.</b></h2>
               <p className="lead">Reach out for quotations, repairs, institutional supply, or general technical assistance. We respond within 24 hours.</p>
               <div className="contact-facts">
-                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location","Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)"],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
+                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
                   <div key={String(l)} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
@@ -1901,7 +1903,7 @@ export default function Home() {
             <div className="f-name">Eagle Info Solutions SMC Limited</div>
             <div className="f-desc">Delivering innovative IT solutions and services to power your business growth and digital transformation across Uganda.</div>
             <div className="f-detail">
-              <div>Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</div>
+              <div><a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a></div>
               <div><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></div>
               <div><a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a></div>
             </div>
