@@ -539,6 +539,25 @@ export default function Home() {
   }, [menuOpen]);
 
   useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash || "";
+      if (!hash) return;
+
+      const raw = decodeURIComponent(hash.replace(/^#/, ""));
+      if (!raw) return;
+      if (raw.toLowerCase() === "repair-request") return;
+
+      const targetId = raw.toLowerCase() === "address" ? "Address" : raw;
+      // Defer until after layout/hydration.
+      setTimeout(() => scrollTo(targetId), 0);
+    };
+
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  useEffect(() => {
     const els = document.querySelectorAll(".fade-in");
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -1828,7 +1847,7 @@ export default function Home() {
               <p className="lead">Reach out for quotations, repairs, institutional supply, or general technical assistance. We respond within 24 hours.</p>
               <div className="contact-facts">
                 {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
-                  <div key={String(l)} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
+                  <div key={String(l)} id={l==="Location" ? "Address" : undefined} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
               <div className="social-row">
