@@ -564,7 +564,48 @@ export default function Home() {
       setTimeout(tryScroll, 0);
     };
 
+    const handlePath = () => {
+      const path = (window.location.pathname || "").replace(/\/+$/, "").toLowerCase();
+      if (!path || path === "/") return;
+
+      // Map clean shareable URLs to section/anchor IDs.
+      const map: Record<string, string> = {
+        "/services": "services",
+        "/products": "products",
+        "/about": "about",
+        "/team": "team",
+        "/projects": "projects",
+        "/institutional": "institutional",
+        "/faq": "faq",
+        "/contact": "contact",
+        "/address": "Address",
+        "/repairs": "repairs",
+        "/repair": "repairs",
+      };
+
+      const targetId = map[path];
+      if (!targetId) return;
+
+      const maxAttempts = 30;
+      let attempts = 0;
+      const tryScroll = () => {
+        const el = document.getElementById(targetId);
+        if (!el) {
+          attempts += 1;
+          if (attempts < maxAttempts) setTimeout(tryScroll, 50);
+          return;
+        }
+        el.scrollIntoView({ behavior: "smooth", block: targetId === "Address" ? "center" : "start" });
+        if (path === "/repair" || path === "/repairs") {
+          // Open the repair modal shortly after landing on the repairs section.
+          setTimeout(() => setRepairOpen(true), 250);
+        }
+      };
+      setTimeout(tryScroll, 0);
+    };
+
     handleHash();
+    handlePath();
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
