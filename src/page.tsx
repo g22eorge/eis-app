@@ -8,6 +8,8 @@ function scrollTo(id: string) {
 }
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Eagle%20Info%20Solutions%2C%20Shop%20L28%2C%201st%20Floor%2C%20Nalubega%20Complex%2C%20Bombo%20Road%2C%20Kampala%2C%20Uganda";
+const WHATSAPP_PHONE = "256772006344";
+const waLink = (text: string) => `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
 
 /* ─── DATA ────────────────────────────────────────────────────────────────── */
 
@@ -467,7 +469,7 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
         <div className="cat-cta-row">
           <a
             className="cat-whatsapp"
-            href={`https://wa.me/256772006344?text=${encodeURIComponent(`Hi Eagle Info Solutions 👋\n\nI was browsing your *${catalog.brand} — ${section.title}* catalogue on your website and I'd like to enquire about availability and pricing.\n\n🔗 https://eagleinfosolutions.com\n\nPlease assist. Thank you!`)}`}
+            href={waLink(`Hello Eagle Info Solutions,\n\nI'm viewing your ${catalog.brand} - ${section.title} catalogue on your website and I'd like to enquire about availability and pricing.\n\nWebsite: https://eagleinfosolutions.com\n\nThank you.`)}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1899,7 +1901,7 @@ export default function Home() {
               <h2 className="h2">We're here to help. <b>Get in touch.</b></h2>
               <p className="lead">Reach out for quotations, repairs, institutional supply, or general technical assistance. We respond within 24 hours.</p>
               <div className="contact-facts">
-                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
+                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a> · <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
                   <div key={String(l)} id={l==="Location" ? "Address" : undefined} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
@@ -1907,7 +1909,7 @@ export default function Home() {
                 <a href="https://www.linkedin.com/company/104326797/"           target="_blank" rel="noopener noreferrer" className="soc" aria-label="LinkedIn">
                   <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
-                <a href="https://wa.me/256772006344"     target="_blank" rel="noopener noreferrer" className="soc" aria-label="WhatsApp">
+                <a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer" className="soc" aria-label="WhatsApp">
                   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0zm0 21.496c-1.71 0-3.39-.46-4.84-1.33l-.345-.208-3.6.752.765-3.506-.227-.361C2.508 15.27 2 13.426 2 11.498 2 6.245 6.245 2 11.498 2c5.254 0 9.498 4.245 9.498 9.498 0 5.254-4.244 9.498-9.498 9.498z"/></svg>
                 </a>
                 <a href="mailto:info@eagleinfosolutions.com" className="soc" aria-label="Email">
@@ -2008,7 +2010,7 @@ export default function Home() {
               <a href="tel:+256772006344" className="f-lnk">+256 772 006 344</a>
               <a href="tel:+256754006344" className="f-lnk">+256 754 006 344</a>
               <a href="mailto:info@eagleinfosolutions.com" className="f-lnk">Email Us</a>
-              <a href="https://wa.me/256772006344" target="_blank" rel="noopener noreferrer" className="f-lnk">WhatsApp</a>
+              <a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer" className="f-lnk">WhatsApp</a>
               <a href="https://www.linkedin.com/company/104326797/" target="_blank" rel="noopener noreferrer" className="f-lnk">LinkedIn</a>
               <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>
             </div>
@@ -2035,7 +2037,7 @@ export default function Home() {
 
       {/* ── FLOATING WHATSAPP ── */}
       <a
-        href="https://wa.me/256772006344"
+        href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")}
         target="_blank"
         rel="noopener noreferrer"
         className="wa-float"
