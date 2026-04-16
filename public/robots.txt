@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://eagleinfosolutions.com/sitemap.xml
+Sitemap: https://www.eagleinfosolutions.com/sitemap.xml
 Disallow: /api/
