@@ -4,6 +4,14 @@ import { useState, useEffect, type ReactNode, type CSSProperties } from "react";
 
 type HandoverMethod = "self_dropoff" | "send_with_delivery_person" | "request_pickup" | "";
 
+interface DeviceEntry {
+  device_type: string;       // API enum e.g. "PHONE_IPHONE"
+  device_type_label: string; // Display label e.g. "iPhone"
+  brand: string;
+  model: string;
+  problem_description: string;
+}
+
 interface RepairFormData {
   // Step 1 — Client
   customer_name: string;
@@ -212,8 +220,10 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
   const [form, setForm] = useState<RepairFormData>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState<{ request_number: string; message: string } | null>(null);
+  const [success, setSuccess] = useState<{ request_numbers: string[]; message: string } | null>(null);
   const [honeypot, setHoneypot] = useState("");
+  const [devices, setDevices] = useState<DeviceEntry[]>([]);
+  const [reviewMode, setReviewMode] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -268,8 +278,56 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
     return Object.keys(e).length === 0;
   };
 
-  const next = () => { if (validate(step)) { setStep(s => s + 1); } };
-  const back = () => setStep(s => s - 1);
+  const clearDeviceFields = () => setForm(f => ({ ...f, device_type: "", brand: "", model: "", serial_number: "", problem_description: "" }));
+
+  const saveCurrentDevice = () => {
+    setDevices(d => [...d, {
+      device_type: DEVICE_TYPE_MAP[form.device_type] ?? form.device_type,
+      device_type_label: form.device_type,
+      brand: form.brand,
+      model: form.model.trim(),
+      problem_description: form.problem_description.trim(),
+    }]);
+  };
+
+  const removeDevice = (i: number) => setDevices(d => d.filter((_, idx) => idx !== i));
+
+  const next = () => {
+    if (!validate(step)) return;
+    if (step === 2) {
+      saveCurrentDevice();
+      clearDeviceFields();
+      setErrors({});
+      setReviewMode(true);
+      return;
+    }
+    setStep(s => s + 1);
+  };
+
+  const addAnotherDevice = () => {
+    setReviewMode(false);
+    setStep(1);
+  };
+
+  const continueToHandover = () => {
+    setReviewMode(false);
+    setStep(3);
+  };
+
+  const back = () => {
+    if (reviewMode) {
+      // Put the last device back into the form fields and go to step 2
+      const last = devices[devices.length - 1];
+      if (last) {
+        setDevices(d => d.slice(0, -1));
+        setForm(f => ({ ...f, device_type: last.device_type_label, brand: last.brand, model: last.model, problem_description: last.problem_description }));
+      }
+      setReviewMode(false);
+      setStep(2);
+      return;
+    }
+    setStep(s => s - 1);
+  };
 
   /* ── Submit to MRMS ── */
   const submit = async () => {
@@ -288,14 +346,19 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
       customer_name: form.customer_name.trim(),
       phone: form.phone.trim(),
       preferred_contact_method: form.preferred_contact_method,
-      device_type: DEVICE_TYPE_MAP[form.device_type] ?? form.device_type,
-      brand: form.brand,
-      model: form.model.trim(),
-      problem_description: form.problem_description.trim(),
       handover_method: form.handover_method,
     };
     if (form.email.trim()) payload.email = form.email.trim();
-    if (form.serial_number.trim()) payload.serial_number = form.serial_number.trim();
+
+    if (devices.length > 1) {
+      payload.devices = devices.map(d => ({ device_type: d.device_type, brand: d.brand, model: d.model, problem_description: d.problem_description }));
+    } else {
+      const d = devices[0];
+      payload.device_type = d.device_type;
+      payload.brand = d.brand;
+      payload.model = d.model;
+      payload.problem_description = d.problem_description;
+    }
 
     if (form.handover_method === "self_dropoff") {
       payload.preferred_dropoff_date = form.preferred_dropoff_date;
@@ -331,7 +394,8 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
-        setSuccess({ request_number: data.request_number || data.id || `REQ-${Date.now()}`, message: data.message || "Your repair request has been submitted." });
+        const nums: string[] = data.request_numbers ?? (data.request_number ? [data.request_number] : [`REQ-${Date.now()}`]);
+        setSuccess({ request_numbers: nums, message: data.message || "Your repair request has been submitted." });
       } else {
         const msg = (Array.isArray(data?.errors) ? (data.errors as string[]).join(", ") : null)
           || data?.message
@@ -414,15 +478,28 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                 {success.message}
               </p>
               <div style={{ background: SURFACE, border: "1px solid rgba(201,162,39,0.25)", borderRadius: "16px", padding: "24px", marginBottom: "32px" }}>
-                <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD, marginBottom: "8px" }}>Your Request Reference</div>
-                <div style={{ fontSize: "28px", fontFamily: "'DM Serif Display', serif", color: INK, letterSpacing: "-0.01em" }}>{success.request_number}</div>
-                <div style={{ fontSize: "12px", color: INK3, marginTop: "6px" }}>Keep this reference for follow-up enquiries</div>
+                <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD, marginBottom: "8px" }}>
+                  {success.request_numbers.length > 1 ? "Your Request References" : "Your Request Reference"}
+                </div>
+                {success.request_numbers.length > 1 ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                    {success.request_numbers.map((num, i) => (
+                      <div key={num} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <span style={{ fontSize: "11px", color: INK3, minWidth: "60px" }}>Device {i + 1}</span>
+                        <span style={{ fontSize: "20px", fontFamily: "'DM Serif Display', serif", color: INK }}>{num}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div style={{ fontSize: "28px", fontFamily: "'DM Serif Display', serif", color: INK, letterSpacing: "-0.01em" }}>{success.request_numbers[0]}</div>
+                )}
+                <div style={{ fontSize: "12px", color: INK3, marginTop: "6px" }}>Keep these references for follow-up enquiries</div>
               </div>
               <div className="rr-info-note" style={{ textAlign: "left", marginBottom: "28px" }}>
                 <strong>What happens next:</strong> Submit request → WhatsApp confirmation → Intake review → Device handover → Diagnosis → Quotation → Repair updates
               </div>
               <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-                <a href={`https://api.whatsapp.com/send/?phone=256772006344&text=${encodeURIComponent(`Hello Eagle Info Solutions,\n\nI submitted a repair request. Reference: ${success.request_number}\n\nPlease assist. Thank you.`)}`}
+                <a href={`https://api.whatsapp.com/send/?phone=256772006344&text=${encodeURIComponent(`Hello Eagle Info Solutions,\n\nI submitted a repair request. Reference: ${success.request_numbers.join(", ")}\n\nPlease assist. Thank you.`)}`}
                   target="_blank" rel="noopener noreferrer"
                   style={{ background: "#25D366", color: "#fff", border: "none", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 700, cursor: "pointer", fontFamily: "'Manrope', sans-serif", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0z"/></svg>
@@ -433,7 +510,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={INK3} strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                   Contact Page
                 </a>
-                <button onClick={() => { setSuccess(null); setForm(EMPTY); setStep(0); }}
+                <button onClick={() => { setSuccess(null); setForm(EMPTY); setStep(0); setDevices([]); setReviewMode(false); }}
                   style={{ background: "transparent", border: `1.5px solid ${RULE}`, borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 600, color: INK3, cursor: "pointer", fontFamily: "'Manrope', sans-serif" }}>
                   Submit Another Request
                 </button>
@@ -445,11 +522,17 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
             {/* Step bar */}
             <div className="rr-step-bar">
               <div className="rr-steps">
-                {STEPS.map((s, i) => (
-                  <div key={s} className={`rr-step${i < step ? " done" : i === step ? " active" : ""}`}>
-                    {i < step ? "✓ " : `${i + 1}. `}{s}
-                  </div>
-                ))}
+                {STEPS.map((s, i) => {
+                  const effectiveStep = reviewMode ? 2.5 : step;
+                  const done = i < Math.floor(effectiveStep) || (reviewMode && i === 2);
+                  const active = !reviewMode && i === step;
+                  const label = i === 1 && devices.length > 0 ? `Device${devices.length > 1 ? `s (${devices.length})` : ""}` : s;
+                  return (
+                    <div key={s} className={`rr-step${done ? " done" : active ? " active" : ""}`}>
+                      {done ? "✓ " : `${i + 1}. `}{label}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -494,6 +577,37 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                     <div className="rr-info-note">
                       You will receive a WhatsApp confirmation after submission — please ensure your number is active on WhatsApp.
                     </div>
+                  </div>
+                )}
+
+                {/* ── REVIEW: Devices added ── */}
+                {reviewMode && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                    <div>
+                      <div style={{ fontSize: "22px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "6px" }}>Devices Added</div>
+                      <p style={{ fontSize: "13px", color: INK3, margin: 0 }}>Review the devices below. Add more or continue to handover details.</p>
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                      {devices.map((d, i) => (
+                        <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "16px 18px", border: `1.5px solid ${RULE}`, borderRadius: "14px", background: WHITE }}>
+                          <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "rgba(201,162,39,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: 700, color: GOLD }}>{i + 1}</div>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontSize: "14px", fontWeight: 700, color: INK }}>{d.device_type_label} — {d.brand} {d.model}</div>
+                            <div style={{ fontSize: "12px", color: INK3, marginTop: "3px", lineHeight: 1.5 }}>{d.problem_description.length > 80 ? d.problem_description.slice(0, 80) + "…" : d.problem_description}</div>
+                          </div>
+                          {devices.length > 1 && (
+                            <button type="button" onClick={() => removeDevice(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "#b91c1c", padding: "4px", flexShrink: 0 }} title="Remove">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <button type="button" onClick={addAnotherDevice} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "13px 20px", border: `1.5px dashed ${GOLD}`, borderRadius: "14px", background: "rgba(201,162,39,0.04)", cursor: "pointer", fontSize: "14px", fontWeight: 600, color: GOLD, fontFamily: "'Manrope', sans-serif", width: "100%", justifyContent: "center" }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                      Add Another Device
+                    </button>
+                    <div className="rr-info-note">Each device gets its own request number and is tracked independently. You'll receive one WhatsApp confirmation listing all of them.</div>
                   </div>
                 )}
 
@@ -711,13 +825,18 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
             {/* Footer nav */}
             <div className="rr-footer">
-              {step > 0 && (
+              {(step > 0 || reviewMode) && (
                 <button className="rr-btn-back" onClick={back}>← Back</button>
               )}
               <button className="rr-btn-back" style={{ marginRight: "auto" }} onClick={onClose}>Cancel</button>
-              {step < 3 ? (
+              {reviewMode ? (
+                <button className="rr-btn-next" onClick={continueToHandover}>
+                  Continue to Handover
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              ) : step < 3 ? (
                 <button className="rr-btn-next" onClick={next}>
-                  Continue
+                  {step === 2 ? "Save Device" : "Continue"}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
               ) : (
@@ -729,7 +848,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                     </>
                   ) : (
                     <>
-                      Submit Repair Request
+                      {devices.length > 1 ? `Submit ${devices.length} Repair Requests` : "Submit Repair Request"}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                     </>
                   )}
