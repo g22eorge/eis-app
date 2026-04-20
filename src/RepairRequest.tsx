@@ -652,9 +652,9 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
                     {/* Problem description card */}
                     <div style={{ background: WHITE, border: `1.5px solid ${RULE}`, borderRadius: "16px", padding: "20px", display: "flex", flexDirection: "column", gap: "16px" }}>
-                      <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>What's Wrong</div>
+                      <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>What&apos;s Wrong</div>
                       <Field label="Problem Description" required error={err("problem_description")}
-                        helper='e.g. "Screen cracked after a drop" or "Won't turn on at all, no response to charger"'>
+                        helper={"e.g. \"Screen cracked after a drop\" or \"Won't turn on at all, no response to charger\""}>
                         <Txt id="r-problem" rows={5}
                           placeholder="Describe the issue — what happened, what symptoms you see, how long it's been happening…"
                           value={form.problem_description} onChange={set("problem_description")} error={err("problem_description")} />
