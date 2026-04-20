@@ -1946,7 +1946,7 @@ export default function Home() {
                 <a href="https://www.linkedin.com/company/104326797/" target="_blank" rel="noopener noreferrer" className="soc" aria-label="LinkedIn">
                   <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
-                <a href="https://www.facebook.com/EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="soc" aria-label="Facebook">
+                <a href="https://www.facebook.com/EagleInfoSolutions" target="_blank" rel="noopener noreferrer" className="soc" aria-label="Facebook">
                   <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
                 </a>
                 <a href="https://www.instagram.com/EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="soc" aria-label="Instagram">
@@ -2058,7 +2058,7 @@ export default function Home() {
               <a href="mailto:info@eagleinfosolutions.com" className="f-lnk">Email Us</a>
               <a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer" className="f-lnk">WhatsApp</a>
               <a href="https://www.linkedin.com/company/104326797/" target="_blank" rel="noopener noreferrer" className="f-lnk">LinkedIn</a>
-              <a href="https://www.facebook.com/EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">Facebook</a>
+              <a href="https://www.facebook.com/EagleInfoSolutions" target="_blank" rel="noopener noreferrer" className="f-lnk">Facebook</a>
               <a href="https://www.instagram.com/EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">Instagram</a>
               <a href="https://www.tiktok.com/@EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">TikTok</a>
               <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>
