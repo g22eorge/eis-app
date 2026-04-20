@@ -627,6 +627,43 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const SECTION_META: Record<string, { title: string; description: string }> = {
+      top:           { title: "Eagle Info Solutions SMC Limited | ICT Supply, Repairs & Support - Kampala, Uganda", description: "ACMT-certified Apple repairs, genuine Apple and Windows devices, ICT support, network infrastructure, and institutional procurement across Uganda." },
+      services:      { title: "Our Services | Device Sales, Repairs & ICT Support – Eagle Info Solutions", description: "Device sales, ACMT-certified Apple & Windows repairs, ICT support, networking, power solutions, and software licensing in Kampala, Uganda." },
+      about:         { title: "About Us | ACMT-Certified ICT Company in Kampala – Eagle Info Solutions", description: "Eagle Info Solutions SMC Limited is an ACMT-certified ICT company in Kampala offering Apple repairs, device supply, and professional ICT services across Uganda." },
+      products:      { title: "Product Catalog | Apple, Windows & ICT Devices – Eagle Info Solutions", description: "Browse our catalog of genuine Apple MacBooks, iMacs, Windows laptops, networking equipment, power solutions, and licensed software." },
+      team:          { title: "Our Team | Eagle Info Solutions SMC Limited", description: "Meet the certified technicians and professionals behind Eagle Info Solutions — delivering reliable ICT services across Uganda." },
+      projects:      { title: "Our Projects | Apps & Digital Solutions – Eagle Info Solutions", description: "Explore digital products built by Eagle Info Solutions: EagleStays, MRMS, Flowly, and more apps serving Uganda." },
+      institutional: { title: "Institutional Procurement | Tenders & RFQ – Eagle Info Solutions", description: "We support schools, NGOs, corporates, and government entities with compliant RFQ/ITB responses, device supply, deployment, and after-sales support." },
+      faq:           { title: "FAQs | Common Questions About Our Services – Eagle Info Solutions", description: "Answers to frequently asked questions about Eagle Info Solutions repairs, pricing, warranties, and ICT services in Kampala." },
+      repairs:       { title: "Computer Repairs | ACMT-Certified Apple & Windows Repairs in Kampala", description: "ACMT-certified Apple logic board, screen, and data recovery repairs. Windows laptop and desktop repairs across all major brands in Kampala." },
+      contact:       { title: "Contact Us | Eagle Info Solutions – Kampala, Uganda", description: "Get in touch with Eagle Info Solutions at Shop L28, Nalubega Complex, Kampala. Call +256 772 006 344 or send us a message." },
+    };
+
+    const setMeta = (id: string) => {
+      const meta = SECTION_META[id];
+      if (!meta) return;
+      document.title = meta.title;
+      const tag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+      if (tag) tag.content = meta.description;
+    };
+
+    const sections = Object.keys(SECTION_META)
+      .map(id => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) setMeta(visible[0].target.id);
+      },
+      { threshold: 0.3 }
+    );
+    sections.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Count-up for about stats
     const countEls = document.querySelectorAll('.an-val[data-target]');
