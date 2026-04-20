@@ -90,7 +90,7 @@ const DEVICE_TYPE_MAP: Record<string, string> = {
   "Other": "OTHER",
 };
 const BRANDS = ["Apple", "Dell", "HP", "Lenovo", "Acer", "Asus", "Samsung", "Huawei", "MSI", "Other"];
-const STEPS = ["Your Details", "Your Device", "The Problem", "Device Handover"];
+const STEPS = ["Your Details", "Your Device", "Device Handover"];
 const GOLD = "#C9A227";
 const INK = "#0f0f0f";
 const INK3 = "#666";
@@ -252,12 +252,10 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
       if (!form.device_type) e.device_type = "Select a device type";
       if (!form.brand) e.brand = "Select a brand";
       if (!form.model.trim()) e.model = "Enter the device model";
-    }
-    if (s === 2) {
       if (!form.problem_description.trim()) e.problem_description = "Please describe the problem";
       else if (form.problem_description.trim().length < 20) e.problem_description = "Please provide a bit more detail — minimum 20 characters";
     }
-    if (s === 3) {
+    if (s === 2) {
       if (!form.handover_method) e.handover_method = "Please choose how your device will reach us";
       if (form.handover_method === "self_dropoff") {
         if (!form.preferred_dropoff_date) e.preferred_dropoff_date = "Select a preferred drop-off date";
@@ -294,7 +292,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
   const next = () => {
     if (!validate(step)) return;
-    if (step === 2) {
+    if (step === 1) {
       saveCurrentDevice();
       clearDeviceFields();
       setErrors({});
@@ -311,19 +309,25 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
   const continueToHandover = () => {
     setReviewMode(false);
-    setStep(3);
+    setStep(2);
   };
 
   const back = () => {
+    if (step === 2) {
+      // Going back from Handover returns to the device review panel
+      setReviewMode(true);
+      setStep(1);
+      return;
+    }
     if (reviewMode) {
-      // Put the last device back into the form fields and go to step 2
+      // Restore the last saved device into the form and go back to device step
       const last = devices[devices.length - 1];
       if (last) {
         setDevices(d => d.slice(0, -1));
         setForm(f => ({ ...f, device_type: last.device_type_label, brand: last.brand, model: last.model, problem_description: last.problem_description }));
       }
       setReviewMode(false);
-      setStep(2);
+      setStep(1);
       return;
     }
     setStep(s => s - 1);
@@ -331,7 +335,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
   /* ── Submit to MRMS ── */
   const submit = async () => {
-    if (!validate(3)) return;
+    if (!validate(2)) return;
     setSubmitting(true);
 
     const apiBase = import.meta.env.VITE_MRMS_API_BASE_URL;
@@ -524,8 +528,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
             <div className="rr-step-bar">
               <div className="rr-steps">
                 {STEPS.map((s, i) => {
-                  const effectiveStep = reviewMode ? 2.5 : step;
-                  const done = i < Math.floor(effectiveStep) || (reviewMode && i === 2);
+                  const done = reviewMode ? i <= 1 : i < step;
                   const active = !reviewMode && i === step;
                   const label = i === 1 && devices.length > 0 ? `Device${devices.length > 1 ? `s (${devices.length})` : ""}` : s;
                   return (
@@ -612,60 +615,65 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                   </div>
                 )}
 
-                {/* ── STEP 2: Your Device ── */}
+                {/* ── STEP 2: Your Device + Problem ── */}
                 {step === 1 && (
                   <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                     <div>
-                      <div style={{ fontSize: "22px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "6px" }}>Your Device</div>
-                      <p style={{ fontSize: "13px", color: INK3, margin: 0 }}>Tell us what device needs repair. The more specific, the faster we can prepare.</p>
-                    </div>
-                    <Field label="Device Type" required error={err("device_type")}>
-                      <Sel id="r-dtype" value={form.device_type} onChange={set("device_type")} error={err("device_type")}>
-                        <option value="">Select device type</option>
-                        {DEVICE_TYPES.map(d => <option key={d}>{d}</option>)}
-                      </Sel>
-                    </Field>
-                    <Field label="Brand" required error={err("brand")}>
-                      <Sel id="r-brand" value={form.brand} onChange={set("brand")} error={err("brand")}>
-                        <option value="">Select brand</option>
-                        {BRANDS.map(b => <option key={b}>{b}</option>)}
-                      </Sel>
-                    </Field>
-                    <Field label="Model" required error={err("model")} helper='e.g. "MacBook Pro 14-inch M4" or "Dell XPS 15 9530"'>
-                      <Inp id="r-model" placeholder="Device model" value={form.model} onChange={set("model")} error={err("model")} />
-                    </Field>
-                    <Field label="Serial Number" helper="Optional — found in Settings > About or on the device label. Helps us prepare parts.">
-                      <Inp id="r-serial" placeholder="e.g. C02X1234ABCD" value={form.serial_number} onChange={set("serial_number")} />
-                    </Field>
-                  </div>
-                )}
-
-                {/* ── STEP 3: The Problem ── */}
-                {step === 2 && (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                    <div>
-                      <div style={{ fontSize: "22px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "6px" }}>The Problem</div>
-                      <p style={{ fontSize: "13px", color: INK3, margin: 0 }}>Describe what's wrong in as much detail as you can. This helps our technician prepare before your device arrives.</p>
-                    </div>
-                    <Field label="Problem Description" required error={err("problem_description")}
-                      helper={`e.g. "Screen cracked after a drop — backlight still works but display is shattered", or "Won't turn on at all, no response to charger"`}>
-                      <Txt id="r-problem" rows={6}
-                        placeholder="Describe the issue in detail — what happened, what symptoms you see, how long it's been happening…"
-                        value={form.problem_description} onChange={set("problem_description")} error={err("problem_description")} />
-                    </Field>
-                    {form.problem_description.trim().length > 0 && (
-                      <div style={{ fontSize: "11px", color: form.problem_description.trim().length < 20 ? "#b91c1c" : "#22c55e" }}>
-                        {form.problem_description.trim().length} / 20 characters minimum
+                      <div style={{ fontSize: "22px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "6px" }}>
+                        {devices.length > 0 ? `Device ${devices.length + 1}` : "Your Device"}
                       </div>
-                    )}
+                      <p style={{ fontSize: "13px", color: INK3, margin: 0 }}>Tell us what device needs repair and describe the issue — the more detail, the faster we can prepare.</p>
+                    </div>
+
+                    {/* Device details card */}
+                    <div style={{ background: SURFACE, borderRadius: "16px", padding: "20px", display: "flex", flexDirection: "column", gap: "16px" }}>
+                      <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>Device Details</div>
+                      <Field label="Device Type" required error={err("device_type")}>
+                        <Sel id="r-dtype" value={form.device_type} onChange={set("device_type")} error={err("device_type")}>
+                          <option value="">Select device type</option>
+                          {DEVICE_TYPES.map(d => <option key={d}>{d}</option>)}
+                        </Sel>
+                      </Field>
+                      <div className="rr-grid2">
+                        <Field label="Brand" required error={err("brand")}>
+                          <Sel id="r-brand" value={form.brand} onChange={set("brand")} error={err("brand")}>
+                            <option value="">Select brand</option>
+                            {BRANDS.map(b => <option key={b}>{b}</option>)}
+                          </Sel>
+                        </Field>
+                        <Field label="Model" required error={err("model")} helper='e.g. "MacBook Pro 14-inch M4"'>
+                          <Inp id="r-model" placeholder="Device model" value={form.model} onChange={set("model")} error={err("model")} />
+                        </Field>
+                      </div>
+                      <Field label="Serial Number" helper="Optional — found in Settings › About or on the device label">
+                        <Inp id="r-serial" placeholder="e.g. C02X1234ABCD" value={form.serial_number} onChange={set("serial_number")} />
+                      </Field>
+                    </div>
+
+                    {/* Problem description card */}
+                    <div style={{ background: WHITE, border: `1.5px solid ${RULE}`, borderRadius: "16px", padding: "20px", display: "flex", flexDirection: "column", gap: "16px" }}>
+                      <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>What's Wrong</div>
+                      <Field label="Problem Description" required error={err("problem_description")}
+                        helper='e.g. "Screen cracked after a drop" or "Won't turn on at all, no response to charger"'>
+                        <Txt id="r-problem" rows={5}
+                          placeholder="Describe the issue — what happened, what symptoms you see, how long it's been happening…"
+                          value={form.problem_description} onChange={set("problem_description")} error={err("problem_description")} />
+                      </Field>
+                      {form.problem_description.trim().length > 0 && (
+                        <div style={{ fontSize: "11px", color: form.problem_description.trim().length < 20 ? "#b91c1c" : "#22c55e", marginTop: "-8px" }}>
+                          {form.problem_description.trim().length} / 20 characters minimum
+                        </div>
+                      )}
+                    </div>
+
                     <div className="rr-info-note">
                       <strong>Common issues we repair:</strong> Cracked screens · Battery replacement · Logic board failure · Liquid damage · Won't turn on · Keyboard problems · Overheating · Data recovery · Software issues
                     </div>
                   </div>
                 )}
 
-                {/* ── STEP 4: Device Handover ── */}
-                {step === 3 && (
+                {/* ── STEP 3: Device Handover ── */}
+                {step === 2 && (
                   <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                     <div>
                       <div style={{ fontSize: "22px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "6px" }}>Device Handover</div>
@@ -835,9 +843,9 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                   Continue to Handover
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
-              ) : step < 3 ? (
+              ) : step < 2 ? (
                 <button className="rr-btn-next" onClick={next}>
-                  {step === 2 ? "Save Device" : "Continue"}
+                  {step === 1 ? "Save Device" : "Continue"}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
               ) : (
