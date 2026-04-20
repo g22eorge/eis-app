@@ -398,6 +398,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
         setSuccess({ request_numbers: nums, message: data.message || "Your repair request has been submitted." });
       } else {
         const msg = (Array.isArray(data?.errors) ? (data.errors as string[]).join(", ") : null)
+          || data?.error
           || data?.message
           || "Submission failed. Please try again or contact us directly.";
         setErrors({ submit: msg });
