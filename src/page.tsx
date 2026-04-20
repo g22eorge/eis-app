@@ -912,10 +912,10 @@ export default function Home() {
         .why-panel::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.15),transparent 65%)}
         .why-panel::after{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,rgba(201,162,39,0.03),transparent);pointer-events:none}
         .why-title{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:6px;letter-spacing:-0.01em;position:relative;z-index:1}
-        .why-sub{font-size:13px;font-weight:400;color:rgba(255,255,255,0.35);margin-bottom:20px;position:relative;z-index:1}
+        .why-sub{font-size:13px;font-weight:400;color:rgba(255,255,255,0.60);margin-bottom:20px;position:relative;z-index:1}
         .why-list{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
         .why-item-t{font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);margin-bottom:3px}
-        .why-item-d{font-size:12px;font-weight:300;color:rgba(255,255,255,0.35);line-height:1.7}
+        .why-item-d{font-size:12px;font-weight:300;color:rgba(255,255,255,0.60);line-height:1.7}
 
         /* ── TEAM ──────────────────────────────────────────────────── */
         .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
@@ -975,7 +975,7 @@ export default function Home() {
         .if-icon{color:var(--gold);margin-bottom:12px}
         .if-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
         .if-t{font-size:14px;font-weight:600;color:rgba(255,255,255,0.88);margin-bottom:7px}
-        .if-b{font-size:13px;font-weight:300;color:rgba(255,255,255,0.36);line-height:1.72}
+        .if-b{font-size:13px;font-weight:300;color:rgba(255,255,255,0.60);line-height:1.72}
         .inst-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
         .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;transition:all 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
@@ -1037,13 +1037,13 @@ export default function Home() {
         .footer-watermark{position:absolute;right:-40px;bottom:-60px;width:420px;opacity:0.028;pointer-events:none;filter:invert(1);user-select:none}
         .footer-top{width:100%;padding:68px var(--pad) 52px;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:52px;border-bottom:1px solid rgba(201,162,39,0.1)}
         .f-name{font-size:16px;font-weight:700;letter-spacing:-0.02em;color:#fff;margin-bottom:10px}
-        .f-desc{font-size:13px;font-weight:300;color:rgba(255,255,255,0.28);line-height:1.8;margin-bottom:20px}
+        .f-desc{font-size:13px;font-weight:300;color:rgba(255,255,255,0.60);line-height:1.8;margin-bottom:20px}
         .f-detail{font-size:12px;font-weight:400;color:rgba(255,255,255,0.22);line-height:2}
         .f-detail a{color:rgba(255,255,255,0.38);text-decoration:none}
         .f-detail a:hover{color:var(--gold)}
         .f-col-h{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.45);margin-bottom:20px}
         .f-links{display:flex;flex-direction:column;gap:12px}
-        .f-lnk{font-size:13px;font-weight:400;color:rgba(255,255,255,0.35);background:none;border:none;cursor:pointer;text-align:left;padding:0;text-decoration:none;transition:color 0.15s;font-family:'Manrope',sans-serif}
+        .f-lnk{font-size:13px;font-weight:400;color:rgba(255,255,255,0.60);background:none;border:none;cursor:pointer;text-align:left;padding:0;text-decoration:none;transition:color 0.15s;font-family:'Manrope',sans-serif}
         .f-lnk:hover{color:var(--gold)}
         .footer-bottom{width:100%;padding:26px var(--pad);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
         .f-copy{font-size:12px;font-weight:300;color:rgba(255,255,255,0.65)}
