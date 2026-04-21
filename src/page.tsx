@@ -90,6 +90,45 @@ const REVIEWER_DATA = [
   { name:"A A",               stars:5, date:"2 years ago", text:null, meta:"2 reviews · 2 photos" },
 ];
 
+/* ─── REPAIR PRICING ──────────────────────────────────────────────────────── */
+
+const REPAIR_PRICING = [
+  {
+    key: "apple",
+    title: "Apple Repairs",
+    sub: "MacBook · iPhone · iPad · iMac",
+    accent: "#1d1d1f",
+    waMsg: "Hi Eagle Info Solutions,\n\nI need an Apple device repair. Could you advise on pricing and availability?\n\nThank you.",
+    items: [
+      { name:"MacBook screen replacement",   from:"320,000" },
+      { name:"MacBook battery replacement",  from:"150,000" },
+      { name:"MacBook keyboard replacement", from:"200,000" },
+      { name:"iPhone screen replacement",    from:"80,000"  },
+      { name:"iPhone battery replacement",   from:"50,000"  },
+      { name:"iPad screen replacement",      from:"200,000" },
+      { name:"Logic board diagnosis",        from:"50,000"  },
+      { name:"Data recovery",                from:"150,000" },
+    ],
+  },
+  {
+    key: "windows",
+    title: "Windows PC Repairs",
+    sub: "Laptop · Desktop · All-in-One",
+    accent: "#0078D4",
+    waMsg: "Hi Eagle Info Solutions,\n\nI need a Windows PC repair. Could you advise on pricing and availability?\n\nThank you.",
+    items: [
+      { name:"Laptop screen replacement",    from:"200,000" },
+      { name:"Battery replacement",          from:"100,000" },
+      { name:"Keyboard replacement",         from:"70,000"  },
+      { name:"RAM / SSD upgrade (labour)",   from:"50,000"  },
+      { name:"OS installation & setup",      from:"35,000"  },
+      { name:"Virus removal & cleanup",      from:"25,000"  },
+      { name:"Data recovery",                from:"150,000" },
+      { name:"Water damage assessment",      from:"50,000"  },
+    ],
+  },
+];
+
 /* ─── PRODUCT CATALOG ─────────────────────────────────────────────────────── */
 
 type ModelEntry = { model:string; year:string; chip:string; specs:string; badge?:string };
@@ -1217,6 +1256,30 @@ export default function Home() {
           .cat-cta-row{padding:12px 20px}
         }
 
+        /* ── REPAIR PRICING ───────────────────────────────────────── */
+        .rp-wrap{width:100%;margin:44px 0 48px}
+        .rp-diag-banner{display:flex;align-items:center;gap:14px;background:var(--gold-subtle);border:1px solid rgba(201,162,39,0.25);border-radius:14px;padding:14px 20px;margin-bottom:20px}
+        .rp-diag-icon{width:34px;height:34px;border-radius:50%;background:rgba(201,162,39,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold-dark,#8a6c14)}
+        .rp-diag-title{font-size:14px;font-weight:600;color:var(--ink);display:block;margin-bottom:2px}
+        .rp-diag-sub{font-size:12px;color:var(--ink-3)}
+        .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .rp-card{background:var(--white);border:1px solid var(--rule);border-radius:20px;padding:24px;display:flex;flex-direction:column;transition:border-color 0.2s,box-shadow 0.2s}
+        .rp-card:hover{border-color:rgba(201,162,39,0.35);box-shadow:0 4px 28px rgba(0,0,0,0.07)}
+        .rp-card-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+        .rp-card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .rp-card-title{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;margin-bottom:2px}
+        .rp-card-sub{font-size:12px;color:var(--ink-4);font-weight:500}
+        .rp-list{flex:1;border-top:1px solid var(--rule);margin-bottom:18px}
+        .rp-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule)}
+        .rp-row:last-child{border-bottom:none}
+        .rp-name{font-size:13px;color:var(--ink-2);font-weight:500;line-height:1.4}
+        .rp-price{font-size:12px;color:var(--ink-3);white-space:nowrap;flex-shrink:0}
+        .rp-price strong{color:var(--ink);font-weight:700}
+        .rp-enquire-wa{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:#fff;background:#25D366;border-radius:12px;padding:12px 20px;text-decoration:none;transition:opacity 0.15s;margin-top:auto}
+        .rp-enquire-wa:hover{opacity:0.88}
+        .rp-note{font-size:12px;color:var(--ink-4);text-align:center;margin:16px 0 0;line-height:1.6}
+        @media(max-width:640px){.rp-grid{grid-template-columns:1fr}}
+
         /* ── REVIEWER PILL / EXPAND ───────────────────────────────── */
         .reviewer-pill{font-size:12px;font-weight:500;color:var(--ink-3);background:var(--white);border:1px solid var(--rule);border-radius:20px;padding:5px 14px;text-decoration:none;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
         .reviewer-pill:hover,.reviewer-pill.active{border-color:var(--gold);color:var(--ink);background:var(--white)}
@@ -1924,6 +1987,50 @@ export default function Home() {
               </div>
             ))}
           </div>
+          {/* ── Pricing Guide ── */}
+          <div className="rp-wrap">
+            <div className="rp-diag-banner">
+              <div className="rp-diag-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              </div>
+              <div>
+                <span className="rp-diag-title">Device Diagnosis — <strong>UGX 50,000</strong></span>
+                <span className="rp-diag-sub">Applied toward repair cost if you proceed</span>
+              </div>
+            </div>
+            <div className="rp-grid">
+              {REPAIR_PRICING.map(cat=>(
+                <div key={cat.key} className="rp-card">
+                  <div className="rp-card-head">
+                    <div className="rp-card-icon" style={{background:`${cat.accent}10`,border:`1px solid ${cat.accent}20`}}>
+                      {cat.key==="apple"
+                        ? <svg viewBox="0 0 24 24" height="20" fill={cat.accent}><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>
+                        : <svg viewBox="0 0 24 24" height="20" fill="none" stroke={cat.accent} strokeWidth="1.8" strokeLinecap="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+                      }
+                    </div>
+                    <div>
+                      <div className="rp-card-title">{cat.title}</div>
+                      <div className="rp-card-sub">{cat.sub}</div>
+                    </div>
+                  </div>
+                  <div className="rp-list">
+                    {cat.items.map(item=>(
+                      <div key={item.name} className="rp-row">
+                        <span className="rp-name">{item.name}</span>
+                        <span className="rp-price">From <strong>{item.from}</strong></span>
+                      </div>
+                    ))}
+                  </div>
+                  <a className="rp-enquire-wa" href={waLink(cat.waMsg)} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" height="14" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Enquire about {cat.title}
+                  </a>
+                </div>
+              ))}
+            </div>
+            <p className="rp-note">All prices are starting from in UGX and vary by device model and condition. Final quote confirmed after in-person assessment.</p>
+          </div>
+
           <button className="btn-gold" style={{fontSize:"16px",padding:"16px 40px"}} onClick={()=>setRepairOpen(true)}>
             Request a Repair →
           </button>
