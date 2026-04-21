@@ -478,7 +478,41 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
     return ()=>{ document.removeEventListener("keydown",esc); document.body.style.overflow=""; };
   },[onClose]);
 
+  const [query, setQuery] = useState("");
   const section = data.sections[tab];
+  const q = query.trim().toLowerCase();
+
+  const renderCard = (item: ModelEntry, i: number) => (
+    <div key={i} className="cat-card">
+      <div className="cat-card-top">
+        <div>
+          <div className="cat-model">
+            {item.model}
+            {item.badge && <span className="cat-badge">{item.badge}</span>}
+          </div>
+          <div className="cat-chip">{item.chip !== "—" ? item.chip : "Accessory"}</div>
+        </div>
+        <span className="cat-year">{item.year}</span>
+      </div>
+      <div className="cat-spec-tags">
+        {item.specs.split(" · ").map((s,j)=>(
+          <span key={j} className="cat-spec-tag">{s}</span>
+        ))}
+      </div>
+      <div className="cat-card-foot">
+        <span className="cat-price">Enquire for pricing</span>
+        <a
+          className="cat-mini-wa"
+          href={waLink(`Hi Eagle Info Solutions,\n\nI'm interested in the ${item.model} (${item.year}).\nProcessor: ${item.chip}\n\nCould you share availability and pricing?\n\nThank you.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" height="11" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Quick Enquire
+        </a>
+      </div>
+    </div>
+  );
 
   const scrollToContact = () => {
     onClose();
@@ -510,60 +544,84 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
           <button className="cat-close" onClick={onClose} aria-label="Close">×</button>
         </div>
 
-        {/* Category tabs */}
-        <div className="cat-tabs">
-          {data.sections.map((s,i)=>(
-            <button key={s.title} className={`cat-tab${tab===i?" active":""}`} onClick={()=>setTab(i)}>
-              {s.title}<span className="cat-tab-count">{s.items.length}</span>
-            </button>
-          ))}
+        {/* Search */}
+        <div className="cat-search-wrap">
+          <svg className="cat-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input
+            className="cat-search"
+            type="search"
+            placeholder="Search models, chips, specs…"
+            value={query}
+            onChange={e=>setQuery(e.target.value)}
+          />
+          {query && <button className="cat-search-clear" onClick={()=>setQuery("")} aria-label="Clear">×</button>}
         </div>
 
-        {/* Model grid */}
-        <div className="cat-body">
-          {CATALOG_DESC[`${catalog.key}.${section.title}`] && (
-            <p className="cat-section-desc">{CATALOG_DESC[`${catalog.key}.${section.title}`]}</p>
-          )}
-          <div className="cat-cards-grid">
-            {section.items.map((item,i)=>(
-              <div key={i} className="cat-card">
-                <div className="cat-card-top">
-                  <div>
-                    <div className="cat-model">
-                      {item.model}
-                      {item.badge && <span className="cat-badge">{item.badge}</span>}
-                    </div>
-                    <div className="cat-chip">{item.chip !== "—" ? item.chip : "Accessory"}</div>
-                  </div>
-                  <span className="cat-year">{item.year}</span>
-                </div>
-                <div className="cat-spec-tags">
-                  {item.specs.split(" · ").map((s,j)=>(
-                    <span key={j} className="cat-spec-tag">{s}</span>
-                  ))}
-                </div>
-                <div className="cat-card-foot">
-                  <span className="cat-price">Enquire for pricing</span>
-                  <a
-                    className="cat-mini-wa"
-                    href={waLink(`Hi Eagle Info Solutions,\n\nI'm interested in the ${item.model} (${item.year}).\nProcessor: ${item.chip}\n\nCould you share availability and pricing?\n\nThank you.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <svg viewBox="0 0 24 24" height="11" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                    Quick Enquire
-                  </a>
-                </div>
-              </div>
+        {/* Category tabs — hidden while searching */}
+        {!q && (
+          <div className="cat-tabs">
+            {data.sections.map((s,i)=>(
+              <button key={s.title} className={`cat-tab${tab===i?" active":""}`} onClick={()=>setTab(i)}>
+                {s.title}<span className="cat-tab-count">{s.items.length}</span>
+              </button>
             ))}
           </div>
+        )}
+
+        {/* Body */}
+        <div className="cat-body">
+          {q ? (()=>{
+            const hits = data.sections.flatMap(s=>
+              s.items
+                .filter(item=>
+                  item.model.toLowerCase().includes(q)||
+                  item.chip.toLowerCase().includes(q)||
+                  item.specs.toLowerCase().includes(q)||
+                  item.year.includes(q)||
+                  (item.badge?.toLowerCase().includes(q)??false)
+                )
+                .map(item=>({...item,_sec:s.title}))
+            );
+            if(!hits.length) return(
+              <div className="cat-search-empty">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <p>No results for "<strong>{query}</strong>"</p>
+                <button onClick={()=>setQuery("")}>Clear search</button>
+              </div>
+            );
+            return(
+              <>
+                <p className="cat-search-count">{hits.length} result{hits.length!==1?"s":""} for "<strong>{query}</strong>"</p>
+                {data.sections.map(s=>{
+                  const grp=hits.filter(h=>h._sec===s.title);
+                  if(!grp.length) return null;
+                  return(
+                    <div key={s.title} style={{display:"flex",flexDirection:"column",gap:"10px"}}>
+                      <div className="cat-search-group-label">{s.title}</div>
+                      <div className="cat-cards-grid">{grp.map((item,i)=>renderCard(item,i))}</div>
+                    </div>
+                  );
+                })}
+              </>
+            );
+          })() : (
+            <>
+              {CATALOG_DESC[`${catalog.key}.${section.title}`] && (
+                <p className="cat-section-desc">{CATALOG_DESC[`${catalog.key}.${section.title}`]}</p>
+              )}
+              <div className="cat-cards-grid">{section.items.map((item,i)=>renderCard(item,i))}</div>
+            </>
+          )}
         </div>
 
         {/* Footer CTA */}
         <div className="cat-cta-row">
           <a
             className="cat-whatsapp"
-            href={waLink(`Hello Eagle Info Solutions,\n\nI'm viewing your ${catalog.brand} - ${section.title} catalogue on your website and I'd like to enquire about availability and pricing.\n\nWebsite: https://eagleinfosolutions.com\n\nThank you.`)}
+            href={waLink(q
+              ? `Hello Eagle Info Solutions,\n\nI searched for "${query}" in your ${catalog.brand} catalogue and would like to enquire about availability and pricing.\n\nWebsite: https://eagleinfosolutions.com\n\nThank you.`
+              : `Hello Eagle Info Solutions,\n\nI'm viewing your ${catalog.brand} - ${section.title} catalogue on your website and I'd like to enquire about availability and pricing.\n\nWebsite: https://eagleinfosolutions.com\n\nThank you.`
+            )}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1239,6 +1297,21 @@ export default function Home() {
         .cat-mini-wa:hover{background:rgba(37,211,102,0.16);border-color:rgba(37,211,102,0.4)}
         .cat-tab-count{display:inline-block;font-size:10px;font-weight:700;background:rgba(0,0,0,0.07);border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
         .cat-tab.active .cat-tab-count{background:rgba(255,255,255,0.25)}
+        .cat-search-wrap{position:relative;display:flex;align-items:center;padding:14px 36px 0;flex-shrink:0}
+        .cat-search-icon{position:absolute;left:52px;color:var(--ink-4);pointer-events:none;flex-shrink:0}
+        .cat-search{width:100%;border:1px solid var(--rule);border-radius:10px;padding:10px 36px 10px 36px;font-size:13px;color:var(--ink);background:#f8f8f6;outline:none;transition:border-color 0.15s,box-shadow 0.15s;-webkit-appearance:none}
+        .cat-search:focus{border-color:rgba(201,162,39,0.5);box-shadow:0 0 0 3px rgba(201,162,39,0.1);background:#fff}
+        .cat-search-clear{position:absolute;right:52px;width:22px;height:22px;border:none;background:rgba(0,0,0,0.06);cursor:pointer;color:var(--ink-3);display:flex;align-items:center;justify-content:center;font-size:14px;border-radius:50%;line-height:1}
+        .cat-search-clear:hover{background:rgba(0,0,0,0.12);color:var(--ink)}
+        .cat-search-count{font-size:12px;color:var(--ink-3);margin:0;padding-bottom:4px}
+        .cat-search-count strong{color:var(--ink);font-weight:700}
+        .cat-search-group-label{font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-4);padding:4px 0 2px}
+        .cat-search-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;padding:60px 20px;text-align:center;color:var(--ink-4)}
+        .cat-search-empty p{font-size:14px;color:var(--ink-3);margin:0}
+        .cat-search-empty strong{color:var(--ink)}
+        .cat-search-empty button{font-size:13px;font-weight:600;color:var(--gold-dark,#8a6c14);background:var(--gold-subtle);border:1px solid rgba(201,162,39,0.3);border-radius:8px;padding:8px 18px;cursor:pointer;transition:all 0.15s}
+        .cat-search-empty button:hover{background:rgba(201,162,39,0.18)}
+        @media(max-width:768px){.cat-search-wrap{padding:12px 20px 0}.cat-search-icon{left:36px}.cat-search-clear{right:36px}}
         .cat-cta-row{display:flex;align-items:center;gap:10px;padding:16px 36px 20px;border-top:1px solid var(--rule);flex-shrink:0}
         .cat-whatsapp{display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;border:none;border-radius:12px;width:48px;height:48px;cursor:pointer;transition:opacity 0.15s;text-decoration:none;flex-shrink:0}
         .cat-whatsapp:hover{opacity:0.85}
