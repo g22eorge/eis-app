@@ -524,7 +524,7 @@ export default function Home() {
   useEffect(() => {
     const fn = () => {
       setScrolled(window.scrollY > 60);
-      setShowTop(window.scrollY > 500);
+      setShowTop(window.scrollY > 300);
       const el = document.querySelector('.scroll-progress') as HTMLElement;
       if (el) {
         const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
@@ -1226,7 +1226,7 @@ export default function Home() {
         }
 
         /* ── SCROLL TO TOP ──────────────────────────────────────────── */
-        .top-float{position:fixed;bottom:28px;left:24px;width:44px;height:44px;border-radius:50%;background:rgba(10,10,15,0.85);border:1px solid rgba(201,162,39,0.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9000;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 0.3s,transform 0.3s,border-color 0.2s,box-shadow 0.2s}
+        .top-float{position:fixed;bottom:28px;left:24px;width:44px;height:44px;border-radius:50%;background:rgba(10,10,15,0.85);border:1px solid rgba(201,162,39,0.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10000;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 0.3s,transform 0.3s,border-color 0.2s,box-shadow 0.2s}
         .top-float.visible{opacity:1;transform:translateY(0);pointer-events:auto}
         .top-float:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(201,162,39,0.3)}
         .top-float svg{stroke:var(--gold);fill:none;stroke-width:2.2;width:18px;height:18px}
