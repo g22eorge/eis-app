@@ -1519,93 +1519,18 @@ export default function Home() {
 
           {/* ── Product Device Showcase ── */}
           <div className="products-visual">
-            {/* MacBook */}
+            {/* Apple — single card */}
             <div className="pv-card">
-              <div className="pv-visual">
-                <svg width="156" height="102" viewBox="0 0 156 102" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs><linearGradient id="pvMacScr" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#07070e"/><stop offset="100%" stopColor="#090912"/></linearGradient></defs>
-                  <rect x="7" y="2" width="142" height="86" rx="7" fill="#c2c2c2" stroke="#a8a8a8" strokeWidth="1"/>
-                  <rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/>
-                  <rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvMacScr)"/>
-                  <rect x="15" y="9" width="126" height="11" rx="3" fill="rgba(0,0,0,0.45)"/>
-                  <circle cx="23" cy="14.5" r="2.5" fill="#ff5f57"/><circle cx="30" cy="14.5" r="2.5" fill="#febc2e"/><circle cx="37" cy="14.5" r="2.5" fill="#28c840"/>
-                  <rect x="21" y="27" width="52" height="3" rx="1.5" fill="rgba(201,162,39,0.7)"/>
-                  <rect x="21" y="34" width="88" height="2" rx="1" fill="rgba(255,255,255,0.14)"/>
-                  <rect x="21" y="40" width="70" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
-                  <rect x="21" y="48" width="46" height="16" rx="3" fill="rgba(201,162,39,0.08)" stroke="rgba(201,162,39,0.2)" strokeWidth="0.5"/>
-                  <rect x="73" y="48" width="46" height="16" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
-                  <rect x="21" y="70" width="114" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="21" y="70" width="76" height="7" rx="2" fill="rgba(201,162,39,0.14)"/>
-                  <rect x="70" y="4" width="16" height="3" rx="1.5" fill="#040408"/>
-                  <rect x="7" y="87" width="142" height="2" rx="1" fill="#a0a0a0"/>
-                  <rect x="0" y="88" width="156" height="14" rx="5" fill="#b8b8b8" stroke="#a0a0a0" strokeWidth="0.8"/>
-                  <rect x="60" y="91" width="36" height="9" rx="3" fill="#a8a8a8"/>
-                </svg>
+              <div className="pv-visual" style={{display:"flex",alignItems:"flex-end",justifyContent:"center",gap:"10px",height:"120px"}}>
+                {/* MacBook */}
+                <svg width="100" height="66" viewBox="0 0 156 102" fill="none"><defs><linearGradient id="pvMacScr2" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#07070e"/><stop offset="100%" stopColor="#090912"/></linearGradient></defs><rect x="7" y="2" width="142" height="86" rx="7" fill="#c2c2c2" stroke="#a8a8a8" strokeWidth="1"/><rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/><rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvMacScr2)"/><rect x="15" y="9" width="126" height="11" rx="3" fill="rgba(0,0,0,0.45)"/><circle cx="23" cy="14.5" r="2.5" fill="#ff5f57"/><circle cx="30" cy="14.5" r="2.5" fill="#febc2e"/><circle cx="37" cy="14.5" r="2.5" fill="#28c840"/><rect x="21" y="27" width="52" height="3" rx="1.5" fill="rgba(201,162,39,0.7)"/><rect x="21" y="34" width="88" height="2" rx="1" fill="rgba(255,255,255,0.14)"/><rect x="21" y="48" width="46" height="16" rx="3" fill="rgba(201,162,39,0.08)" stroke="rgba(201,162,39,0.2)" strokeWidth="0.5"/><rect x="7" y="87" width="142" height="2" rx="1" fill="#a0a0a0"/><rect x="0" y="88" width="156" height="14" rx="5" fill="#b8b8b8" stroke="#a0a0a0" strokeWidth="0.8"/><rect x="60" y="91" width="36" height="9" rx="3" fill="#a8a8a8"/></svg>
+                {/* iPhone */}
+                <svg width="34" height="62" viewBox="0 0 70 128" fill="none"><rect x="1" y="1" width="68" height="126" rx="16" fill="#1c1c1e" stroke="#2c2c2e" strokeWidth="1"/><rect x="5" y="5" width="60" height="118" rx="13" fill="#000"/><rect x="23" y="9" width="24" height="8" rx="4" fill="#1c1c1e"/><rect x="9" y="24" width="52" height="32" rx="6" fill="rgba(255,255,255,0.03)"/><circle cx="20" cy="36" r="7" fill="rgba(201,162,39,0.1)" stroke="rgba(201,162,39,0.2)" strokeWidth="0.7"/><circle cx="20" cy="36" r="3.5" fill="rgba(201,162,39,0.5)"/><rect x="32" y="30" width="24" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/><rect x="9" y="62" width="24" height="24" rx="6" fill="rgba(201,162,39,0.08)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.7"/><rect x="37" y="62" width="24" height="24" rx="6" fill="rgba(255,255,255,0.04)"/><rect x="2" y="30" width="3" height="18" rx="1.5" fill="#2a2a2a"/><rect x="65" y="38" width="3" height="22" rx="1.5" fill="#2a2a2a"/></svg>
               </div>
               <div className="pv-badge">Apple</div>
-              <div className="pv-label">MacBook Pro & Air</div>
-              <div className="pv-sub">M-series chips · New & Certified Refurbished</div>
-              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all models →</button>
-            </div>
-
-            {/* iPhone */}
-            <div className="pv-card">
-              <div className="pv-visual">
-                <svg width="70" height="128" viewBox="0 0 70 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="1" y="1" width="68" height="126" rx="16" fill="#1c1c1e" stroke="#2c2c2e" strokeWidth="1"/>
-                  <rect x="5" y="5" width="60" height="118" rx="13" fill="#000"/>
-                  <rect x="23" y="9" width="24" height="8" rx="4" fill="#1c1c1e"/>
-                  <rect x="9" y="24" width="52" height="32" rx="6" fill="rgba(255,255,255,0.03)"/>
-                  <circle cx="20" cy="36" r="7" fill="rgba(201,162,39,0.1)" stroke="rgba(201,162,39,0.2)" strokeWidth="0.7"/>
-                  <circle cx="20" cy="36" r="3.5" fill="rgba(201,162,39,0.5)"/>
-                  <rect x="32" y="30" width="24" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/>
-                  <rect x="32" y="37" width="16" height="2.5" rx="1.25" fill="rgba(255,255,255,0.2)"/>
-                  <rect x="32" y="43" width="20" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
-                  <rect x="9" y="62" width="24" height="24" rx="6" fill="rgba(201,162,39,0.08)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.7"/>
-                  <rect x="37" y="62" width="24" height="24" rx="6" fill="rgba(255,255,255,0.04)"/>
-                  <rect x="9" y="90" width="24" height="24" rx="6" fill="rgba(255,255,255,0.04)"/>
-                  <rect x="37" y="90" width="24" height="24" rx="6" fill="rgba(40,200,64,0.07)"/>
-                  <rect x="27" y="119" width="16" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
-                  <rect x="2" y="30" width="3" height="18" rx="1.5" fill="#2a2a2a"/>
-                  <rect x="2" y="52" width="3" height="12" rx="1.5" fill="#2a2a2a"/>
-                  <rect x="65" y="38" width="3" height="22" rx="1.5" fill="#2a2a2a"/>
-                </svg>
-              </div>
-              <div className="pv-badge">Apple</div>
-              <div className="pv-label">iPhone & Accessories</div>
-              <div className="pv-sub">Latest models · Genuine sealed stock</div>
-              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all models →</button>
-            </div>
-
-            {/* iPad */}
-            <div className="pv-card">
-              <div className="pv-visual">
-                <svg width="152" height="110" viewBox="0 0 152 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs><linearGradient id="pvIpadScr" x1="13" y1="8" x2="139" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#07070e"/><stop offset="100%" stopColor="#090910"/></linearGradient></defs>
-                  <rect x="1" y="1" width="150" height="108" rx="12" fill="#c5c5c5" stroke="#b0b0b0" strokeWidth="1"/>
-                  <rect x="11" y="7" width="130" height="96" rx="6" fill="#040408"/>
-                  <rect x="13" y="9" width="126" height="92" rx="5" fill="url(#pvIpadScr)"/>
-                  <rect x="2" y="44" width="4" height="16" rx="2" fill="#b0b0b0"/>
-                  <rect x="2" y="62" width="4" height="10" rx="2" fill="#b0b0b0"/>
-                  <rect x="13" y="9" width="28" height="92" rx="0" fill="rgba(0,0,0,0.12)"/>
-                  <rect x="18" y="18" width="16" height="3" rx="1.5" fill="rgba(201,162,39,0.6)"/>
-                  <rect x="18" y="25" width="14" height="2.5" rx="1.25" fill="rgba(255,255,255,0.18)"/>
-                  <rect x="18" y="31" width="16" height="2.5" rx="1.25" fill="rgba(255,255,255,0.1)"/>
-                  <rect x="18" y="37" width="12" height="2.5" rx="1.25" fill="rgba(255,255,255,0.1)"/>
-                  <rect x="18" y="43" width="14" height="2.5" rx="1.25" fill="rgba(255,255,255,0.1)"/>
-                  <rect x="49" y="18" width="84" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/>
-                  <rect x="49" y="25" width="84" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
-                  <rect x="49" y="32" width="60" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
-                  <rect x="49" y="42" width="38" height="26" rx="4" fill="rgba(201,162,39,0.07)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.5"/>
-                  <rect x="93" y="42" width="38" height="26" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
-                  <rect x="49" y="76" width="84" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="49" y="76" width="58" height="7" rx="2" fill="rgba(201,162,39,0.1)"/>
-                  <rect x="49" y="87" width="84" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="49" y="87" width="40" height="7" rx="2" fill="rgba(255,255,255,0.05)"/>
-                  <circle cx="142" cy="55" r="5" fill="#b8b8b8" stroke="#a8a8a8" strokeWidth="0.5"/>
-                </svg>
-              </div>
-              <div className="pv-badge">Apple</div>
-              <div className="pv-label">iPad & Tablets</div>
-              <div className="pv-sub">iPad Air · iPad Pro · All storage configs</div>
-              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all models →</button>
+              <div className="pv-label">MacBook · iPhone · iPad</div>
+              <div className="pv-sub">Full Apple lineup · M-series · Genuine stock</div>
+              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all Apple models →</button>
             </div>
 
             {/* Windows Laptop */}
