@@ -488,6 +488,7 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
 
 export default function Home() {
   const [scrolled,   setScrolled]   = useState(false);
+  const [showTop,    setShowTop]    = useState(false);
   const [activeSvc,  setActiveSvc]  = useState(0);
   const [menuOpen,   setMenuOpen]   = useState(false);
   const [form,       setForm]       = useState({ name:"", org:"", email:"", phone:"", service:"", message:"" });
@@ -523,6 +524,7 @@ export default function Home() {
   useEffect(() => {
     const fn = () => {
       setScrolled(window.scrollY > 60);
+      setShowTop(window.scrollY > 500);
       const el = document.querySelector('.scroll-progress') as HTMLElement;
       if (el) {
         const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
@@ -1223,6 +1225,12 @@ export default function Home() {
           .team-grid,.partners-grid,.projects-grid{grid-template-columns:1fr}
         }
 
+        /* ── SCROLL TO TOP ──────────────────────────────────────────── */
+        .top-float{position:fixed;bottom:28px;left:24px;width:44px;height:44px;border-radius:50%;background:rgba(10,10,15,0.85);border:1px solid rgba(201,162,39,0.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9000;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 0.3s,transform 0.3s,border-color 0.2s,box-shadow 0.2s}
+        .top-float.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+        .top-float:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(201,162,39,0.3)}
+        .top-float svg{stroke:var(--gold);fill:none;stroke-width:2.2;width:18px;height:18px}
+        @media(max-width:480px){.top-float{bottom:72px;left:16px;width:42px;height:42px}}
         /* ── FLOATING WHATSAPP ─────────────────────────────────────── */
         .wa-float{
           position:fixed;bottom:80px;right:24px;z-index:8000;
@@ -2083,6 +2091,15 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* ── SCROLL TO TOP ── */}
+      <button
+        className={`top-float${showTop?" visible":""}`}
+        onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}
+        aria-label="Scroll to top"
+      >
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
 
       {/* ── FLOATING WHATSAPP ── */}
       <a
