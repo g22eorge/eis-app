@@ -1533,36 +1533,37 @@ export default function Home() {
               <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all Apple models →</button>
             </div>
 
-            {/* Windows Laptop */}
+            {/* HP */}
             <div className="pv-card">
               <div className="pv-visual">
-                <svg width="156" height="102" viewBox="0 0 156 102" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs><linearGradient id="pvWinScr" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#080810"/><stop offset="100%" stopColor="#0a0a14"/></linearGradient></defs>
-                  <rect x="7" y="2" width="142" height="86" rx="7" fill="#2e2e30" stroke="#1e1e20" strokeWidth="1"/>
-                  <rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/>
-                  <rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvWinScr)"/>
-                  <rect x="15" y="71" width="126" height="9" rx="0" fill="rgba(0,0,0,0.5)"/>
-                  <rect x="58" y="74" width="10" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
-                  <rect x="21" y="16" width="76" height="3" rx="1.5" fill="rgba(255,255,255,0.45)"/>
-                  <rect x="21" y="23" width="114" height="2" rx="1" fill="rgba(255,255,255,0.09)"/>
-                  <rect x="21" y="29" width="88" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
-                  <rect x="21" y="38" width="52" height="22" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
-                  <rect x="80" y="38" width="52" height="22" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
-                  <rect x="21" y="65" width="114" height="4" rx="1.5" fill="rgba(255,255,255,0.02)"/>
-                  <circle cx="78" cy="5" r="1.5" fill="#1a1a1c"/>
-                  <rect x="7" y="87" width="142" height="2" rx="1" fill="#1e1e20"/>
-                  <rect x="0" y="88" width="156" height="14" rx="5" fill="#262628" stroke="#1c1c1e" strokeWidth="0.8"/>
-                  <rect x="60" y="91" width="36" height="9" rx="3" fill="#1e1e20"/>
-                </svg>
+                <svg width="156" height="102" viewBox="0 0 156 102" fill="none"><defs><linearGradient id="pvHPScr" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#001830"/><stop offset="100%" stopColor="#002244"/></linearGradient></defs><rect x="7" y="2" width="142" height="86" rx="7" fill="#2e2e30" stroke="#1e1e20" strokeWidth="1"/><rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/><rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvHPScr)"/><rect x="15" y="71" width="126" height="9" fill="rgba(0,0,0,0.5)"/><rect x="21" y="16" width="60" height="3" rx="1.5" fill="rgba(0,150,214,0.9)"/><rect x="21" y="23" width="114" height="2" rx="1" fill="rgba(255,255,255,0.09)"/><rect x="21" y="29" width="88" height="2" rx="1" fill="rgba(255,255,255,0.06)"/><rect x="21" y="38" width="52" height="22" rx="4" fill="rgba(0,150,214,0.08)" stroke="rgba(0,150,214,0.25)" strokeWidth="0.5"/><rect x="80" y="38" width="52" height="22" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/><circle cx="78" cy="5" r="1.5" fill="#1a1a1c"/><rect x="7" y="87" width="142" height="2" rx="1" fill="#1e1e20"/><rect x="0" y="88" width="156" height="14" rx="5" fill="#262628" stroke="#1c1c1e" strokeWidth="0.8"/><rect x="60" y="91" width="36" height="9" rx="3" fill="#1e1e20"/></svg>
               </div>
-              <div className="pv-badge">Windows</div>
-              <div className="pv-label">Laptops & Desktops</div>
-              <div className="pv-sub">Dell · HP · Lenovo · All leading brands</div>
-              <div className="pv-btn-row">
-                <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Dell",key:"dell"})}>Dell →</button>
-                <button className="pv-view-btn" onClick={()=>setCatalog({brand:"HP",key:"hp"})}>HP →</button>
-                <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Lenovo",key:"lenovo"})}>Lenovo →</button>
+              <div className="pv-badge" style={{background:"rgba(0,150,214,0.15)",color:"#0096D6",borderColor:"rgba(0,150,214,0.3)"}}>HP</div>
+              <div className="pv-label">HP Laptops & Printers</div>
+              <div className="pv-sub">EliteBook · ProBook · Enterprise hardware</div>
+              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"HP",key:"hp"})}>View HP models →</button>
+            </div>
+
+            {/* Dell */}
+            <div className="pv-card">
+              <div className="pv-visual">
+                <svg width="156" height="102" viewBox="0 0 156 102" fill="none"><defs><linearGradient id="pvDellScr" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#001020"/><stop offset="100%" stopColor="#001828"/></linearGradient></defs><rect x="7" y="2" width="142" height="86" rx="7" fill="#2e2e30" stroke="#1e1e20" strokeWidth="1"/><rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/><rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvDellScr)"/><rect x="15" y="71" width="126" height="9" fill="rgba(0,0,0,0.5)"/><rect x="21" y="16" width="60" height="3" rx="1.5" fill="rgba(0,123,184,0.9)"/><rect x="21" y="23" width="114" height="2" rx="1" fill="rgba(255,255,255,0.09)"/><rect x="21" y="29" width="88" height="2" rx="1" fill="rgba(255,255,255,0.06)"/><rect x="21" y="38" width="52" height="22" rx="4" fill="rgba(0,123,184,0.08)" stroke="rgba(0,123,184,0.25)" strokeWidth="0.5"/><rect x="80" y="38" width="52" height="22" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/><circle cx="78" cy="5" r="1.5" fill="#1a1a1c"/><rect x="7" y="87" width="142" height="2" rx="1" fill="#1e1e20"/><rect x="0" y="88" width="156" height="14" rx="5" fill="#262628" stroke="#1c1c1e" strokeWidth="0.8"/><rect x="60" y="91" width="36" height="9" rx="3" fill="#1e1e20"/></svg>
               </div>
+              <div className="pv-badge" style={{background:"rgba(0,123,184,0.15)",color:"#007DB8",borderColor:"rgba(0,123,184,0.3)"}}>Dell</div>
+              <div className="pv-label">Dell Laptops & Desktops</div>
+              <div className="pv-sub">XPS · Latitude · Inspiron · Workstations</div>
+              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Dell",key:"dell"})}>View Dell models →</button>
+            </div>
+
+            {/* Lenovo */}
+            <div className="pv-card">
+              <div className="pv-visual">
+                <svg width="156" height="102" viewBox="0 0 156 102" fill="none"><defs><linearGradient id="pvLenScr" x1="15" y1="9" x2="141" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#1a0000"/><stop offset="100%" stopColor="#220000"/></linearGradient></defs><rect x="7" y="2" width="142" height="86" rx="7" fill="#2e2e30" stroke="#1e1e20" strokeWidth="1"/><rect x="13" y="7" width="130" height="75" rx="4" fill="#040408"/><rect x="15" y="9" width="126" height="71" rx="3" fill="url(#pvLenScr)"/><rect x="15" y="71" width="126" height="9" fill="rgba(0,0,0,0.5)"/><rect x="21" y="16" width="60" height="3" rx="1.5" fill="rgba(230,0,18,0.9)"/><rect x="21" y="23" width="114" height="2" rx="1" fill="rgba(255,255,255,0.09)"/><rect x="21" y="29" width="88" height="2" rx="1" fill="rgba(255,255,255,0.06)"/><rect x="21" y="38" width="52" height="22" rx="4" fill="rgba(230,0,18,0.08)" stroke="rgba(230,0,18,0.25)" strokeWidth="0.5"/><rect x="80" y="38" width="52" height="22" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/><circle cx="78" cy="5" r="1.5" fill="#1a1a1c"/><rect x="7" y="87" width="142" height="2" rx="1" fill="#1e1e20"/><rect x="0" y="88" width="156" height="14" rx="5" fill="#262628" stroke="#1c1c1e" strokeWidth="0.8"/><rect x="60" y="91" width="36" height="9" rx="3" fill="#1e1e20"/></svg>
+              </div>
+              <div className="pv-badge" style={{background:"rgba(230,0,18,0.12)",color:"#E60012",borderColor:"rgba(230,0,18,0.3)"}}>Lenovo</div>
+              <div className="pv-label">Lenovo Laptops & Servers</div>
+              <div className="pv-sub">ThinkPad · IdeaPad · Server solutions</div>
+              <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Lenovo",key:"lenovo"})}>View Lenovo models →</button>
             </div>
           </div>
 
