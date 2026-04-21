@@ -394,6 +394,39 @@ const CATALOG: Record<string,BrandCatalog> = {
   },
 };
 
+const CATALOG_DESC: Record<string,string> = {
+  "apple.MacBook Air":               "Ultra-thin, fanless, all-day battery. The everyday Mac powered by M-series chips — ideal for students, travellers, and everyday professionals.",
+  "apple.MacBook Pro":               "Maximum performance in a portable form. Choose 14\" or 16\" with M3, M4, or M5 Pro/Max for video editing, development, and scientific workloads.",
+  "apple.iMac":                      "An all-in-one desktop with a 4.5K Retina display, M-series silicon, and a clean minimal footprint. Available in 7 colours for home or office.",
+  "apple.iPhone":                    "The full iPhone lineup from XS to iPhone 17 Pro Max. Genuine stock with all storage variants — Face ID on every model since iPhone X.",
+  "apple.iPad":                      "Tablets for education, creativity, and productivity — from the affordable iPad 9th Gen to the ultra-thin M4 iPad Pro with OLED display.",
+  "apple.Mac mini":                  "The most affordable Mac. Compact, powerful, and versatile — bring your own display and peripherals for home use, creative work, or server deployments.",
+  "apple.Mac Studio":                "A desktop powerhouse for creative professionals. M-series Max and Ultra chips designed for video production, 3D, and AI workloads.",
+  "apple.AirPods":                   "Apple's full wireless audio range — from AirPods 4 entry earbuds to AirPods Pro 2 with ANC and AirPods Max over-ear headphones.",
+  "apple.Keyboards, Mouse & Trackpad": "Apple's wireless peripherals. Rechargeable via USB-C, available in multiple colours, and optimised for Mac and iPad workflows.",
+  "apple.iPad Magic Keyboards":      "Transform your iPad Pro or iPad Air into a laptop. Floating cantilever design, built-in trackpad, and USB-C passthrough charging.",
+  "hp.EliteBook":                    "HP's flagship business laptop — MIL-SPEC 810H certified, HP Wolf Security built-in, and Intel vPro for enterprise IT management.",
+  "hp.ProBook":                      "Mid-range business laptops balancing performance, security, and value. Ideal for SMBs and distributed office teams.",
+  "hp.Spectre & Envy":               "HP's premium lifestyle and creative laptops. OLED touch displays, 2-in-1 hinges, and ultra-thin aluminium chassis for demanding users.",
+  "hp.Pavilion & Victus":            "Affordable everyday laptops and entry-level gaming machines. Good value for home, school, and general office tasks.",
+  "hp.ZBook Workstations":           "Mobile workstations for engineers, architects, and media professionals. ISV-certified with professional NVIDIA RTX graphics.",
+  "hp.HP Desktops & All-in-One":     "Business desktops, All-in-One PCs, and tower workstations for enterprise procurement and institutional deployments.",
+  "hp.HP Printers":                  "LaserJet, OfficeJet, and DesignJet printers for office productivity, finance, and large-format CAD and GIS printing environments.",
+  "dell.XPS Series":                 "Dell's premium consumer ultrabook line. InfinityEdge OLED displays, aluminium chassis, and Thunderbolt 4 in a slim portable form.",
+  "dell.Latitude Business":          "Dell's business workhorse — MIL-SPEC 810H, vPro management, long lifecycle support, and optional 4G/5G for remote teams.",
+  "dell.Inspiron & Vostro":          "Reliable everyday laptops for home users and small businesses. Solid build quality and good performance at accessible price points.",
+  "dell.Alienware & Gaming":         "Premium gaming laptops with NVIDIA RTX graphics, Cherry MX keyboards, and Cryo-Tech advanced thermal management systems.",
+  "dell.Precision Workstations":     "ISV-certified mobile workstations built for CAD, BIM, simulation, and GPU-intensive professional workflows.",
+  "dell.Dell Desktops & Monitors":   "OptiPlex business desktops, All-in-One PCs, and UltraSharp professional monitors for office and enterprise deployments.",
+  "lenovo.ThinkPad X1 Series":       "Lenovo's flagship ultrabook. Legendary ThinkPad keyboard, carbon-fibre chassis, and 12+ MIL-SPEC certifications for the field.",
+  "lenovo.ThinkPad T Series":        "The business standard ThinkPad. Consistent keyboard feel, strong security, and broad configurability across every generation.",
+  "lenovo.ThinkPad P Workstations":  "Mobile workstations with NVIDIA RTX professional graphics and ISV certifications for engineering, architecture, and media workflows.",
+  "lenovo.ThinkPad L & E Series":    "Entry-to-mid business ThinkPads. Affordable and reliable for large corporate rollouts, schools, and NGO technology programmes.",
+  "lenovo.IdeaPad & Yoga":           "Consumer and creative laptops with OLED displays, 360° hinges, and multimedia-focused performance at mid-range prices.",
+  "lenovo.Legion Gaming":            "Lenovo's dedicated gaming line — high-refresh IPS and MiniLED displays, NVIDIA RTX, and advanced vapour chamber cooling.",
+  "lenovo.ThinkCentre & Desktops":   "Compact and tower business desktops for office deployments. Tiny form factor PCs that save desk space without sacrificing performance.",
+};
+
 /* ─── CATALOG OVERLAY COMPONENT ──────────────────────────────────────────── */
 
 function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}; onClose:()=>void }) {
@@ -442,27 +475,50 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
         {/* Category tabs */}
         <div className="cat-tabs">
           {data.sections.map((s,i)=>(
-            <button key={s.title} className={`cat-tab${tab===i?" active":""}`} onClick={()=>setTab(i)}>{s.title}</button>
+            <button key={s.title} className={`cat-tab${tab===i?" active":""}`} onClick={()=>setTab(i)}>
+              {s.title}<span className="cat-tab-count">{s.items.length}</span>
+            </button>
           ))}
         </div>
 
         {/* Model grid */}
         <div className="cat-body">
-          {section.items.map((item,i)=>(
-            <div key={i} className="cat-card">
-              <div className="cat-card-top">
-                <div>
-                  <div className="cat-model">
-                    {item.model}
-                    {item.badge && <span className="cat-badge">{item.badge}</span>}
+          {CATALOG_DESC[`${catalog.key}.${section.title}`] && (
+            <p className="cat-section-desc">{CATALOG_DESC[`${catalog.key}.${section.title}`]}</p>
+          )}
+          <div className="cat-cards-grid">
+            {section.items.map((item,i)=>(
+              <div key={i} className="cat-card">
+                <div className="cat-card-top">
+                  <div>
+                    <div className="cat-model">
+                      {item.model}
+                      {item.badge && <span className="cat-badge">{item.badge}</span>}
+                    </div>
+                    <div className="cat-chip">{item.chip !== "—" ? item.chip : "Accessory"}</div>
                   </div>
-                  <div className="cat-chip">{item.chip}</div>
+                  <span className="cat-year">{item.year}</span>
                 </div>
-                <span className="cat-year">{item.year}</span>
+                <div className="cat-spec-tags">
+                  {item.specs.split(" · ").map((s,j)=>(
+                    <span key={j} className="cat-spec-tag">{s}</span>
+                  ))}
+                </div>
+                <div className="cat-card-foot">
+                  <span className="cat-price">Enquire for pricing</span>
+                  <a
+                    className="cat-mini-wa"
+                    href={waLink(`Hi Eagle Info Solutions,\n\nI'm interested in the ${item.model} (${item.year}).\nProcessor: ${item.chip}\n\nCould you share availability and pricing?\n\nThank you.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg viewBox="0 0 24 24" height="11" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Quick Enquire
+                  </a>
+                </div>
               </div>
-              <div className="cat-specs">{item.specs}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* Footer CTA */}
@@ -1127,15 +1183,24 @@ export default function Home() {
         .cat-tabs::-webkit-scrollbar{display:none}
         .cat-tab{font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:7px 16px;border-radius:20px;border:1px solid var(--rule);background:transparent;color:var(--ink-4);cursor:pointer;white-space:nowrap;transition:all 0.15s;flex-shrink:0}
         .cat-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-        .cat-body{flex:1;overflow-y:auto;padding:24px 36px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-content:start}
-        .cat-card{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s,box-shadow 0.2s;background:#fff}
+        .cat-body{flex:1;overflow-y:auto;padding:20px 36px 40px;display:flex;flex-direction:column;gap:14px}
+        .cat-section-desc{font-size:13px;color:var(--ink-3);line-height:1.65;margin:0;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+        .cat-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-content:start}
+        .cat-card{border:1px solid var(--rule);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color 0.2s,box-shadow 0.2s;background:#fff}
         .cat-card:hover{border-color:rgba(201,162,39,0.4);box-shadow:0 4px 24px rgba(0,0,0,0.08)}
         .cat-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-        .cat-model{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.3}
-        .cat-year{font-size:11px;font-weight:600;color:var(--ink-4);background:var(--bg);border-radius:5px;padding:3px 8px;white-space:nowrap;flex-shrink:0}
-        .cat-chip{font-size:12px;font-weight:600;color:var(--ink-3);margin-top:2px}
-        .cat-specs{font-size:12px;color:var(--ink-4);line-height:1.7;border-top:1px solid var(--rule);padding-top:8px;margin-top:2px}
-        .cat-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--gold-subtle);color:var(--gold-dark,#8a6b00);border:1px solid rgba(201,162,39,0.25);margin-left:6px;vertical-align:middle}
+        .cat-model{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.3}
+        .cat-year{font-size:11px;font-weight:600;color:var(--ink-4);background:#f2f2f0;border-radius:5px;padding:3px 8px;white-space:nowrap;flex-shrink:0}
+        .cat-chip{font-size:11px;font-weight:600;color:var(--ink-3);margin-top:2px}
+        .cat-spec-tags{display:flex;flex-wrap:wrap;gap:4px;padding-top:9px;border-top:1px solid var(--rule);margin-top:2px}
+        .cat-spec-tag{font-size:11px;color:var(--ink-3);background:#f5f5f3;border-radius:5px;padding:3px 8px;white-space:nowrap;line-height:1.4}
+        .cat-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--gold-subtle);color:var(--gold-dark,#8a6b00);border:1px solid rgba(201,162,39,0.25);margin-left:6px;vertical-align:middle}
+        .cat-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--rule);margin-top:2px}
+        .cat-price{font-size:11px;font-weight:500;color:var(--ink-4)}
+        .cat-mini-wa{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#1a9c4e;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.22);border-radius:7px;padding:5px 10px;text-decoration:none;transition:all 0.15s;flex-shrink:0;white-space:nowrap}
+        .cat-mini-wa:hover{background:rgba(37,211,102,0.16);border-color:rgba(37,211,102,0.4)}
+        .cat-tab-count{display:inline-block;font-size:10px;font-weight:700;background:rgba(0,0,0,0.07);border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+        .cat-tab.active .cat-tab-count{background:rgba(255,255,255,0.25)}
         .cat-cta-row{display:flex;align-items:center;gap:10px;padding:16px 36px 20px;border-top:1px solid var(--rule);flex-shrink:0}
         .cat-whatsapp{display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;border:none;border-radius:12px;width:48px;height:48px;cursor:pointer;transition:opacity 0.15s;text-decoration:none;flex-shrink:0}
         .cat-whatsapp:hover{opacity:0.85}
@@ -1147,7 +1212,8 @@ export default function Home() {
         @media(max-width:768px){
           .cat-header{padding:20px 20px 16px}
           .cat-tabs{padding:12px 20px 0}
-          .cat-body{padding:16px 20px 32px;grid-template-columns:1fr}
+          .cat-body{padding:12px 20px 32px}
+          .cat-cards-grid{grid-template-columns:1fr}
           .cat-cta-row{padding:12px 20px}
         }
 
