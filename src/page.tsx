@@ -107,7 +107,7 @@ const REPAIR_PRICING = [
       { name:"iPhone battery replacement",   from:"50,000"  },
       { name:"iPad screen replacement",      from:"200,000" },
       { name:"Logic board diagnosis",        from:"50,000"  },
-      { name:"Data recovery",                from:"150,000" },
+      { name:"Water damage repairs",         from:"120,000" },
     ],
   },
   {
@@ -123,8 +123,7 @@ const REPAIR_PRICING = [
       { name:"RAM / SSD upgrade (labour)",   from:"50,000"  },
       { name:"OS installation & setup",      from:"35,000"  },
       { name:"Virus removal & cleanup",      from:"25,000"  },
-      { name:"Data recovery",                from:"150,000" },
-      { name:"Water damage assessment",      from:"50,000"  },
+      { name:"Water damage repairs",          from:"120,000" },
     ],
   },
 ];
