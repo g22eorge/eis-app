@@ -835,30 +835,52 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
             {/* Service assurance notice — shown only on the final submit step */}
             {step === 2 && !reviewMode && (
-              <div style={{
-                margin: "0 24px 16px",
-                padding: "14px 16px",
-                borderRadius: "10px",
-                border: `1px solid ${RULE}`,
-                background: SURFACE,
-                fontSize: "13px",
-              }}>
-                <div style={{ fontWeight: 700, color: INK, marginBottom: "6px" }}>Service Assurance</div>
-                <div style={{ color: "#888", lineHeight: 1.5, marginBottom: "10px" }}>
-                  Your repair will be handled by Eagle Info Solutions. For specialized cases, we may engage verified technical partners under our supervision.
-                  We remain fully responsible for your device, repair quality, and all communication.
+              <div style={{ margin: "0 24px 16px" }}>
+                <div style={{
+                  background: SURFACE,
+                  borderRadius: "14px",
+                  padding: "20px 20px 16px",
+                  border: `1px solid ${RULE}`,
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
+                    <div style={{
+                      width: "34px", height: "34px", borderRadius: "50%", flexShrink: 0,
+                      background: `rgba(201,162,39,0.12)`,
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                    }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div style={{ fontSize: "14px", fontWeight: 700, color: INK }}>Service Assurance</div>
+                  </div>
+                  <p style={{ fontSize: "12.5px", color: INK3, lineHeight: 1.6, margin: "0 0 14px" }}>
+                    Your repair will be handled by Eagle Info Solutions. For specialised cases, we may engage verified technical partners under our supervision. We remain fully responsible for your device, repair quality, and all communication.
+                  </p>
+                  <label style={{
+                    display: "flex", alignItems: "flex-start", gap: "12px", cursor: "pointer",
+                    background: WHITE, borderRadius: "10px", padding: "12px 14px",
+                    border: `2px solid ${agreedToServiceTerms ? GOLD : RULE}`,
+                    transition: "border-color 0.15s",
+                  }}>
+                    <div style={{
+                      marginTop: "1px", width: "18px", height: "18px", borderRadius: "50%", flexShrink: 0,
+                      border: `2px solid ${agreedToServiceTerms ? GOLD : "#ccc"}`,
+                      background: agreedToServiceTerms ? GOLD : "transparent",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      transition: "all 0.15s",
+                    }}>
+                      {agreedToServiceTerms && <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5l2 2 4-4" stroke={WHITE} strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>}
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={agreedToServiceTerms}
+                      onChange={(e) => setAgreedToServiceTerms(e.target.checked)}
+                      style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
+                    />
+                    <span style={{ fontSize: "12.5px", color: agreedToServiceTerms ? INK : INK3, lineHeight: 1.55, transition: "color 0.15s" }}>
+                      I understand and agree that Eagle Info Solutions manages all repairs, including those handled by verified partner technicians.
+                    </span>
+                  </label>
                 </div>
-                <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer" }}>
-                  <input
-                    type="checkbox"
-                    checked={agreedToServiceTerms}
-                    onChange={(e) => setAgreedToServiceTerms(e.target.checked)}
-                    style={{ marginTop: "2px", width: "15px", height: "15px", flexShrink: 0, accentColor: GOLD, cursor: "pointer" }}
-                  />
-                  <span style={{ color: "#888", lineHeight: 1.5 }}>
-                    I understand and agree that Eagle Info Solutions manages all repairs, including those handled by verified partner technicians.
-                  </span>
-                </label>
               </div>
             )}
 
