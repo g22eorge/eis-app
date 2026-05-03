@@ -1392,19 +1392,28 @@ export default function Home() {
           .svc-layout{grid-template-columns:220px 1fr}
         }
         @media(max-width:768px){
-          :root{--pad:22px}
+          :root{--pad:20px}
           .testimonials-grid{grid-template-columns:1fr}
           .nav-links,.nav-right{display:none}
           .hamburger{display:flex}
-          .hero{padding-bottom:60px}
-          .hero-h1{font-size:38px}
-          .hero-contact-bar{flex-direction:column;gap:12px}
-          .sec{padding:70px var(--pad)}
+          .hero{padding-bottom:52px}
+          .hero-h1{font-size:34px;margin-bottom:18px}
+          .hero-body{font-size:15px;line-height:1.7;margin-bottom:24px}
+          .hero-contact-bar{flex-direction:column;gap:10px}
+          .hero-contact-bar .hero-contact-item:last-child{display:none}
+          .hero-actions{gap:10px;margin-bottom:28px}
+          .sec{padding:60px var(--pad)}
+          .sec-sm{padding:52px var(--pad)}
+          .h2{margin-bottom:12px}
+          .lead{font-size:15px;line-height:1.65}
+          .about-body{font-size:14px;line-height:1.72;margin-bottom:12px}
           .svc-layout{grid-template-columns:1fr}
           .svc-sidebar{border-right:none;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px;padding:12px}
           .svc-btn{flex:1;min-width:110px;justify-content:center}
           .svc-btn-num{display:none}
-          .svc-content{padding:32px}
+          .svc-content{padding:24px}
+          .svc-title{font-size:22px}
+          .svc-body{font-size:14px;line-height:1.72;margin-bottom:24px}
           .supply-grid{grid-template-columns:1fr}
           .team-grid{grid-template-columns:1fr 1fr}
           .products-visual{grid-template-columns:1fr 1fr;gap:10px}
@@ -1421,9 +1430,26 @@ export default function Home() {
           .footer-top{grid-template-columns:1fr;gap:32px}
           .footer-bottom{flex-direction:column;align-items:flex-start}
           .about-nums{grid-template-columns:1fr 1fr}
+          .value-body{font-size:12px;line-height:1.65}
+          .proj-body{font-size:12px;line-height:1.65}
+          .sp-item{font-size:12px}
+          .why-item-d{font-size:11px}
         }
         @media(max-width:480px){
           .team-grid,.partners-grid,.projects-grid{grid-template-columns:1fr}
+          .hero-h1{font-size:28px}
+          .hero-body{font-size:14px;line-height:1.65}
+          .hero-contact-bar .hero-contact-item:nth-child(n+2){display:none}
+          .lead{font-size:14px;line-height:1.6}
+          .h2{font-size:26px}
+          .about-body{font-size:13px;line-height:1.68}
+          .svc-content{padding:18px}
+          .svc-body{font-size:13px}
+          .svc-title{font-size:20px}
+          .sec{padding:48px var(--pad)}
+          .sec-sm{padding:44px var(--pad)}
+          .proj-body{font-size:12px}
+          .value-body{font-size:11px}
         }
 
         /* ── SCROLL TO TOP ──────────────────────────────────────────── */
