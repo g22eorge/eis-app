@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Eagle Info Solutions SMC Limited — Company Profile 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A227;
+    --gold-light: #e8c84a;
+    --ink: #0f0f0f;
+    --ink-2: #2a2a2a;
+    --ink-3: #555;
+    --white: #fff;
+    --off: #fafaf8;
+    --surface: #f3f1ec;
+    --rule: #e5e2da;
+    --dark: #0a0a0f;
+    --dark-2: #111118;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Manrope', -apple-system, sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* ── PAGE STRUCTURE ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 12mm;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media print {
+    body { margin: 0; }
+    .page {
+      margin: 0;
+      page-break-after: always;
+      width: 210mm;
+      min-height: 297mm;
+    }
+    .page:last-child { page-break-after: avoid; }
+    .no-print { display: none !important; }
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-bar {
+    background: var(--dark);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .print-bar button {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    background: var(--dark);
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .cover-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,162,39,0.18), transparent 65%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .cover-glow-2 {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,162,39,0.1), transparent 65%);
+    bottom: 80px; left: -60px;
+    pointer-events: none;
+  }
+  .cover-top {
+    padding: 40px 48px 0;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .cover-logo {
+    width: 48px; height: 48px;
+  }
+  .cover-brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+  .cover-brand-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .cover-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 34px;
+    align-items: center;
+    padding: 0 48px;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-left { padding-right: 6px; }
+  .cover-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 420px;
+  }
+  .cover-mark {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(201,162,39,0.22);
+    background:
+      radial-gradient(circle at 30% 25%, rgba(201,162,39,0.13), transparent 60%),
+      radial-gradient(circle at 70% 80%, rgba(255,255,255,0.06), transparent 55%),
+      rgba(255,255,255,0.03);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+  .cover-mark::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cover-mark::after {
+    content: "";
+    position: absolute;
+    inset: -60px;
+    background: conic-gradient(from 210deg, rgba(201,162,39,0.0), rgba(201,162,39,0.18), rgba(201,162,39,0.0));
+    opacity: 0.7;
+    filter: blur(10px);
+  }
+  .cover-mark-watermark {
+    position: absolute;
+    inset: -10px;
+    opacity: 0.12;
+    filter: contrast(1.2) brightness(1.2);
+    transform: rotate(-8deg) scale(1.05);
+    pointer-events: none;
+  }
+  .cover-mark svg { position: relative; z-index: 1; }
+  .cover-hero-logo {
+    position: relative;
+    z-index: 1;
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 26px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(201,162,39,0.14), transparent 62%),
+      radial-gradient(circle at 70% 80%, rgba(255,255,255,0.06), transparent 58%),
+      rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,162,39,0.18);
+    /* Make the black logo read as premium gold on dark. */
+    filter:
+      brightness(0) saturate(100%)
+      invert(72%) sepia(44%) saturate(610%) hue-rotate(7deg) brightness(96%) contrast(92%)
+      drop-shadow(0 0 18px rgba(201,162,39,0.22))
+      drop-shadow(0 18px 44px rgba(0,0,0,0.55));
+  }
+  .cover-mark-caption { display: none; }
+  .cover-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .cover-eyebrow-line {
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  .cover-eyebrow-text {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cover-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .cover-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .cover-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    margin-bottom: 40px;
+    max-width: 420px;
+    line-height: 1.7;
+  }
+  .cover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 52px;
+  }
+  .cover-pill {
+    background: rgba(201,162,39,0.12);
+    border: 1px solid rgba(201,162,39,0.25);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .cover-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .cover-stat-lbl {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .cover-footer {
+    padding: 28px 48px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .cover-footer-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .cover-footer-val {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+  .cover-year {
+    font-family: 'DM Serif Display', serif;
+    font-size: 96px;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    bottom: 16px;
+    right: 40px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ── INNER PAGES ── */
+  .page-header {
+    background: var(--dark);
+    padding: 22px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .page-header-brand {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .page-header-url {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .page-body {
+    padding: 40px 48px;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 14px 48px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    color: #aaa;
+  }
+
+  /* ── SECTION HEADINGS ── */
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .section-eyebrow-line {
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+  .section-eyebrow-text {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-weight: 300;
+    margin-bottom: 28px;
+    max-width: 520px;
+    line-height: 1.75;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 28px 0;
+  }
+
+  /* ── BODY TEXT ── */
+  p { margin-bottom: 12px; color: var(--ink-2); line-height: 1.75; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--off);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card-dark {
+    background: var(--dark);
+    border: 1px solid rgba(201,162,39,0.2);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+    letter-spacing: -0.01em;
+  }
+  .card-dark .card-title { color: var(--gold); }
+  .card-body {
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1.65;
+  }
+  .card-dark .card-body { color: rgba(255,255,255,0.45); }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: var(--surface);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+  }
+  .info-box p { color: var(--ink-2); font-size: 13px; margin: 0; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead tr { background: var(--dark); }
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  tbody tr { border-bottom: 1px solid var(--rule); }
+  tbody tr:nth-child(even) { background: var(--off); }
+  tbody td { padding: 9px 14px; color: var(--ink-2); vertical-align: top; }
+  tbody td:first-child { font-weight: 600; color: var(--ink); }
+
+  /* ── TEAM ── */
+  .team-card {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .team-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    background: var(--surface);
+  }
+  .team-body { padding: 14px; }
+  .team-name { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .team-role { font-size: 10px; font-weight: 600; color: var(--gold); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .team-bio { font-size: 11px; color: var(--ink-3); line-height: 1.6; }
+
+  /* ── PARTNER LOGOS ── */
+  .partner-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .partner-chip {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--white);
+  }
+
+  /* ── VALUE LIST ── */
+  .value-list { display: flex; flex-direction: column; gap: 12px; }
+  .value-item { display: flex; gap: 14px; align-items: flex-start; }
+  .value-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .value-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  .value-body { font-size: 11px; color: var(--ink-3); line-height: 1.6; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-cover {
+    background: var(--dark);
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .contact-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 48px;
+    position: relative;
+    z-index: 2;
+  }
+  .contact-block { margin-bottom: 32px; }
+  .contact-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .contact-val {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+  }
+  .contact-val.nowrap { white-space: nowrap; }
+  .contact-val a { color: inherit; text-decoration: none; }
+  .contact-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .contact-tagline em { font-style: italic; color: var(--gold); }
+
+  /* ── CLIENTS ── */
+  .client-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .client-chip {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  /* ── NUMBER BADGE ── */
+  .num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(201,162,39,0.12);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  /* ── HIGHLIGHT STRIP ── */
+  .highlight {
+    background: linear-gradient(135deg, var(--dark), #111118);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .highlight p {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+  }
+  .highlight strong { color: var(--gold); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="print-bar no-print">
+  <span>Eagle Info Solutions — Company Profile 2025 &nbsp;·&nbsp; Print or Save as PDF</span>
+  <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════ COVER -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-grid"></div>
+    <div class="cover-glow"></div>
+    <div class="cover-glow-2"></div>
+
+    <div class="cover-top">
+      <img src="/Eagle Logo Black.png" alt="EIS Logo" class="cover-logo" style="filter:brightness(10)"/>
+      <div>
+        <div class="cover-brand-name">Eagle Info Solutions SMC Limited</div>
+        <div class="cover-brand-sub">ICT Supply · Repairs · Institutional Support</div>
+      </div>
+    </div>
+
+    <div class="cover-main">
+      <div class="cover-left">
+        <div class="cover-eyebrow">
+          <div class="cover-eyebrow-line"></div>
+          <div class="cover-eyebrow-text">Company Profile · 2025</div>
+        </div>
+        <div class="cover-headline">Premium IT.<br><em>Expert support.</em></div>
+        <div class="cover-sub">Genuine Apple &amp; Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement across Uganda.</div>
+        <div class="cover-pills">
+          <span class="cover-pill">ACMT Certified</span>
+          <span class="cover-pill">Device Sales</span>
+          <span class="cover-pill">ICT Support</span>
+          <span class="cover-pill">Institutional Supply</span>
+          <span class="cover-pill">Network Infrastructure</span>
+          <span class="cover-pill">Software Licensing</span>
+        </div>
+        <div class="cover-stats">
+          <div>
+            <div class="cover-stat-num">10+</div>
+            <div class="cover-stat-lbl">Years Active</div>
+          </div>
+          <div>
+            <div class="cover-stat-num">500+</div>
+            <div class="cover-stat-lbl">Clients Served</div>
+          </div>
+          <div>
+            <div class="cover-stat-num">4.9★</div>
+            <div class="cover-stat-lbl">Google Rating</div>
+          </div>
+          <div>
+            <div class="cover-stat-num">6</div>
+            <div class="cover-stat-lbl">Service Lines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-right" aria-hidden="true">
+        <div class="cover-mark">
+          <img src="/Eagle Logo Black.png" alt="" class="cover-mark-watermark" />
+          <img src="/Eagle Logo Black.png" alt="" class="cover-hero-logo" />
+          <!-- intentionally no caption on the cover mark -->
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <div class="cover-footer-label">Address</div>
+        <div class="cover-footer-val">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</div>
+      </div>
+      <div>
+        <div class="cover-footer-label">Contact</div>
+        <div class="cover-footer-val">+256 772 006 344 · +256 754 006 344 · info@eagleinfosolutions.com</div>
+      </div>
+    </div>
+    <div class="cover-year">2025</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 2 — ABOUT -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Business Overview</div></div>
+    <div class="section-title">Who we are.</div>
+    <div class="section-sub">A Ugandan ICT company delivering technology solutions that scale business growth.</div>
+
+    <p>Eagle Info Solutions SMC Limited is a leading Ugandan information and communications technology company supplying genuine Apple and Windows devices, providing ACMT-certified Apple repairs, and delivering comprehensive ICT support across Uganda. From network infrastructure to software licensing, we serve homes, SMEs, NGOs, and institutions.</p>
+    <p>We also handle institutional procurement and tender supply — including RFQs, compliance documentation, delivery, and after-sales support — combining in-house professionals with vetted specialists for scalable, accountable solutions.</p>
+
+    <div class="info-box">
+      <p>Our ACMT-certified technicians hold Apple Certified Macintosh Technician credentials, giving clients factory-level expertise for every Apple repair — from screen replacements to logic board diagnostics.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid-2" style="margin-bottom:20px">
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Our Vision</div>
+        <p style="font-size:12px">To build Eagle Info Solutions into a professionally managed, profitable, self-sustaining and socially responsible enterprise — devoted to supporting the work and objectives of clients towards improving the quality of ICT services across Uganda.</p>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Our Mission</div>
+        <p style="font-size:12px">We dedicate all our time, efforts and resources to securing our clients' business success — seamlessly bringing relevant, mission-critical IT innovations that enhance quality through continuous learning, research, and integrated ICT tools.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px">Core Values</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Customer Satisfaction</div>
+        <div class="card-body">We deliver reliable products and services that meet client expectations, on time and without compromise.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Integrity &amp; Ethics</div>
+        <div class="card-body">All operations are conducted with transparency, honesty, and full compliance with legal and stakeholder requirements.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Professional Excellence</div>
+        <div class="card-body">Our team is continuously trained and certified, held to the highest quality standards in everything we do.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Innovation</div>
+        <div class="card-body">We find best-fit solutions and technology to ensure the continued success of our client organisations.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Accountability</div>
+        <div class="card-body">Every employee takes ownership of their work — we deliver unambiguously on our service promise, always.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Client-Centred</div>
+        <div class="card-body">Serving our clients is our highest priority. Every satisfied client is a milestone for Eagle Info Solutions.</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 3 — SERVICES -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Services</div></div>
+    <div class="section-title">What we do.</div>
+    <div class="section-sub">Six core service lines covering the full lifecycle of your technology needs.</div>
+
+    <div class="grid-2" style="margin-bottom:0">
+      <div class="card-dark" style="padding:22px">
+        <div class="num-badge">01</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Device Sales — Apple &amp; Windows</div>
+        <div class="card-body">We supply brand-new and certified-refurbished Apple and Windows devices with full warranty. MacBooks, iMacs, iPhones, iPads, Windows laptops and desktops — sourced, delivered, and configured for you.</div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div class="num-badge">02</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Apple &amp; Windows Computer Repairs</div>
+        <div class="card-body">Our ACMT-certified technicians handle Apple repairs at factory level — screens, logic boards, data recovery, and diagnostics. We also repair Windows laptops and desktops across Dell, HP, Lenovo, and more.</div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div class="num-badge">03</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">ICT Support &amp; Maintenance</div>
+        <div class="card-body">From system setup to ongoing technical advisory, we keep offices and institutions running smoothly with 24/7 support, scheduled maintenance, and rapid on-site response across Uganda.</div>
+      </div>
+      <div class="card-dark" style="padding:22px">
+        <div class="num-badge">04</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Network &amp; ICT Infrastructure</div>
+        <div class="card-body">We design, supply, and deploy LAN, Wi-Fi, structured cabling, and full ICT infrastructure for offices, schools, hotels, and institutions. From passive cabling to firewall configuration and management.</div>
+      </div>
+      <div class="card-dark" style="padding:22px">
+        <div class="num-badge">05</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Power &amp; Backup Solutions</div>
+        <div class="card-body">We supply and install UPS systems, solar power solutions, surge protectors, and backup infrastructure to protect your devices and keep operations running despite Uganda's power instability.</div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div class="num-badge">06</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Software Sales &amp; Licensing</div>
+        <div class="card-body">We supply genuine, licensed software for professionals and organisations — Adobe Creative Cloud, Microsoft 365, Windows OS, AutoCAD, ArchiCAD, Kaspersky, and productivity tools.</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 4 — APPLE -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Apple Products &amp; Repairs</div></div>
+    <div class="section-title">Uganda's trusted Apple partner.</div>
+    <div class="section-sub">ACMT-certified repairs and genuine Apple products — MacBook, iPhone, iPad, iMac, Mac mini, Mac Studio, AirPods, and accessories.</div>
+
+    <div class="highlight">
+      <p>Eagle Info Solutions has <strong>ACMT-certified technicians</strong> on staff — Apple Certified Macintosh Technician credentials that ensure factory-level expertise on every Apple repair. Every device sold is genuine, fully warranted, and configured for you.</p>
+    </div>
+
+    <div style="margin-top:20px">
+      <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Current Apple Lineup</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Current Models</th>
+            <th>Key Feature</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>MacBook Air</td><td>13" M4 / 15" M4 (2025)</td><td>Up to 32GB RAM, up to 18h battery</td></tr>
+          <tr><td>MacBook Pro</td><td>14" / 16" M4, M4 Pro, M4 Max</td><td>Liquid Retina XDR, up to 128GB unified memory</td></tr>
+          <tr><td>iMac</td><td>24" M4 (2024)</td><td>4.5K Retina, 10-core GPU, ultra-thin design</td></tr>
+          <tr><td>Mac mini</td><td>M4 / M4 Pro (2024)</td><td>Most compact Mac, Thunderbolt 5</td></tr>
+          <tr><td>Mac Studio</td><td>M4 Max / M3 Ultra</td><td>Pro workstation, up to 192GB memory</td></tr>
+          <tr><td>iPhone</td><td>iPhone 16 / 16 Plus / 16 Pro / 16 Pro Max</td><td>A18 chip, Camera Control, Apple Intelligence</td></tr>
+          <tr><td>iPad Pro</td><td>11" &amp; 13" M4 (2024)</td><td>Ultra Retina XDR OLED, thinnest Apple product ever</td></tr>
+          <tr><td>iPad Air</td><td>11" &amp; 13" M3 (2025)</td><td>Landscape front camera, M3 chip performance</td></tr>
+          <tr><td>iPad mini</td><td>iPad mini 7 — A17 Pro</td><td>Compact powerhouse, Apple Intelligence</td></tr>
+          <tr><td>AirPods</td><td>AirPods 4, AirPods Pro 2, AirPods Max</td><td>Active Noise Cancellation, Adaptive Audio</td></tr>
+          <tr><td>Accessories</td><td>Magic Keyboard, Magic Mouse, Magic Trackpad</td><td>Multi-Touch, rechargeable, available in colours</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">ACMT Repair Services</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Screen Replacement</div>
+        <div class="card-body">Genuine display replacements for all MacBook, iPhone and iPad models. Factory-standard calibration.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Logic Board Repair</div>
+        <div class="card-body">Component-level diagnostics and repair of logic boards, GPU, and soldered RAM failures.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Battery &amp; Storage</div>
+        <div class="card-body">Battery health restoration and SSD upgrades for all supported MacBook and iPhone models.</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 5 — INSTITUTIONAL -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Institutional Supply</div></div>
+    <div class="section-title">Your procurement partner.</div>
+    <div class="section-sub">End-to-end supply, documentation, and after-sales support for organisations, government entities, NGOs, and institutional buyers.</div>
+
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="card" style="padding:22px">
+        <div style="font-size:22px;margin-bottom:10px">📄</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Quotation Support</div>
+        <div class="card-body">We prepare accurate quotations with full product specifications and correct commercial structure for organisational procurement — RFQ, RFP, and ITB responses.</div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div style="font-size:22px;margin-bottom:10px">✅</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Tender Readiness</div>
+        <div class="card-body">We handle EOI and tender responses along with company profiles, compliance policies, certifications, and all required procurement documentation for any institutional buyer.</div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div style="font-size:22px;margin-bottom:10px">🚚</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Delivery &amp; Installation</div>
+        <div class="card-body">We supply, deploy, and configure devices at your location anywhere across Uganda — with full technical setup, staff orientation, and handover documentation included.</div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div style="font-size:22px;margin-bottom:10px">🛠</div>
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">After-Sales Support</div>
+        <div class="card-body">We stay accountable after delivery — warranty management, scheduled maintenance, and responsive technical follow-up ensure your investment keeps performing.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Industries We Serve</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      <span class="client-chip">Schools &amp; Universities</span>
+      <span class="client-chip">NGOs &amp; Development Partners</span>
+      <span class="client-chip">SMEs &amp; Startups</span>
+      <span class="client-chip">Corporate Offices</span>
+      <span class="client-chip">Government Entities</span>
+      <span class="client-chip">Retail &amp; Service Businesses</span>
+      <span class="client-chip">Diplomatic Missions</span>
+      <span class="client-chip">Oil &amp; Energy Companies</span>
+      <span class="client-chip">Financial Institutions</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Products Available for Institutional Supply</div>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">Laptops &amp; Desktops</div><div class="card-body">Apple, Dell, HP, Lenovo — all business grades available with volume pricing.</div></div>
+      <div class="card"><div class="card-title">Apple Products</div><div class="card-body">MacBook, iMac, iPad, iPhone — complete Apple ecosystem supply and deployment.</div></div>
+      <div class="card"><div class="card-title">Networking Equipment</div><div class="card-body">Switches, routers, access points, cabling, and full network infrastructure.</div></div>
+      <div class="card"><div class="card-title">Office Equipment</div><div class="card-body">Printers, scanners, projectors, displays, and AV conferencing systems.</div></div>
+      <div class="card"><div class="card-title">Power Solutions</div><div class="card-body">UPS systems, solar installations, generators, and backup power infrastructure.</div></div>
+      <div class="card"><div class="card-title">Software Licensing</div><div class="card-body">Microsoft 365, Adobe Creative Cloud, Windows OS, security, and productivity tools.</div></div>
+      <div class="card"><div class="card-title">Windows Accessories</div><div class="card-body">Genuine chargers, adapters, external hard drives, USB hubs, and storage solutions for Windows devices.</div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 6 — PARTNERS -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Brand Partnerships</div></div>
+    <div class="section-title">Backed by the world's best.</div>
+    <div class="section-sub">Authorised reseller and service partnerships with leading global technology manufacturers.</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Brand</th>
+          <th>Partnership</th>
+          <th>Products</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Apple</td><td>ACMT-Certified Reseller &amp; Service</td><td>MacBook, iPhone, iPad, iMac, Mac mini, AirPods, Accessories</td></tr>
+        <tr><td>02</td><td>Microsoft</td><td>Genuine Software Partner</td><td>Microsoft 365, Windows OS, Volume Licensing</td></tr>
+        <tr><td>03</td><td>Dell</td><td>Partner-Direct Registered</td><td>Laptops, Desktops, Servers, Storage &amp; Accessories</td></tr>
+        <tr><td>04</td><td>HP</td><td>Official Business Partner</td><td>Computing, Servers, Printers, Imaging &amp; Peripherals</td></tr>
+        <tr><td>05</td><td>Lenovo</td><td>Authorised Reseller</td><td>ThinkPad, IdeaPad, Legion, Workstations &amp; Servers</td></tr>
+        <tr><td>06</td><td>APC (Schneider)</td><td>Select Partner</td><td>UPS, Power Protection, Racks &amp; Physical Infrastructure</td></tr>
+        <tr><td>07</td><td>Adobe</td><td>Authorised Reseller</td><td>Creative Cloud, Acrobat, Adobe Stock &amp; Enterprise Licences</td></tr>
+        <tr><td>08</td><td>Kaspersky</td><td>Security Partner</td><td>Antivirus, Endpoint Security, Threat Intelligence</td></tr>
+        <tr><td>09</td><td>AutoCAD (Autodesk)</td><td>Authorised Reseller</td><td>AutoCAD LT, AutoCAD, Revit &amp; Construction Cloud</td></tr>
+        <tr><td>10</td><td>ArchiCAD (Graphisoft)</td><td>Authorised Reseller</td><td>Archicad, BIMx, BIMcloud &amp; DDScad BIM Solutions</td></tr>
+        <tr><td>11</td><td>Cisco</td><td>Networking Partner</td><td>Routers, Switches, Wireless &amp; Network Infrastructure</td></tr>
+        <tr><td>12</td><td>Sophos</td><td>Security Partner</td><td>Next-Gen Firewalls, Endpoint Protection &amp; MTR</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Our Clients</div>
+    <p style="font-size:12px;color:var(--ink-3);margin-bottom:12px">We are trusted by established corporations, NGOs, government entities, and dynamic startups across Uganda and East Africa.</p>
+    <div class="client-grid">
+      <span class="client-chip">Meridian Tobacco Company</span>
+      <span class="client-chip">Vision Group</span>
+      <span class="client-chip">EY Uganda</span>
+      <span class="client-chip">Movit Products</span>
+      <span class="client-chip">Oubuntu Consulting</span>
+      <span class="client-chip">CIPESA</span>
+      <span class="client-chip">Fairventures Worldwide</span>
+      <span class="client-chip">Ecotrust Uganda</span>
+      <span class="client-chip">GLISS</span>
+      <span class="client-chip">NCHRD Uganda</span>
+      <span class="client-chip">Raising Gabdho Foundation</span>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 7 — TEAM -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Our Team</div></div>
+    <div class="section-title">Dedicated professionals.</div>
+    <div class="section-sub">Experts in their fields, committed to exceptional quality and measurable results for every client.</div>
+
+    <div class="grid-4">
+      <div class="team-card">
+        <img src="/George.jpg" alt="George Bwambale" class="team-img"/>
+        <div class="team-body">
+          <div class="team-name">George Bwambale</div>
+          <div class="team-role">Director / CEO &amp; CTO</div>
+          <div class="team-bio">Leading the company vision with deep technical expertise and innovative solutions across Uganda's ICT sector.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="/Rest.jpg" alt="Rest Mbambu" class="team-img"/>
+        <div class="team-body">
+          <div class="team-name">Rest Mbambu</div>
+          <div class="team-role">Administrator &amp; Accounts</div>
+          <div class="team-bio">Manages client communication, invoicing, and day-to-day office operations with precision and care.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="/Kakande.jpg" alt="Kakande Karim Kawooya" class="team-img"/>
+        <div class="team-body">
+          <div class="team-name">Kakande Karim Kawooya</div>
+          <div class="team-role">Field Operations Lead</div>
+          <div class="team-bio">Handles deliveries, field operations, and customer engagements across Kampala and beyond.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="/Brian.jpg" alt="Pollar Brian" class="team-img"/>
+        <div class="team-body">
+          <div class="team-name">Pollar Brian</div>
+          <div class="team-role">Full-Stack Developer</div>
+          <div class="team-bio">Specialises in web development, server management, and scalable system architecture.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid-2">
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px">Why Our Team</div>
+        <div class="value-list">
+          <div class="value-item"><div class="value-dot"></div><div><div class="value-title">ACMT-Certified Technicians</div><div class="value-body">Factory-level Apple repair expertise for every device we service.</div></div></div>
+          <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Continuous Training</div><div class="value-body">Our team is regularly trained and certified to stay current with the latest technology.</div></div></div>
+          <div class="value-item"><div class="value-dot"></div><div><div class="value-title">On-Site Response</div><div class="value-body">Fast, professional deployment and support anywhere across Uganda.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px">Our Track Record</div>
+        <div class="grid-2" style="gap:10px">
+          <div class="card" style="text-align:center;padding:16px">
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--gold)">10+</div>
+            <div style="font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Years Active</div>
+          </div>
+          <div class="card" style="text-align:center;padding:16px">
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--gold)">500+</div>
+            <div style="font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Clients Served</div>
+          </div>
+          <div class="card" style="text-align:center;padding:16px">
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--gold)">4.9★</div>
+            <div style="font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Google Rating</div>
+          </div>
+          <div class="card" style="text-align:center;padding:16px">
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--gold)">24/7</div>
+            <div style="font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Support Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 8 — PROJECTS -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Innovation</div></div>
+    <div class="section-title">Projects under development.</div>
+    <div class="section-sub">Building a connected digital infrastructure ecosystem for modern businesses.</div>
+
+    <p>Eagle Info Solutions is expanding beyond traditional ICT support into the development of additional digital infrastructure capabilities designed for modern businesses. These initiatives focus on secure, scalable technology platforms that strengthen communication, identity management, and business operations.</p>
+    <p><strong>Note:</strong> This roadmap is shared at a high level for external audiences. Detailed technical architecture, implementation timelines, and internal operational plans are shared only with qualified partners and clients under appropriate confidentiality.</p>
+
+    <div class="divider"></div>
+
+    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Core Platforms</div>
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="card" style="padding:22px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Identity &amp; Access Management</div>
+        <div class="card-body">A security-focused foundation for user access: secure login, verification, and access controls to protect users and sensitive workflows.</div>
+      </div>
+      <div class="card-dark" style="padding:22px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Notifications &amp; Messaging</div>
+        <div class="card-body">Unified notifications for user communication such as in-app alerts, email updates, and SMS messaging across supported platforms.</div>
+      </div>
+      <div class="card-dark" style="padding:22px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Domain &amp; DNS Management</div>
+        <div class="card-body">Improved domain record management and service verification workflows to support reliable internet-facing infrastructure.</div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Business Email Platform</div>
+        <div class="card-body">Secure organisational email services designed for reliability, administration, and compliance needs of business users.</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Why it matters:</strong> This work strengthens Eagle Info Solutions’ ability to deliver integrated, secure, and reliable solutions, with long-term support for SMEs and institutions. For deeper technical scope and implementation details, please contact us directly.</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 8</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 9 — CONTACT -->
+<div class="page">
+  <div class="contact-cover">
+    <div class="contact-grid"></div>
+    <div class="cover-glow" style="top:-80px;right:-80px"></div>
+
+    <div class="cover-top" style="position:relative;z-index:2">
+      <img src="/Eagle Logo Black.png" alt="EIS Logo" class="cover-logo" style="filter:brightness(10)"/>
+      <div>
+        <div class="cover-brand-name">Eagle Info Solutions SMC Limited</div>
+        <div class="cover-brand-sub">ICT Supply · Repairs · Institutional Support</div>
+      </div>
+    </div>
+
+    <div class="contact-body">
+      <div class="contact-tagline">Let's work<br>together<em>.</em></div>
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;font-weight:300;margin-bottom:40px;max-width:380px">Ready to supply, support, or service your technology? Reach out — we respond fast.</p>
+
+      <div class="grid-2" style="gap:32px;max-width:480px">
+        <div class="contact-block">
+          <div class="contact-label">Address</div>
+    <div class="contact-val">Shop L28, 1st Floor, Nalubega Complex<br>Kampala, Uganda<br>Opp Watoto Church, Bombo Road</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-val nowrap">+256 772 006 344 &nbsp;·&nbsp; +256 754 006 344</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Website</div>
+          <div class="contact-val"><a href="https://eagleinfosolutions.com">eagleinfosolutions.com</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">Eagle Info Solutions</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-val">Mon – Sat: 08:00 – 17:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer" style="position:relative;z-index:2">
+      <div>
+        <div class="cover-footer-label">Company</div>
+        <div class="cover-footer-val">Eagle Info Solutions SMC Limited — One Stop ICT Solutions</div>
+      </div>
+      <div style="text-align:right">
+        <div class="cover-footer-label">Profile</div>
+        <div class="cover-footer-val">© 2025 · All rights reserved</div>
+      </div>
+    </div>
+    <div class="cover-year" style="font-size:80px;opacity:0.03">EIS</div>
+  </div>
+</div>
+
+</body>
+</html>
