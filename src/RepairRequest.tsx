@@ -224,6 +224,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
   const [honeypot, setHoneypot] = useState("");
   const [devices, setDevices] = useState<DeviceEntry[]>([]);
   const [reviewMode, setReviewMode] = useState(false);
+  const [agreedToServiceTerms, setAgreedToServiceTerms] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -832,6 +833,35 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
               </div>
             </div>
 
+            {/* Service assurance notice — shown only on the final submit step */}
+            {step === 2 && !reviewMode && (
+              <div style={{
+                margin: "0 24px 16px",
+                padding: "14px 16px",
+                borderRadius: "10px",
+                border: `1px solid ${RULE}`,
+                background: SURFACE,
+                fontSize: "13px",
+              }}>
+                <div style={{ fontWeight: 700, color: INK, marginBottom: "6px" }}>Service Assurance</div>
+                <div style={{ color: "#888", lineHeight: 1.5, marginBottom: "10px" }}>
+                  Your repair will be handled by Eagle Info Solutions. For specialized cases, we may engage verified technical partners under our supervision.
+                  We remain fully responsible for your device, repair quality, and all communication.
+                </div>
+                <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={agreedToServiceTerms}
+                    onChange={(e) => setAgreedToServiceTerms(e.target.checked)}
+                    style={{ marginTop: "2px", width: "15px", height: "15px", flexShrink: 0, accentColor: GOLD, cursor: "pointer" }}
+                  />
+                  <span style={{ color: "#888", lineHeight: 1.5 }}>
+                    I understand and agree that Eagle Info Solutions manages all repairs, including those handled by verified partner technicians.
+                  </span>
+                </label>
+              </div>
+            )}
+
             {/* Footer nav */}
             <div className="rr-footer">
               {(step > 0 || reviewMode) && (
@@ -849,7 +879,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
               ) : (
-                <button className="rr-btn-submit" onClick={submit} disabled={submitting}>
+                <button className="rr-btn-submit" onClick={submit} disabled={submitting || !agreedToServiceTerms}>
                   {submitting ? (
                     <>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ animation: "spin 1s linear infinite" }}><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".25"/><path d="M21 12a9 9 0 00-9-9"/></svg>
