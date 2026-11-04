@@ -51,16 +51,23 @@ jobs:
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
         run: |
           missing=""
-          for v in SERVER_HOST SERVER_SSH_KEY SMTP_HOST SMTP_PASS; do
+          for v in SERVER_HOST SERVER_SSH_KEY; do
             [ -n "$(printenv $v)" ] || missing="$missing $v"
           done
           if [ -n "$missing" ]; then
             echo "::error::Missing repository secrets:$missing. See the header of .github/workflows/deploy.yml."
             exit 1
           fi
+          # The site still deploys without mail settings; only the contact form
+          # fails ("Email service not configured"). Do not move DNS here until
+          # this warning is gone.
+          for v in SMTP_HOST SMTP_USER SMTP_PASS; do
+            [ -n "$(printenv $v)" ] || echo "::warning::$v is not set: the contact form will not send mail from this server."
+          done
       - id: names
         run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}-web" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v3
