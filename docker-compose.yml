@@ -1,0 +1,42 @@
+# eagleinfosolutions.com on the shared VPS (alongside eaglestays and MRMS).
+#
+# The server never builds: deploy.yml builds the image on GitHub's runners and
+# the server runs `compose pull && compose up -d --no-build`.
+#
+# 80/443 belong to eaglestays' nginx, which includes our server block
+# (deploy/edge/eis-web.conf) from /var/www/edge/nginx and proxies to this
+# container through host.docker.internal. Certificates for the apex and www are
+# issued by the certbot service in the MRMS stack (its EDGE_DOMAINS list).
+
+name: eis-web
+
+services:
+  web:
+    image: ${IMAGE_PREFIX:-eis}-web:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      args:
+        VITE_MRMS_API_BASE_URL: ${VITE_MRMS_API_BASE_URL:-https://care.eagleinfosolutions.com}
+    restart: unless-stopped
+    environment:
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+    ports:
+      # APP_BIND: the docker0 address on the server (set by deploy.yml), so only
+      # the shared nginx can reach this; every interface when run locally.
+      - "${APP_BIND:-0.0.0.0}:${WEB_PORT:-3020}:3000"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+        reservations:
+          cpus: "0.02"
+          memory: 32M
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

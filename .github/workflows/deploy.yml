@@ -1,0 +1,175 @@
+# Build eagleinfosolutions.com on GitHub's runners, push the image to GHCR, then
+# SSH to the shared VPS and have it pull and restart. Same shape as MRMS's and
+# eaglestays' deploys on that server: the server never builds (1 vCPU, three
+# sites), and nothing here touches another project's containers except the
+# `nginx -t` + reload in scripts/install-nginx-conf.sh.
+#
+# Netlify keeps building this repo too until its DNS is switched, so merging to
+# main updates both copies of the site. That is the rollback path: point DNS
+# back at Netlify and the site there is current.
+#
+# ── Repository secrets (Settings → Secrets and variables → Actions) ──────────
+#   SERVER_HOST, SERVER_USER, SERVER_SSH_KEY, SERVER_PORT
+#                 the same values as MRMS's and eaglestays' secrets
+#   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
+#                 the contact form's mail account (Netlify → Site → Environment
+#                 variables has the current ones)
+# Repository variable (optional):
+#   VITE_MRMS_API_BASE_URL   default https://care.eagleinfosolutions.com
+#
+# One-time on the server, as root:
+#   mkdir -p /var/www/eis-web && chown <SERVER_USER> /var/www/eis-web
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DEPLOY_PATH: /var/www/eis-web
+  VITE_MRMS_API_BASE_URL: ${{ vars.VITE_MRMS_API_BASE_URL || 'https://care.eagleinfosolutions.com' }}
+
+jobs:
+  build:
+    name: Build and push image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.names.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deploy secrets are set
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: |
+          missing=""
+          for v in SERVER_HOST SERVER_SSH_KEY; do
+            [ -n "$(printenv $v)" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing. See the header of .github/workflows/deploy.yml."
+            exit 1
+          fi
+          # The site still deploys without mail settings; only the contact form
+          # fails ("Email service not configured"). Do not move DNS here until
+          # this warning is gone.
+          for v in SMTP_HOST SMTP_USER SMTP_PASS; do
+            [ -n "$(printenv $v)" ] || echo "::warning::$v is not set: the contact form will not send mail from this server."
+          done
+      - id: names
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}-web" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            VITE_MRMS_API_BASE_URL=${{ env.VITE_MRMS_API_BASE_URL }}
+          # Pulled by commit on the server: what runs is exactly what was built.
+          tags: |
+            ${{ steps.names.outputs.image }}:${{ github.sha }}
+            ${{ steps.names.outputs.image }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to server
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    environment:
+      name: production
+      url: https://www.eagleinfosolutions.com
+    steps:
+      - uses: actions/checkout@v4
+
+      # Through env, not `${{ }}` inside the script: a password containing `$`,
+      # a quote or a backtick would otherwise be expanded on its way into .env.
+      - name: Write .env
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          IMAGE: ${{ needs.build.outputs.image }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          {
+            printf 'SMTP_HOST=%s\n' "$SMTP_HOST"
+            printf 'SMTP_PORT=%s\n' "${SMTP_PORT:-465}"
+            printf 'SMTP_USER=%s\n' "$SMTP_USER"
+            printf 'SMTP_PASS=%s\n' "$SMTP_PASS"
+            # compose builds the image name as ${IMAGE_PREFIX}-web.
+            printf 'IMAGE_PREFIX=%s\n' "${IMAGE%-web}"
+            printf 'IMAGE_TAG=%s\n' "$IMAGE_TAG"
+          } > .env
+
+      - name: Copy files to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          source: "docker-compose.yml,.env,scripts/install-nginx-conf.sh,deploy/edge/eis-web.conf"
+          target: ${{ env.DEPLOY_PATH }}
+          overwrite: true
+
+      - name: Pull and restart
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.actor }}
+          DEPLOY_PATH: ${{ env.DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          envs: GH_TOKEN,GH_USER,DEPLOY_PATH
+          script: |
+            set -e
+            cd "$DEPLOY_PATH"
+            chmod 600 .env
+            chmod +x scripts/*.sh
+            # Same sudoers arrangement as MRMS and eaglestays.
+            DOCKER="sudo -n /usr/bin/docker"
+            echo "$GH_TOKEN" | $DOCKER login ghcr.io -u "$GH_USER" --password-stdin
+
+            # Listen on the docker0 bridge only; the shared nginx reaches it
+            # there through host.docker.internal, the internet cannot.
+            bind="$(ip -4 -o addr show docker0 2>/dev/null | awk '{print $4}' | cut -d/ -f1)"
+            if [ -n "$bind" ]; then printf 'APP_BIND=%s\n' "$bind" >> .env; fi
+
+            # Only ever this project: no `down`, nothing on 80/443.
+            $DOCKER compose pull
+            $DOCKER compose up -d --no-build --remove-orphans
+
+            for i in $(seq 1 30); do
+              state="$($DOCKER inspect --format '{{.State.Health.Status}}' "$($DOCKER compose ps -q web)" 2>/dev/null || true)"
+              [ "$state" = "healthy" ] && { echo "web healthy"; break; }
+              [ "$i" = 30 ] && { echo "web not healthy after 2.5 minutes: $state"; $DOCKER compose logs --tail 60 web; exit 1; }
+              sleep 5
+            done
+
+            DOCKER="$DOCKER" ./scripts/install-nginx-conf.sh
+            $DOCKER image prune -f

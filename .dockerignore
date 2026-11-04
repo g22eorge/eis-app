@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+node_modules
+dist
+files.zip
+.env
+.env.*
+*.local
+.DS_Store
