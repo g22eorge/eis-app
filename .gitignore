@@ -3,3 +3,5 @@ node_modules/
 .DS_Store
 .env
 *.local
+# Copied from netlify/functions/contact.js by `bun run server` and the Dockerfile.
+server/contact-handler.cjs

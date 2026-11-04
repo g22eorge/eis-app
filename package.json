@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "server": "node server/index.cjs"
+    "server": "vite build && cp netlify/functions/contact.js server/contact-handler.cjs && node server/serve.cjs"
   },
   "dependencies": {
     "cors": "^2.8.6",
