@@ -91,13 +91,13 @@ const DEVICE_TYPE_MAP: Record<string, string> = {
 };
 const BRANDS = ["Apple", "Dell", "HP", "Lenovo", "Acer", "Asus", "Samsung", "Huawei", "MSI", "Other"];
 const STEPS = ["Your Details", "Your Device", "Device Handover"];
-const GOLD = "#C9A227";
-const INK = "#0f0f0f";
-const INK3 = "#666";
-const DARK = "#0a0a0f";
-const WHITE = "#ffffff";
-const SURFACE = "#f3f1ec";
-const RULE = "rgba(0,0,0,0.09)";
+const GOLD = "var(--gold)";
+const INK = "var(--ink)";
+const INK3 = "var(--ink-3)";
+const DARK = "var(--dark)";
+const WHITE = "var(--white)";
+const SURFACE = "var(--surface)";
+const RULE = "var(--rule)";
 
 /* ─── SHARED FIELD COMPONENTS ──────────────────────────────────────────────── */
 
@@ -106,13 +106,13 @@ function Field({ label, error, helper, children, required }: {
 }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-      <label style={{ fontSize: "12px", fontWeight: 600, color: error ? "#b91c1c" : INK3, letterSpacing: "0.02em" }}>
+      <label style={{ fontSize: "12px", fontWeight: 600, color: error ? "var(--error)" : INK3, letterSpacing: "0.02em" }}>
         {label}{required && <span style={{ color: GOLD, marginLeft: "3px" }}>*</span>}
       </label>
       {children}
-      {helper && !error && <div style={{ fontSize: "11px", color: "#999", lineHeight: 1.5 }}>{helper}</div>}
-      {error && <div style={{ fontSize: "11px", color: "#b91c1c", display: "flex", alignItems: "center", gap: "4px" }}>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      {helper && !error && <div style={{ fontSize: "11px", color: "var(--muted)", lineHeight: 1.5 }}>{helper}</div>}
+      {error && <div style={{ fontSize: "11px", color: "var(--error)", display: "flex", alignItems: "center", gap: "4px" }}>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         {error}
       </div>}
     </div>
@@ -121,8 +121,8 @@ function Field({ label, error, helper, children, required }: {
 
 const inputStyle = (err?: string): CSSProperties => ({
   width: "100%", padding: "11px 14px", fontSize: "14px", fontFamily: "'Manrope', sans-serif",
-  border: `1.5px solid ${err ? "#fca5a5" : RULE}`, borderRadius: "10px",
-  background: err ? "#fff5f5" : WHITE, color: INK, outline: "none",
+  border: `1.5px solid ${err ? "var(--error-line)" : RULE}`, borderRadius: "10px",
+  background: err ? "var(--error-bg)" : WHITE, color: INK,
   transition: "border-color 0.15s", boxSizing: "border-box",
 });
 
@@ -136,7 +136,7 @@ function Inp({ id, type = "text", placeholder, value, onChange, error, autoCompl
       onChange={e => onChange(e.target.value)}
       style={inputStyle(error)}
       onFocus={e => { e.currentTarget.style.borderColor = GOLD; }}
-      onBlur={e => { e.currentTarget.style.borderColor = error ? "#fca5a5" : RULE; }}
+      onBlur={e => { e.currentTarget.style.borderColor = error ? "var(--error-line)" : RULE; }}
     />
   );
 }
@@ -161,7 +161,7 @@ function Txt({ id, placeholder, value, onChange, error, rows = 4 }: {
       onChange={e => onChange(e.target.value)}
       style={{ ...inputStyle(error), resize: "vertical", lineHeight: 1.65 }}
       onFocus={e => { e.currentTarget.style.borderColor = GOLD; }}
-      onBlur={e => { e.currentTarget.style.borderColor = error ? "#fca5a5" : RULE; }}
+      onBlur={e => { e.currentTarget.style.borderColor = error ? "var(--error-line)" : RULE; }}
     />
   );
 }
@@ -193,11 +193,11 @@ function RadioCard({ selected, onSelect, title, sub, icon }: {
       <div style={{ marginLeft: "auto", marginTop: "2px", flexShrink: 0 }}>
         <div style={{
           width: "18px", height: "18px", borderRadius: "50%",
-          border: `2px solid ${selected ? GOLD : "#ccc"}`,
+          border: `2px solid ${selected ? GOLD : "var(--line-soft)"}`,
           background: selected ? GOLD : "transparent",
           display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.15s",
         }}>
-          {selected && <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5l2 2 4-4" stroke={WHITE} strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>}
+          {selected && <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10"><path d="M2 5l2 2 4-4" style={{stroke:WHITE}} strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>}
         </div>
       </div>
     </button>
@@ -419,25 +419,28 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
   return (
     <>
       <style>{`
-        .rr-overlay{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#fff}
+        .rr-overlay a:focus-visible,.rr-overlay button:focus-visible,.rr-overlay input:focus-visible,.rr-overlay select:focus-visible,.rr-overlay textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--ink);transition:none}
+        .rr-overlay button:not(:disabled):active{transform:scale(0.98)}
+        .rr-overlay button:disabled,.rr-overlay input:disabled,.rr-overlay select:disabled,.rr-overlay textarea:disabled{opacity:0.55;cursor:not-allowed}
+        .rr-overlay{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:var(--white)}
         .rr-header{background:${DARK};padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
         .rr-close{background:rgba(255,255,255,0.08);border:none;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.15s;color:#fff}
         .rr-close:hover{background:rgba(255,255,255,0.15)}
         .rr-body{flex:1;overflow-y:auto;padding:0 0 40px}
         .rr-step-bar{background:${SURFACE};border-bottom:1px solid ${RULE};padding:0 32px}
         .rr-steps{display:flex;gap:0;max-width:640px;margin:0 auto}
-        .rr-step{flex:1;padding:14px 8px;text-align:center;font-size:11px;font-weight:600;color:#aaa;border-bottom:2px solid transparent;cursor:default;transition:all 0.2s;white-space:nowrap}
+        .rr-step{flex:1;padding:14px 8px;text-align:center;font-size:11px;font-weight:600;color:#aaa;border-bottom:2px solid transparent;cursor:default;transition:color 0.2s,background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.2s,opacity 0.2s;white-space:nowrap}
         .rr-step.done{color:${GOLD};border-color:${GOLD}}
         .rr-step.active{color:${INK};border-color:${INK};font-weight:700}
         .rr-content{max-width:640px;margin:0 auto;padding:36px 32px}
         .rr-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
         .rr-footer{border-top:1px solid ${RULE};padding:20px 32px;display:flex;gap:12px;justify-content:flex-end;background:#fff;position:sticky;bottom:0}
-        .rr-btn-back{background:transparent;border:1.5px solid ${RULE};border-radius:10px;padding:12px 24px;font-size:14px;font-weight:600;color:${INK3};cursor:pointer;font-family:'Manrope',sans-serif;transition:all 0.15s}
+        .rr-btn-back{background:transparent;border:1.5px solid ${RULE};border-radius:10px;padding:12px 24px;font-size:14px;font-weight:600;color:${INK3};cursor:pointer;font-family:'Manrope',sans-serif;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
         .rr-btn-back:hover{border-color:#aaa;color:${INK}}
-        .rr-btn-next{background:${INK};border:none;border-radius:10px;padding:12px 32px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:'Manrope',sans-serif;transition:all 0.15s;display:flex;align-items:center;gap:8px}
+        .rr-btn-next{background:${INK};border:none;border-radius:10px;padding:12px 32px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:'Manrope',sans-serif;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;display:flex;align-items:center;gap:8px}
         .rr-btn-next:hover{background:#222}
         .rr-btn-next:disabled{opacity:0.5;cursor:not-allowed}
-        .rr-btn-submit{background:${GOLD};border:none;border-radius:10px;padding:12px 32px;font-size:14px;font-weight:700;color:${DARK};cursor:pointer;font-family:'Manrope',sans-serif;transition:all 0.15s;display:flex;align-items:center;gap:8px}
+        .rr-btn-submit{background:${GOLD};border:none;border-radius:10px;padding:12px 32px;font-size:14px;font-weight:700;color:${DARK};cursor:pointer;font-family:'Manrope',sans-serif;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;display:flex;align-items:center;gap:8px}
         .rr-btn-submit:hover{background:#b8911f}
         .rr-btn-submit:disabled{opacity:0.6;cursor:not-allowed}
         .rr-err-box{background:#fff5f5;border:1px solid #fca5a5;border-radius:10px;padding:14px 16px;font-size:13px;color:#b91c1c;display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}
@@ -460,15 +463,15 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
         <div className="rr-header">
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "rgba(201,162,39,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" style={{stroke:GOLD}} strokeWidth="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
             </div>
             <div>
-              <div style={{ fontSize: "15px", fontWeight: 700, color: "#fff", letterSpacing: "-0.01em" }}>Request a Repair</div>
+              <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--white)", letterSpacing: "-0.01em" }}>Request a Repair</div>
               <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.4)", marginTop: "1px" }}>Eagle Info Solutions · ACMT-Certified Technicians</div>
             </div>
           </div>
           <button className="rr-close" onClick={onClose} aria-label="Close">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
@@ -477,7 +480,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
           <div className="rr-body">
             <div style={{ maxWidth: "520px", margin: "60px auto", padding: "0 32px", textAlign: "center" }}>
               <div style={{ width: "72px", height: "72px", borderRadius: "50%", background: "rgba(201,162,39,0.1)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px", border: "2px solid rgba(201,162,39,0.2)" }}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" style={{stroke:GOLD}} strokeWidth="2"><path d="M20 6L9 17l-5-5"/></svg>
               </div>
               <div style={{ fontSize: "26px", fontFamily: "'DM Serif Display', serif", color: INK, marginBottom: "8px", letterSpacing: "-0.02em" }}>Request received.</div>
               <p style={{ fontSize: "15px", color: INK3, lineHeight: 1.7, marginBottom: "32px" }}>
@@ -507,13 +510,13 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
               <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
                 <a href={`https://api.whatsapp.com/send/?phone=256772006344&text=${encodeURIComponent(`Hello Eagle Info Solutions,\n\nI submitted a repair request. Reference: ${success.request_numbers.join(", ")}\n\nPlease assist. Thank you.`)}`}
                   target="_blank" rel="noopener noreferrer"
-                  style={{ background: "#25D366", color: "#fff", border: "none", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 700, cursor: "pointer", fontFamily: "'Manrope', sans-serif", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0z"/></svg>
+                  style={{ background: "var(--whatsapp)", color: "var(--white)", border: "none", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 700, cursor: "pointer", fontFamily: "'Manrope', sans-serif", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0z"/></svg>
                   WhatsApp Us
                 </a>
                 <a href="https://eagleinfosolutions.com#contact" target="_blank" rel="noopener noreferrer"
                   style={{ background: SURFACE, border: `1.5px solid ${RULE}`, borderRadius: "10px", padding: "12px 24px", fontSize: "14px", fontWeight: 600, color: INK, cursor: "pointer", fontFamily: "'Manrope', sans-serif", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={INK3} strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" style={{stroke:INK3}} strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                   Contact Page
                 </a>
                 <button onClick={() => { setSuccess(null); setForm(EMPTY); setStep(0); setDevices([]); setReviewMode(false); }}
@@ -580,7 +583,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                       </Sel>
                     </Field>
                     <div className="rr-info-note">
-                      You will receive a WhatsApp confirmation after submission — please ensure your number is active on WhatsApp.
+                      You will receive a WhatsApp confirmation after submission. Please ensure your number is active on WhatsApp.
                     </div>
                   </div>
                 )}
@@ -597,19 +600,19 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                         <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "16px 18px", border: `1.5px solid ${RULE}`, borderRadius: "14px", background: WHITE }}>
                           <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "rgba(201,162,39,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: 700, color: GOLD }}>{i + 1}</div>
                           <div style={{ flex: 1 }}>
-                            <div style={{ fontSize: "14px", fontWeight: 700, color: INK }}>{d.device_type_label} — {d.brand} {d.model}</div>
+                            <div style={{ fontSize: "14px", fontWeight: 700, color: INK }}>{d.device_type_label}: {d.brand} {d.model}</div>
                             <div style={{ fontSize: "12px", color: INK3, marginTop: "3px", lineHeight: 1.5 }}>{d.problem_description.length > 80 ? d.problem_description.slice(0, 80) + "…" : d.problem_description}</div>
                           </div>
                           {devices.length > 1 && (
-                            <button type="button" onClick={() => removeDevice(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "#b91c1c", padding: "4px", flexShrink: 0 }} title="Remove">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                            <button type="button" onClick={() => removeDevice(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--error)", padding: "4px", flexShrink: 0 }} title="Remove">
+                              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
                             </button>
                           )}
                         </div>
                       ))}
                     </div>
                     <button type="button" onClick={addAnotherDevice} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "13px 20px", border: `1.5px dashed ${GOLD}`, borderRadius: "14px", background: "rgba(201,162,39,0.04)", cursor: "pointer", fontSize: "14px", fontWeight: 600, color: GOLD, fontFamily: "'Manrope', sans-serif", width: "100%", justifyContent: "center" }}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>
                       Add Another Device
                     </button>
                     <div className="rr-info-note">Each device gets its own request number and is tracked independently. You'll receive one WhatsApp confirmation listing all of them.</div>
@@ -661,14 +664,14 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                           value={form.problem_description} onChange={set("problem_description")} error={err("problem_description")} />
                       </Field>
                       {form.problem_description.trim().length > 0 && (
-                        <div style={{ fontSize: "11px", color: form.problem_description.trim().length < 20 ? "#b91c1c" : "#22c55e", marginTop: "-8px" }}>
+                        <div style={{ fontSize: "11px", color: form.problem_description.trim().length < 20 ? "var(--error)" : "var(--success)", marginTop: "-8px" }}>
                           {form.problem_description.trim().length} / 20 characters minimum
                         </div>
                       )}
                     </div>
 
                     <div className="rr-info-note">
-                      <strong>Common issues we repair:</strong> Cracked screens · Battery replacement · Logic board failure · Liquid damage · Won't turn on · Keyboard problems · Overheating · Data recovery · Software issues
+                      <strong>Common issues we repair:</strong> cracked screens, battery replacement, logic board failure, liquid damage, won't turn on, keyboard problems, overheating, data recovery and software issues.
                     </div>
                   </div>
                 )}
@@ -683,7 +686,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
 
                     {err("handover_method") && (
                       <div className="rr-err-box">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0, marginTop: "1px" }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0, marginTop: "1px" }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                         {err("handover_method")}
                       </div>
                     )}
@@ -693,17 +696,17 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                         onSelect={() => set("handover_method")("self_dropoff")}
                         title="I will drop it off myself"
                         sub="Bring your device to Shop L28, 1st Floor, Nalubega Complex, Bombo Road (Opp Watoto Church), Kampala"
-                        icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={form.handover_method === "self_dropoff" ? GOLD : INK3} strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>} />
+                        icon={<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={form.handover_method === "self_dropoff" ? GOLD : INK3} strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>} />
                       <RadioCard value="send_with_delivery_person" selected={form.handover_method === "send_with_delivery_person"}
                         onSelect={() => set("handover_method")("send_with_delivery_person")}
                         title="I'll send it with a delivery person"
                         sub="Send via boda, SafeBoda, or courier — provide the delivery person's details"
-                        icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={form.handover_method === "send_with_delivery_person" ? GOLD : INK3} strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>} />
+                        icon={<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={form.handover_method === "send_with_delivery_person" ? GOLD : INK3} strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>} />
                       <RadioCard value="request_pickup" selected={form.handover_method === "request_pickup"}
                         onSelect={() => set("handover_method")("request_pickup")}
                         title="Request a pickup"
                         sub="We'll arrange to collect your device — subject to availability in Kampala"
-                        icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={form.handover_method === "request_pickup" ? GOLD : INK3} strokeWidth="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>} />
+                        icon={<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={form.handover_method === "request_pickup" ? GOLD : INK3} strokeWidth="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>} />
                     </div>
 
                     {/* Conditional: Drop-off */}
@@ -728,7 +731,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                         <Field label="Drop-off Notes" helper="Any special instructions? e.g. you'll call ahead, a colleague is bringing it">
                           <Txt id="r-dnotes" placeholder="Optional notes…" value={form.dropoff_notes} onChange={set("dropoff_notes")} rows={2} />
                         </Field>
-                        <div className="rr-info-note">📍 Shop L28, 1st Floor, Nalubega Complex, Bombo Road (Opp Watoto Church), Kampala · Mon–Sat 8:00 AM – 5:00 PM EAT</div>
+                        <div className="rr-info-note">Shop L28, 1st Floor, Nalubega Complex, Bombo Road (Opp Watoto Church), Kampala. Open Mon–Sat, 8:00 AM to 5:00 PM EAT.</div>
                       </div>
                     )}
 
@@ -809,14 +812,14 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                         <Field label="Pickup Notes" helper="Gate codes, access instructions, or anything else useful">
                           <Txt id="r-ppnotes" placeholder="Optional notes…" value={form.pickup_notes} onChange={set("pickup_notes")} rows={2} />
                         </Field>
-                        <div className="rr-info-note">🚗 Pickup is subject to availability within Kampala. We will confirm via WhatsApp after reviewing your request.</div>
+                        <div className="rr-info-note">Pickup is subject to availability within Kampala. We will confirm via WhatsApp after reviewing your request.</div>
                       </div>
                     )}
 
                     {/* Submit error */}
                     {errors.submit && (
                       <div className="rr-err-box">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0, marginTop: "1px" }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0, marginTop: "1px" }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                         <div>
                           <div style={{ fontWeight: 600, marginBottom: "2px" }}>Submission failed</div>
                           {errors.submit}
@@ -848,7 +851,7 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                       background: `rgba(201,162,39,0.12)`,
                       display: "flex", alignItems: "center", justifyContent: "center",
                     }}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" style={{stroke:GOLD}} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     </div>
                     <div style={{ fontSize: "14px", fontWeight: 700, color: INK }}>Service Assurance</div>
                   </div>
@@ -863,12 +866,12 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
                   }}>
                     <div style={{
                       marginTop: "1px", width: "18px", height: "18px", borderRadius: "50%", flexShrink: 0,
-                      border: `2px solid ${agreedToServiceTerms ? GOLD : "#ccc"}`,
+                      border: `2px solid ${agreedToServiceTerms ? GOLD : "var(--line-soft)"}`,
                       background: agreedToServiceTerms ? GOLD : "transparent",
                       display: "flex", alignItems: "center", justifyContent: "center",
                       transition: "all 0.15s",
                     }}>
-                      {agreedToServiceTerms && <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5l2 2 4-4" stroke={WHITE} strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>}
+                      {agreedToServiceTerms && <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10"><path d="M2 5l2 2 4-4" style={{stroke:WHITE}} strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>}
                     </div>
                     <input
                       type="checkbox"
@@ -893,24 +896,24 @@ export function RepairRequestOverlay({ onClose }: { onClose: () => void }) {
               {reviewMode ? (
                 <button className="rr-btn-next" onClick={continueToHandover}>
                   Continue to Handover
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
               ) : step < 2 ? (
                 <button className="rr-btn-next" onClick={next}>
                   {step === 1 ? "Save Device" : "Continue"}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
               ) : (
                 <button className="rr-btn-submit" onClick={submit} disabled={submitting || !agreedToServiceTerms}>
                   {submitting ? (
                     <>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ animation: "spin 1s linear infinite" }}><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".25"/><path d="M21 12a9 9 0 00-9-9"/></svg>
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ animation: "spin 1s linear infinite" }}><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".25"/><path d="M21 12a9 9 0 00-9-9"/></svg>
                       Submitting…
                     </>
                   ) : (
                     <>
                       {devices.length > 1 ? `Submit ${devices.length} Repair Requests` : "Submit Repair Request"}
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                     </>
                   )}
                 </button>

@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<script>
+  /* Pages are fixed A4 width (210mm ≈ 794px). On narrow screens, fit the
+     whole page width on screen so it never scrolls sideways. */
+  if (Math.min(screen.width, window.innerWidth || screen.width) < 820) {
+    document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=820');
+  }
+</script>
 <title>Eagle Info Solutions SMC Limited — Company Profile 2025</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -778,7 +785,7 @@
       <div class="card-dark" style="padding:22px">
         <div class="num-badge">01</div>
         <div class="card-title" style="font-size:13px;margin-bottom:6px">Device Sales — Apple &amp; Windows</div>
-        <div class="card-body">We supply brand-new and certified-refurbished Apple and Windows devices with full warranty. MacBooks, iMacs, iPhones, iPads, Windows laptops and desktops — sourced, delivered, and configured for you.</div>
+        <div class="card-body">We supply brand-new and certified-refurbished Apple and Windows devices with full warranty, including a 6-month warranty on all refurbished devices. MacBooks, iMacs, iPhones, iPads, Windows laptops and desktops — sourced, delivered, and configured for you.</div>
       </div>
       <div class="card" style="padding:22px">
         <div class="num-badge">02</div>
