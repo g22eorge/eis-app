@@ -5,3 +5,6 @@ node_modules/
 *.local
 # Copied from netlify/functions/contact.js by `bun run server` and the Dockerfile.
 server/contact-handler.cjs
+
+# Local Netlify folder
+.netlify
