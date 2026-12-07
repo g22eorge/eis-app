@@ -889,11 +889,11 @@ export default function Home() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
 
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        button,input,select,textarea,svg text{font-family:inherit}
         html{width:100%;scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
-        body{width:100%;min-height:100vh;font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#111;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+        body{width:100%;min-height:100vh;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#111;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
         /* Focus: gold outer ring + ink inner ring, visible on light and dark, instant */
         a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--ink);transition:none}
         :focus:not(:focus-visible){outline:none}
@@ -954,15 +954,15 @@ export default function Home() {
         .nav-links{display:flex;gap:2px;align-items:center;flex:1;justify-content:center}
         .nav:not(.up) .nav-links a{color:rgba(255,255,255,0.8)}
         .nav:not(.up) .nav-links a:hover{color:#fff;background:rgba(255,255,255,0.1)}
-        .nav-links a{background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;color:var(--ink-2);padding:7px 14px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;text-decoration:none;white-space:nowrap}
+        .nav-links a{background:none;border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:500;color:var(--ink-2);padding:7px 14px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;text-decoration:none;white-space:nowrap}
         .nav-links a:hover{color:var(--ink);background:var(--surface)}
         .nav-right{display:flex;gap:10px;align-items:center;flex-shrink:0}
         .nav:not(.up) .nav-ghost{background:none;border:1px solid rgba(255,255,255,0.2);color:#fff}
         .nav:not(.up) .nav-ghost:hover{border-color:var(--gold);color:var(--gold)}
         .nav:not(.up) .nav-cta{background:var(--gold);color:var(--ink)}
-        .nav-ghost{background:none;border:1.5px solid var(--rule);cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);padding:8px 18px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
+        .nav-ghost{background:none;border:1.5px solid var(--rule);cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);padding:8px 18px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
         .nav-ghost:hover{border-color:var(--gold);color:var(--ink)}
-        .nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;color:var(--ink);padding:9px 20px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:700;color:var(--ink);padding:9px 20px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .nav-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .nav-cta:hover::before{transform:translateX(100%)}
         .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,162,39,0.35)}
@@ -971,7 +971,7 @@ export default function Home() {
         .nav:not(.up) .hamburger span{background:#fff}
         .mob-overlay{display:none;position:fixed;inset:0;z-index:499;background:rgba(255,255,255,0.98);flex-direction:column;padding:88px 36px 40px}
         .mob-overlay.show{display:flex}
-        .mob-link{background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:20px;font-weight:300;color:var(--ink);text-align:left;padding:16px 0;border-bottom:1px solid var(--rule);transition:color 0.15s}
+        .mob-link{background:none;border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:20px;font-weight:300;color:var(--ink);text-align:left;padding:16px 0;border-bottom:1px solid var(--rule);transition:color 0.15s}
         .mob-link:hover{color:var(--gold)}
         /* Desktop nav: tighten step by step so it always fits, then hand links to the menu */
         .nav-links{min-width:0}
@@ -990,15 +990,15 @@ export default function Home() {
         .hero-overline{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.85);margin-bottom:28px}
         .hero-overline-rule{width:24px;height:1px;background:var(--gold);flex-shrink:0}
         .hero-h1{font-size:clamp(46px,5.5vw,74px);font-weight:400;line-height:1.07;letter-spacing:-0.02em;color:#fff;margin-bottom:26px;font-family:'DM Serif Display',Georgia,serif}
-        .hero-h1 b{font-weight:800}
+        .hero-h1 b{font-weight:400}
         .hero-h1 span{color:var(--gold)}
         .hero-body{font-size:17px;font-weight:300;color:rgba(255,255,255,0.82);line-height:1.82;margin-bottom:40px;letter-spacing:-0.005em}
         .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
-        .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .btn-primary:hover::before{transform:translateX(100%)}
         .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,162,39,0.35)}
-        .btn-ghost{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.14);cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:500;padding:14px 28px;border-radius:8px;transition:color 0.2s,background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.2s,opacity 0.2s}
+        .btn-ghost{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.14);cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:500;padding:14px 28px;border-radius:8px;transition:color 0.2s,background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.2s,opacity 0.2s}
         .btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.28)}
         .hero-contact-bar{display:flex;gap:24px;flex-wrap:wrap}
         .hero-contact-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.78)}
@@ -1008,7 +1008,7 @@ export default function Home() {
         .hero-panel{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
         .hero-kpi{border:1px solid rgba(201,162,39,0.18);background:rgba(201,162,39,0.06);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;transition:color 0.3s,background-color 0.3s,border-color 0.3s,box-shadow 0.3s,transform 0.3s,opacity 0.3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
         .hero-kpi:hover{background:rgba(201,162,39,0.13);border-color:rgba(201,162,39,0.42);transform:translateX(4px);box-shadow:0 4px 32px rgba(201,162,39,0.22),0 0 0 1px rgba(201,162,39,0.08) inset}
-        .kpi-val{font-size:26px;font-weight:200;letter-spacing:-0.04em;color:#fff;margin-bottom:2px}
+        .kpi-val{font-size:26px;font-weight:300;letter-spacing:-0.04em;color:#fff;margin-bottom:2px}
         .kpi-label{font-size:11px;font-weight:500;color:rgba(255,255,255,0.78);letter-spacing:0.02em}
         .kpi-icon svg{width:22px;height:22px;stroke:rgba(201,162,39,0.3);fill:none;stroke-width:1.5}
         .hero-services-mini{border:1px solid rgba(201,162,39,0.12);background:rgba(201,162,39,0.03);border-radius:12px;padding:20px 24px;margin-top:2px}
@@ -1037,7 +1037,7 @@ export default function Home() {
         .sec-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
         .sec-rule{width:20px;height:1.5px;background:var(--gold);flex-shrink:0}
         .h2{font-size:clamp(30px,3.8vw,50px);font-weight:400;letter-spacing:-0.01em;color:var(--ink);line-height:1.12;margin-bottom:18px;font-family:'DM Serif Display',Georgia,serif}
-        .h2 b{font-weight:800}
+        .h2 b{font-weight:400}
         .h2-w{color:#fff}
         .lead{font-size:17px;font-weight:300;color:var(--ink-3);line-height:1.8;letter-spacing:-0.005em}
         .lead-w{color:rgba(255,255,255,0.75)}
@@ -1048,7 +1048,7 @@ export default function Home() {
         .about-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:40px}
         .an{background:var(--white);padding:24px 20px;transition:background 0.15s}
         .an:hover{background:var(--off)}
-        .an-val{font-size:32px;font-weight:200;letter-spacing:-0.04em;color:var(--gold);margin-bottom:4px}
+        .an-val{font-size:32px;font-weight:300;letter-spacing:-0.04em;color:var(--gold);margin-bottom:4px}
         .an-label{font-size:12px;font-weight:500;color:var(--ink-3)}
         .values-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
         .value-row{padding:24px 28px;border-bottom:1px solid var(--rule);display:flex;gap:18px;align-items:flex-start;transition:background 0.15s}
@@ -1061,7 +1061,7 @@ export default function Home() {
         /* ── SERVICES ──────────────────────────────────────────────── */
         .svc-layout{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid var(--rule);border-radius:24px;overflow:hidden;margin-top:52px;box-shadow:0 4px 30px rgba(0,0,0,0.04)}
         .svc-sidebar{background:var(--off);border-right:1px solid var(--rule);padding:8px}
-        .svc-btn{width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;color:var(--ink-3);padding:13px 16px;border-radius:10px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;display:flex;align-items:center;gap:12px}
+        .svc-btn{width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:500;color:var(--ink-3);padding:13px 16px;border-radius:10px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;display:flex;align-items:center;gap:12px}
         .svc-btn:hover{background:var(--surface);color:var(--ink)}
         .svc-btn.on{background:var(--white);color:var(--ink);font-weight:700;box-shadow:0 1px 8px rgba(0,0,0,0.06)}
         .svc-btn-num{font-size:11px;font-weight:600;color:var(--ink-4);flex-shrink:0;font-variant-numeric:tabular-nums}
@@ -1071,7 +1071,7 @@ export default function Home() {
         .svc-tag{display:inline-block;background:var(--gold-subtle);color:var(--gold-dark);font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:5px 10px;border-radius:5px;margin-bottom:16px}
         .svc-title{font-size:28px;font-weight:300;letter-spacing:-0.025em;color:var(--ink);line-height:1.2;margin-bottom:18px}
         .svc-body{font-size:16px;font-weight:300;color:var(--ink-3);line-height:1.85;margin-bottom:36px;letter-spacing:-0.005em}
-        .svc-cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--gold);background:none;border:none;cursor:pointer;padding:0;font-family:'Manrope',sans-serif;transition:gap 0.15s;letter-spacing:-0.01em}
+        .svc-cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--gold);background:none;border:none;cursor:pointer;padding:0;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;transition:gap 0.15s;letter-spacing:-0.01em}
         .svc-cta:hover{gap:14px}
         .svc-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 
@@ -1133,7 +1133,7 @@ export default function Home() {
         .proj-card.feat .proj-title{color:#fff}
         .proj-body{font-size:13px;font-weight:400;color:var(--ink-3);line-height:1.75;flex:1;margin-bottom:24px}
         .proj-card.feat .proj-body{color:rgba(255,255,255,0.75)}
-        .proj-link{font-size:13px;font-weight:700;color:var(--gold);display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:none;border:none;cursor:pointer;padding:0;font-family:'Manrope',sans-serif;transition:gap 0.15s}
+        .proj-link{font-size:13px;font-weight:700;color:var(--gold);display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:none;border:none;cursor:pointer;padding:0;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;transition:gap 0.15s}
         .proj-link:hover{gap:10px}
         .proj-link svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2}
 
@@ -1152,11 +1152,11 @@ export default function Home() {
         .if-t{font-size:14px;font-weight:600;color:rgba(255,255,255,0.88);margin-bottom:7px}
         .if-b{font-size:13px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.72}
         .inst-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .btn-gold:hover::before{transform:translateX(100%)}
         .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
-        .btn-ghost-dark{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);padding:12px 24px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
+        .btn-ghost-dark{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);padding:12px 24px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
         .btn-ghost-dark:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.28)}
 
         /* ── INDUSTRIES + DOCS ─────────────────────────────────────── */
@@ -1167,7 +1167,7 @@ export default function Home() {
         .ind-chip:hover{border-color:var(--gold);color:var(--ink);background:#fff}
         .doc-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
         .doc-tag{background:var(--off);border:1px solid var(--rule);border-radius:6px;padding:7px 14px;font-size:12px;font-weight:500;color:var(--ink-3)}
-        .btn-ink{background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;letter-spacing:-0.01em}
+        .btn-ink{background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;letter-spacing:-0.01em}
         .btn-ink:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 4px 16px var(--gold-glow)}
 
         /* ── CONTACT ───────────────────────────────────────────────── */
@@ -1191,11 +1191,11 @@ export default function Home() {
         .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
         .field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
         .f-lbl{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3)}
-        .f-inp{background:var(--white);border:1.5px solid var(--rule);border-radius:10px;padding:13px 16px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:400;color:var(--ink);;transition:border-color 0.15s,box-shadow 0.15s;width:100%;appearance:none;-webkit-appearance:none}
+        .f-inp{background:var(--white);border:1.5px solid var(--rule);border-radius:10px;padding:13px 16px;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:400;color:var(--ink);;transition:border-color 0.15s,box-shadow 0.15s;width:100%;appearance:none;-webkit-appearance:none}
         .f-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-subtle)}
         .f-inp::placeholder{color:var(--ink-4)}
         textarea.f-inp{min-height:130px;resize:vertical}
-        .f-sub{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;padding:15px;border-radius:12px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .f-sub{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;font-weight:700;padding:15px;border-radius:12px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .f-sub::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .f-sub:hover::before{transform:translateX(100%)}
         .f-sub:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
@@ -1220,7 +1220,7 @@ export default function Home() {
         .f-detail a:hover{color:var(--gold)}
         .f-col-h{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.45);margin-bottom:20px}
         .f-links{display:flex;flex-direction:column;gap:12px}
-        .f-lnk{font-size:13px;font-weight:400;color:rgba(255,255,255,0.75);background:none;border:none;cursor:pointer;text-align:left;padding:0;text-decoration:none;transition:color 0.15s;font-family:'Manrope',sans-serif}
+        .f-lnk{font-size:13px;font-weight:400;color:rgba(255,255,255,0.75);background:none;border:none;cursor:pointer;text-align:left;padding:0;text-decoration:none;transition:color 0.15s;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
         .f-lnk:hover{color:var(--gold)}
         .footer-bottom{width:100%;padding:26px var(--pad);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
         .f-copy{font-size:12px;font-weight:300;color:rgba(255,255,255,0.75)}
@@ -1253,7 +1253,7 @@ export default function Home() {
 
         /* ── GOOGLE REVIEWS ────────────────────────────────────────── */
         .reviews-summary{display:flex;align-items:center;gap:28px;margin-bottom:40px;background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:28px 32px;flex-wrap:wrap}
-        .reviews-score{font-size:52px;font-weight:200;letter-spacing:-0.05em;color:var(--ink);line-height:1;flex-shrink:0}
+        .reviews-score{font-size:52px;font-weight:300;letter-spacing:-0.05em;color:var(--ink);line-height:1;flex-shrink:0}
         .reviews-meta{display:flex;flex-direction:column;gap:5px;flex:1}
         .reviews-stars-row{display:flex;gap:3px}
         .reviews-star-g{color:#fbbc04;font-size:20px;line-height:1}
@@ -1395,7 +1395,7 @@ export default function Home() {
         .re-close:hover{color:var(--ink)}
 
         /* ── TEAM INITIALS ─────────────────────────────────────────── */
-        .team-initials{font-size:28px;font-weight:200;color:rgba(201,162,39,0.6);letter-spacing:-0.02em}
+        .team-initials{font-size:28px;font-weight:300;color:rgba(201,162,39,0.6);letter-spacing:-0.02em}
 
         /* ── RESPONSIVE ────────────────────────────────────────────── */
         .fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
@@ -2310,8 +2310,8 @@ export default function Home() {
             We use essential cookies to ensure this site works. By continuing, you agree to our use of cookies. <a href="/company-profile.html" style={{color:"var(--gold)",textDecoration:"none"}}>Learn more ↗</a>
           </p>
           <div style={{display:"flex",gap:"10px",flexShrink:0}}>
-            <button onClick={()=>{localStorage.setItem("eis_cookie","1");setCookieAccepted(true);}} style={{background:"var(--gold)",color:"var(--dark)",border:"none",borderRadius:"8px",padding:"9px 20px",fontSize:"13px",fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif"}}>Accept</button>
-            <button onClick={()=>{localStorage.setItem("eis_cookie","1");setCookieAccepted(true);}} style={{background:"transparent",color:"rgba(255,255,255,0.4)",border:"1px solid rgba(255,255,255,0.15)",borderRadius:"8px",padding:"9px 16px",fontSize:"13px",cursor:"pointer",fontFamily:"'Manrope',sans-serif"}}>Dismiss</button>
+            <button onClick={()=>{localStorage.setItem("eis_cookie","1");setCookieAccepted(true);}} style={{background:"var(--gold)",color:"var(--dark)",border:"none",borderRadius:"8px",padding:"9px 20px",fontSize:"13px",fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"}}>Accept</button>
+            <button onClick={()=>{localStorage.setItem("eis_cookie","1");setCookieAccepted(true);}} style={{background:"transparent",color:"rgba(255,255,255,0.4)",border:"1px solid rgba(255,255,255,0.15)",borderRadius:"8px",padding:"9px 16px",fontSize:"13px",cursor:"pointer",fontFamily:"'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"}}>Dismiss</button>
           </div>
         </div>
       )}
