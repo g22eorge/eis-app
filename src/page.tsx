@@ -49,7 +49,7 @@ const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"ArchiCAD", desc:"BIM & architectural design solutions",
     logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="38" fill="#2D50A5"><path d="M22.5896 16.3222c-.779 0-1.4104-.6315-1.4104-1.4105 0-.779.6314-1.4104 1.4104-1.4104S24 14.1328 24 14.9117c0 .779-.6315 1.4105-1.4104 1.4105zM.1507 19.8272c-.35.6959-.0696 1.5438.6263 1.8938.6959.35 1.5438.0695 1.8938-.6263 0 0 7.8494-16.0114 14.2545-16.1487 4.2299-.0907 4.2313 5.642 4.2313 5.642 0 .779.6314 1.4104 1.4104 1.4104s1.4104-.6314 1.4104-1.4104c0 0 .0566-8.3813-7.0196-8.4569C8.7634 1.8711.1507 19.8272.1507 19.8272z"/></svg> },
 ];
-const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Verified accommodation booking platform digitising hospitality in the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"MRMS", body:"End-to-end repair management — intake, diagnostics, approvals, and client-facing status updates.", href:"https://app.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Flowly", body:"Business automation, workflow management, and productivity tools for growing teams.", href:"https://flowly.ug", live:true },{ tag:"Dev", title:"MaliYangu", body:"Business management covering operations, finances, and customer relations.", href:"#contact", live:false },{ tag:"Dev", title:"BeiPoa", body:"E-commerce with payments, inventory, and order tracking built in.", href:"#contact", live:false },{ tag:"Dev", title:"SpanaBoy", body:"On-demand auto services connecting vehicle owners with mechanics across Uganda.", href:"#contact", live:false },{ tag:"Dev", title:"Smart Attendance", body:"QR-based attendance and time management for schools and institutions.", href:"#contact", live:false },{ tag:"Dev", title:"SME Digitization", body:"Digital operations for SACCOs and SMEs — records, transactions, communication.", href:"#contact", live:false }];
+const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Verified accommodation booking platform digitising hospitality in the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"Duukar", body:"All-in-one business management for shops and service centres: point of sale, inventory, repair jobs, invoicing, finance and WhatsApp updates, with a portal where customers track their repairs.", href:"https://app.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Repair Portal", body:"Our own customer site, built on Duukar: book a repair online, get a written quote on WhatsApp before any work starts, and request pickup anywhere in Kampala.", href:"https://care.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Flowly", body:"Business automation, workflow management, and productivity tools for growing teams.", href:"https://flowly.ug", live:true }];
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
 const INST_FEATS = [{ title:"Quotation Support", body:"Accurate quotations with full specifications and commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"RFQ, EOI, and ITB responses with compliance documentation and certifications handled end-to-end.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Supply, deployment, and full technical setup at your location, anywhere in Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive technical follow-up post-delivery.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
 
@@ -106,7 +106,6 @@ const REPAIR_PRICING = [
       { name:"iPhone screen replacement",    from:"80,000"  },
       { name:"iPhone battery replacement",   from:"50,000"  },
       { name:"iPad screen replacement",      from:"200,000" },
-      { name:"Logic board diagnosis",        from:"50,000"  },
       { name:"Water damage repairs",         from:"120,000" },
     ],
   },
@@ -787,7 +786,7 @@ export default function Home() {
       about:         { title: "About Us | ACMT-Certified ICT Company in Kampala – Eagle Info Solutions", description: "Eagle Info Solutions SMC Limited is an ACMT-certified ICT company in Kampala offering Apple repairs, device supply, and professional ICT services across Uganda." },
       products:      { title: "Product Catalog | Apple, Windows & ICT Devices – Eagle Info Solutions", description: "Browse our catalog of genuine Apple MacBooks, iMacs, Windows laptops, networking equipment, power solutions, and licensed software." },
       team:          { title: "Our Team | Eagle Info Solutions SMC Limited", description: "Meet the certified technicians and professionals behind Eagle Info Solutions — delivering reliable ICT services across Uganda." },
-      projects:      { title: "Our Projects | Apps & Digital Solutions – Eagle Info Solutions", description: "Explore digital products built by Eagle Info Solutions: EagleStays, MRMS, Flowly, and more apps serving Uganda." },
+      projects:      { title: "Our Projects | Apps & Digital Solutions – Eagle Info Solutions", description: "Explore digital products built by Eagle Info Solutions: EagleStays, Duukar, Flowly, and more apps serving Uganda." },
       institutional: { title: "Institutional Procurement | Tenders & RFQ – Eagle Info Solutions", description: "We support schools, NGOs, corporates, and government entities with compliant RFQ/ITB responses, device supply, deployment, and after-sales support." },
       faq:           { title: "FAQs | Common Questions About Our Services – Eagle Info Solutions", description: "Answers to frequently asked questions about Eagle Info Solutions repairs, pricing, warranties, and ICT services in Kampala." },
       repairs:       { title: "Computer Repairs | ACMT-Certified Apple & Windows Repairs in Kampala", description: "ACMT-certified Apple logic board, screen, and data recovery repairs. Windows laptop and desktop repairs across all major brands in Kampala." },
@@ -1118,7 +1117,7 @@ export default function Home() {
         .partner-desc{font-size:11px;font-weight:400;color:var(--ink-3);line-height:1.5}
 
         /* ── PROJECTS ──────────────────────────────────────────────── */
-        .projects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+        .projects-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:52px}
         .proj-card{border:1px solid var(--rule);border-radius:18px;padding:28px;display:flex;flex-direction:column;background:var(--white);transition:color 0.3s,background-color 0.3s,border-color 0.3s,box-shadow 0.3s,transform 0.3s,opacity 0.3s;position:relative;overflow:hidden}
         .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
         .proj-card:hover::before{opacity:1}
@@ -2078,6 +2077,7 @@ export default function Home() {
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"24px",marginTop:"40px"}}>
             {[
               {q:"Do you offer warranties on products?",a:"Yes. New Apple, HP, Dell and Lenovo devices come with the manufacturer's warranty, usually one year (often three on business lines). We help you register it and handle claims. Certified-refurbished devices include our 6-month warranty on hardware faults. See our Terms for full details."},
+              {q:"Do you charge for diagnosis?",a:"No. Diagnosis is free and you get a quote before any work starts. If we can't repair your device, you pay nothing."},
               {q:"Are chargers and power damage covered?",a:"The original charger supplied with your device is covered for 3 months against faults. Damage from power surges, lightning, unstable mains or non-original chargers is not covered, so we recommend a surge protector or UPS, which we supply."},
               {q:"How long does an Apple repair take?",a:"Most screen repairs are completed within 24-48 hours. Complex logic board repairs may take 5-7 business days depending on parts availability."},
               {q:"Do you deliver outside Kampala?",a:"Yes. We deliver across Uganda. For institutional clients, we offer on-site installation and setup in any location."},
@@ -2119,8 +2119,8 @@ export default function Home() {
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
               </div>
               <div>
-                <span className="rp-diag-title">Device Diagnosis — <strong>UGX 50,000</strong></span>
-                <span className="rp-diag-sub">Applied toward repair cost if you proceed</span>
+                <span className="rp-diag-title">No fix, <strong>no fee</strong></span>
+                <span className="rp-diag-sub">Diagnosis is free. If we can't repair it, you pay nothing.</span>
               </div>
             </div>
             <div className="rp-grid">
@@ -2156,9 +2156,14 @@ export default function Home() {
             <p className="rp-note">All prices are starting from in UGX and vary by device model and condition. Final quote confirmed after in-person assessment.</p>
           </div>
 
-          <button className="btn-gold" style={{fontSize:"16px",padding:"16px 40px"}} onClick={()=>setRepairOpen(true)}>
-            Request a Repair
-          </button>
+          <div style={{display:"flex",gap:"12px",flexWrap:"wrap",alignItems:"center"}}>
+            <button className="btn-gold" style={{fontSize:"16px",padding:"16px 40px"}} onClick={()=>setRepairOpen(true)}>
+              Request a Repair
+            </button>
+            <a className="btn-ink" href="https://care.eagleinfosolutions.com" target="_blank" rel="noopener noreferrer" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-2)",textDecoration:"none",fontSize:"16px",padding:"15px 32px"}}>
+              Book or track online
+            </a>
+          </div>
         </div>
       </section>
 
