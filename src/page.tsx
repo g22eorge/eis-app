@@ -9,6 +9,7 @@ function scrollTo(id: string) {
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Eagle%20Info%20Solutions%2C%20Shop%20L28%2C%201st%20Floor%2C%20Nalubega%20Complex%2C%20Bombo%20Road%2C%20Kampala%2C%20Uganda";
 const WHATSAPP_PHONE = "256772006344";
+const GOOGLE_PROFILE_URL = "https://g.page/r/CWWQ5YM1JfUsEAE";
 const waLink = (text: string) => `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
 
 /* ─── DATA ────────────────────────────────────────────────────────────────── */
@@ -1243,6 +1244,7 @@ export default function Home() {
         .hero-panel:hover .showcase-iphone{transform:perspective(700px) rotateY(-2deg) rotateX(0deg)}
         .showcase-badge{position:absolute;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:0.05em;border-radius:9px;padding:7px 13px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);white-space:nowrap;z-index:2}
         .badge-acmt{top:-2px;left:-2px;background:rgba(201,162,39,0.13);border:1px solid rgba(201,162,39,0.32);color:var(--gold);animation:badgeFloat 4s ease-in-out infinite}
+        a.badge-reviews,a.reviews-score,a.reviews-google-attr,a.testi-verified{text-decoration:none;cursor:pointer}a.reviews-google-attr:hover span,a.testi-verified:hover{text-decoration:underline;text-underline-offset:3px}a.badge-reviews:hover{border-color:var(--gold);color:#fff}a.reviews-score:hover{color:var(--gold-dark)}
         .badge-reviews{top:-2px;right:-2px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.88);animation:badgeFloat 4s ease-in-out 1.5s infinite}
         .showcase-notif{position:absolute;bottom:-8px;left:-2px;display:flex;align-items:center;gap:8px;background:rgba(7,7,13,0.88);border:1px solid rgba(255,255,255,0.07);border-radius:9px;padding:7px 13px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:2;animation:badgeFloat 4s ease-in-out 3s infinite}
         .notif-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulseGold 2s ease-in-out infinite}
@@ -1251,7 +1253,7 @@ export default function Home() {
         @keyframes pulseGold{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(0.75)}}
 
         /* ── GOOGLE REVIEWS ────────────────────────────────────────── */
-        .reviews-summary{display:flex;align-items:center;gap:28px;margin-bottom:40px;background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:28px 32px;flex-wrap:wrap}
+        .reviews-summary{display:flex;align-items:center;gap:24px;margin-bottom:20px;background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:20px 26px;flex-wrap:wrap}
         .reviews-score{font-size:52px;font-weight:300;letter-spacing:-0.05em;color:var(--ink);line-height:1;flex-shrink:0}
         .reviews-meta{display:flex;flex-direction:column;gap:5px;flex:1}
         .reviews-stars-row{display:flex;gap:3px}
@@ -1259,19 +1261,19 @@ export default function Home() {
         .reviews-count{font-size:13px;font-weight:400;color:var(--ink-3)}
         .reviews-google-attr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
         .reviews-google-attr span{font-size:12px;font-weight:500;color:var(--ink-4)}
-        .testimonials-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:0}
-        .testi-card{background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:28px;display:flex;flex-direction:column;transition:color 0.3s,background-color 0.3s,border-color 0.3s,box-shadow 0.3s,transform 0.3s,opacity 0.3s;position:relative}
-        .testi-card:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(0,0,0,0.07);border-color:rgba(0,0,0,0.14)}
-        .testi-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-        .testi-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+        .testimonials-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:0}
+        .testi-card{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;transition:color 0.3s,background-color 0.3s,border-color 0.3s,box-shadow 0.3s,transform 0.3s,opacity 0.3s;position:relative}
+        .testi-card:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(0,0,0,0.07);border-color:rgba(0,0,0,0.14)}
+        .testi-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+        .testi-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
         .testi-meta{flex:1;min-width:0}
         .testi-name{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
         .testi-date{font-size:11px;font-weight:400;color:var(--ink-4);margin-top:1px}
         .testi-g-logo{flex-shrink:0;opacity:0.7}
-        .testi-stars{display:flex;gap:2px;margin-bottom:13px}
+        .testi-stars{display:flex;align-items:center;gap:2px;margin-bottom:8px}
         .testi-star{color:#fbbc04;font-size:13px;line-height:1}
-        .testi-quote{font-size:14px;font-weight:400;color:var(--ink-2);line-height:1.82;flex:1;margin-bottom:18px}
-        .testi-verified{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--link);margin-top:auto;padding-top:14px;border-top:1px solid var(--rule)}
+        .testi-quote{font-size:14px;font-weight:400;color:var(--ink-2);line-height:1.55;flex:1;margin-bottom:12px}
+        .testi-verified{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--link);margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
 
         /* ── PRODUCT VISUAL SHOWCASE ──────────────────────────────── */
         .products-visual{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 52px}
@@ -1666,10 +1668,10 @@ export default function Home() {
                 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
                 ACMT Certified
               </div>
-              <div className="showcase-badge badge-reviews">
+              <a className="showcase-badge badge-reviews" href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="Rated 4.9 on Google. See our Google reviews">
                 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="rgba(201,162,39,0.85)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 4.9 Google Reviews
-              </div>
+              </a>
               <div className="showcase-notif">
                 <div className="notif-dot"/>
                 <span className="notif-text">MacBook Pro repair — Complete</span>
@@ -1878,12 +1880,12 @@ export default function Home() {
           <h2 className="h2">What our clients <b>say about us.</b></h2>
           {/* Summary bar */}
           <div className="reviews-summary">
-            <div className="reviews-score">4.9</div>
+            <a className="reviews-score" href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="Rated 4.9 on Google. See our Google reviews">4.9</a>
             <div className="reviews-meta">
               <div className="reviews-stars-row">{[1,2,3,4,5].map(i=><span key={i} className="reviews-star-g">★</span>)}</div>
               <div className="reviews-count">21+ verified Google reviews · Eagle Info Solutions, Kampala</div>
             </div>
-            <div className="reviews-google-attr">
+            <a className="reviews-google-attr" href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="See our reviews on Google">
               <span>Reviews on</span>
               <svg aria-hidden="true" width="58" height="20" viewBox="0 0 58 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <text x="0" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="700" fill="#4285f4">G</text>
@@ -1893,7 +1895,7 @@ export default function Home() {
                 <text x="34" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="400" fill="#34a853">l</text>
                 <text x="39" y="15" fontFamily="Arial,sans-serif" fontSize="14" fontWeight="400" fill="#ea4335">e</text>
               </svg>
-            </div>
+            </a>
           </div>
           <div className="testimonials-grid">
             {TESTIMONIALS.map((t,i)=>{
@@ -1919,10 +1921,10 @@ export default function Home() {
                     <span style={{fontSize:"11px",fontWeight:500,color:"var(--ink-4)",marginLeft:"6px"}}>{t.org}</span>
                   </div>
                   <p className="testi-quote">"{t.quote}"</p>
-                  <div className="testi-verified">
+                  <a className="testi-verified" href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
                     <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                     Verified Google Review
-                  </div>
+                  </a>
                 </div>
               );
             })}
