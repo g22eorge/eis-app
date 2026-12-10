@@ -10,6 +10,11 @@ function scrollTo(id: string) {
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Eagle%20Info%20Solutions%2C%20Shop%20L28%2C%201st%20Floor%2C%20Nalubega%20Complex%2C%20Bombo%20Road%2C%20Kampala%2C%20Uganda";
 const WHATSAPP_PHONE = "256772006344";
 const GOOGLE_PROFILE_URL = "https://g.page/r/CWWQ5YM1JfUsEAE";
+const REPAIR_PORTAL_URL = "https://care.eagleinfosolutions.com";
+// Hero photo: a real picture of the shop or the repair bench, 4:5 portrait,
+// at least 1000px wide, saved in public/. Until it is set the hero shows a
+// marked placeholder.
+const HERO_PHOTO: string | null = "/hero-repair.jpg";
 const waLink = (text: string) => `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
 
 /* ─── DATA ────────────────────────────────────────────────────────────────── */
@@ -989,7 +994,7 @@ export default function Home() {
         .hero-inner{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:center;position:relative;z-index:2}
         .hero-overline{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,162,39,0.85);margin-bottom:28px}
         .hero-overline-rule{width:24px;height:1px;background:var(--gold);flex-shrink:0}
-        .hero-h1{font-size:clamp(46px,5.5vw,74px);font-weight:400;line-height:1.07;letter-spacing:-0.02em;color:#fff;margin-bottom:26px;font-family:'DM Serif Display',Georgia,serif}
+        .hero-h1{font-size:clamp(40px,4.4vw,62px);font-weight:400;line-height:1.07;letter-spacing:-0.02em;color:#fff;margin-bottom:26px;font-family:'DM Serif Display',Georgia,serif}
         .hero-h1 b{font-weight:400}
         .hero-h1 span{color:var(--gold)}
         .hero-body{font-size:17px;font-weight:300;color:rgba(255,255,255,0.82);line-height:1.82;margin-bottom:40px;letter-spacing:-0.005em}
@@ -1005,16 +1010,14 @@ export default function Home() {
         .hero-contact-item a{color:rgba(255,255,255,0.85);text-decoration:none;transition:color 0.15s}
         .hero-contact-item a:hover{color:var(--gold)}
         .hero-contact-item svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
-        .hero-panel{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
-        .hero-kpi{border:1px solid rgba(201,162,39,0.18);background:rgba(201,162,39,0.06);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;transition:color 0.3s,background-color 0.3s,border-color 0.3s,box-shadow 0.3s,transform 0.3s,opacity 0.3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-        .hero-kpi:hover{background:rgba(201,162,39,0.13);border-color:rgba(201,162,39,0.42);transform:translateX(4px);box-shadow:0 4px 32px rgba(201,162,39,0.22),0 0 0 1px rgba(201,162,39,0.08) inset}
-        .kpi-val{font-size:26px;font-weight:300;letter-spacing:-0.04em;color:#fff;margin-bottom:2px}
-        .kpi-label{font-size:11px;font-weight:500;color:rgba(255,255,255,0.78);letter-spacing:0.02em}
-        .kpi-icon svg{width:22px;height:22px;stroke:rgba(201,162,39,0.3);fill:none;stroke-width:1.5}
-        .hero-services-mini{border:1px solid rgba(201,162,39,0.12);background:rgba(201,162,39,0.03);border-radius:12px;padding:20px 24px;margin-top:2px}
-        .hsm-head{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(201,162,39,0.45);margin-bottom:12px}
-        .hsm-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-        .hsm-chip{font-size:12px;font-weight:500;color:rgba(255,255,255,0.65);padding:8px 12px;border-radius:7px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)}
+        .hero-panel{display:flex;justify-content:center}
+        .hero-photo-wrap{position:relative;width:100%;max-width:440px;padding:14px}
+        .hero-photo{margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid rgba(201,162,39,0.22);background:rgba(255,255,255,0.03);box-shadow:0 30px 70px rgba(0,0,0,0.5)}
+        .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+        .hero-photo-slot{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(201,162,39,0.55);font-size:13px;font-weight:500;letter-spacing:0.02em;border:1.5px dashed rgba(201,162,39,0.3);border-radius:20px}
+        .hero-photo-wrap .badge-acmt{top:0;left:0}
+        .hero-photo-wrap .badge-reviews{top:auto;right:0;bottom:0}
+        a.btn-primary,a.btn-ghost{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 
         /* ── TICKER ────────────────────────────────────────────────── */
         .ticker{background:#111;border-top:1px solid rgba(201,162,39,0.2);border-bottom:1px solid rgba(201,162,39,0.2);padding:13px 0;overflow:hidden;white-space:nowrap}
@@ -1237,20 +1240,11 @@ export default function Home() {
         .svc-icon-wrap svg{width:24px;height:24px}
 
         /* ── HERO SHOWCASE ──────────────────────────────────────────── */
-        .hero-showcase{position:relative;margin-bottom:14px;padding:10px 8px 16px;width:fit-content;align-self:center}
-        .showcase-macbook{display:block;filter:drop-shadow(0 24px 48px rgba(0,0,0,0.75)) drop-shadow(0 0 60px rgba(201,162,39,0.1));transform:perspective(1100px) rotateY(-9deg) rotateX(2deg);transition:transform 0.9s ease}
-        .hero-panel:hover .showcase-macbook{transform:perspective(1100px) rotateY(-4deg) rotateX(0.5deg)}
-        .showcase-iphone{position:absolute;bottom:-6px;right:-8px;filter:drop-shadow(0 0 0 1px rgba(255,255,255,0.08)) drop-shadow(0 12px 28px rgba(0,0,0,0.9)) drop-shadow(0 0 24px rgba(201,162,39,0.12));transform:perspective(700px) rotateY(-6deg) rotateX(1deg);transition:transform 0.9s ease}
-        .hero-panel:hover .showcase-iphone{transform:perspective(700px) rotateY(-2deg) rotateX(0deg)}
         .showcase-badge{position:absolute;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:0.05em;border-radius:9px;padding:7px 13px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);white-space:nowrap;z-index:2}
         .badge-acmt{top:-2px;left:-2px;background:rgba(201,162,39,0.13);border:1px solid rgba(201,162,39,0.32);color:var(--gold);animation:badgeFloat 4s ease-in-out infinite}
         a.badge-reviews,a.reviews-score,a.reviews-google-attr,a.testi-verified{text-decoration:none;cursor:pointer}a.reviews-google-attr:hover span,a.testi-verified:hover{text-decoration:underline;text-underline-offset:3px}a.badge-reviews:hover{border-color:var(--gold);color:#fff}a.reviews-score:hover{color:var(--gold-dark)}
         .badge-reviews{top:-2px;right:-2px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.88);animation:badgeFloat 4s ease-in-out 1.5s infinite}
-        .showcase-notif{position:absolute;bottom:-8px;left:-2px;display:flex;align-items:center;gap:8px;background:rgba(7,7,13,0.88);border:1px solid rgba(255,255,255,0.07);border-radius:9px;padding:7px 13px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:2;animation:badgeFloat 4s ease-in-out 3s infinite}
-        .notif-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulseGold 2s ease-in-out infinite}
-        .notif-text{font-size:10.5px;font-weight:500;color:rgba(255,255,255,0.72)}
         @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-        @keyframes pulseGold{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(0.75)}}
 
         /* ── GOOGLE REVIEWS ────────────────────────────────────────── */
         .reviews-summary{display:flex;align-items:center;gap:24px;margin-bottom:20px;background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:20px 26px;flex-wrap:wrap}
@@ -1404,7 +1398,8 @@ export default function Home() {
         @media(max-width:1100px){
           :root{--pad:36px}
           .hero-inner{grid-template-columns:1fr}
-          .hero-panel{display:none}
+          .hero-panel{justify-content:flex-start;margin-top:8px}
+          .hero-photo-wrap{max-width:420px}
           .testimonials-grid{grid-template-columns:1fr 1fr}
           .products-visual{grid-template-columns:1fr 1fr}
           .about-grid,.inst-grid,.contact-grid{grid-template-columns:1fr;gap:52px}
@@ -1426,6 +1421,9 @@ export default function Home() {
           .hero-contact-bar{flex-direction:column;gap:10px}
           .hero-contact-bar .hero-contact-item:last-child{display:none}
           .hero-actions{gap:10px;margin-bottom:28px}
+          .hero-photo{aspect-ratio:1/1}
+          .hero-photo img{object-position:center 55%}
+          .hero-photo-wrap{padding:12px 6px}
           .sec{padding:60px var(--pad)}
           .sec-sm{padding:52px var(--pad)}
           .h2{margin-bottom:12px}
@@ -1506,7 +1504,7 @@ export default function Home() {
       `}</style>
 
       <div className="scroll-progress"/>
-      <a className="skip-link" href="#services">Skip to main content</a>
+      <a className="skip-link" href="#repairs">Skip to main content</a>
 
       {/* ── NAV ── */}
       <header className={`nav${scrolled?" up":""}`}>
@@ -1521,7 +1519,7 @@ export default function Home() {
             </div>
           </a>
           <nav className="nav-links">
-            {["Services","Repairs","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
+            {["Repairs","Services","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
               <a key={l} href={`#${l.toLowerCase()}`} onClick={(e)=>{e.preventDefault();scrollTo(l.toLowerCase())}}>{l}</a>
             ))}
             <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact")}}>Contact</a>
@@ -1537,7 +1535,7 @@ export default function Home() {
       {/* ── MOBILE MENU ── */}
       <div className={`mob-overlay${menuOpen?" show":""}`}>
         <button className="mob-link" style={{fontSize:"12px",fontWeight:600,letterSpacing:"0.1em",color:"var(--ink-3)",borderBottom:"none"}} onClick={()=>setMenuOpen(false)}>✕ CLOSE</button>
-        {["Services","Repairs","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
+        {["Repairs","Services","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
           <button key={l} className="mob-link" onClick={()=>{scrollTo(l.toLowerCase());setMenuOpen(false)}}>{l}</button>
         ))}
         <button className="mob-link" onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Contact</button>
@@ -1554,11 +1552,14 @@ export default function Home() {
         <div className="hero-inner">
           <div>
             <div className="hero-overline"><span className="hero-overline-rule"/>Eagle Info Solutions SMC Limited · Kampala, Uganda</div>
-            <h1 className="hero-h1">Delivering excellence<br/>in <span style={{fontStyle:"italic"}}>IT solutions.</span></h1>
-            <p className="hero-body">Repairs, devices, networking, and institutional procurement, backed by 24/7 support across Uganda.</p>
+            <h1 className="hero-h1">Apple, HP, Dell and Lenovo repairs <span style={{fontStyle:"italic"}}>in Kampala.</span></h1>
+            <p className="hero-body">ACMT-certified technicians. Free diagnosis and a quote before any work starts. No fix, no fee.</p>
               <div className="hero-actions">
-                <button className="btn-primary" onClick={()=>scrollTo("services")}>Explore Our Services</button>
-                <button className="btn-ghost"   onClick={()=>scrollTo("contact")}>Get a Quote</button>
+                <a className="btn-primary" href={REPAIR_PORTAL_URL} target="_blank" rel="noopener noreferrer">Book a repair</a>
+                <a className="btn-ghost btn-hero-wa" href={waLink("Hello Eagle Info Solutions, I would like to get a device repaired.")} target="_blank" rel="noopener noreferrer">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                  WhatsApp us
+                </a>
               </div>
             <div className="hero-contact-bar">
               <div className="hero-contact-item">
@@ -1576,94 +1577,15 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-panel">
-            {/* ── Premium Device Showcase ── */}
-            <div className="hero-showcase">
-              <div className="showcase-macbook">
-                <svg aria-hidden="true" width="276" height="186" viewBox="0 0 276 186" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="mbBody" x1="6" y1="2" x2="270" y2="162" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#1d1d1d"/><stop offset="100%" stopColor="#131313"/></linearGradient>
-                    <linearGradient id="mbScreen" x1="18" y1="13" x2="258" y2="152" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#06060d"/><stop offset="100%" stopColor="#08080f"/></linearGradient>
-                    <linearGradient id="mbBase" x1="0" y1="163" x2="0" y2="186" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#1a1a1a"/><stop offset="100%" stopColor="#121212"/></linearGradient>
-                    <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="rgba(201,162,39,0.7)"/><stop offset="100%" stopColor="rgba(201,162,39,0.2)"/></linearGradient>
-                  </defs>
-                  {/* Lid */}
-                  <rect x="5" y="2" width="266" height="161" rx="12" fill="url(#mbBody)" stroke="#202020" strokeWidth="1.5"/>
-                  <rect x="15" y="11" width="246" height="144" rx="7" fill="#030308"/>
-                  <rect x="17" y="13" width="242" height="140" rx="6" fill="url(#mbScreen)"/>
-                  {/* App window chrome */}
-                  <rect x="17" y="13" width="242" height="19" rx="6" fill="rgba(5,5,10,0.98)"/>
-                  <rect x="17" y="30" width="242" height="1" fill="rgba(255,255,255,0.04)"/>
-                  <circle cx="30" cy="22.5" r="3.5" fill="#ff5f57"/><circle cx="41" cy="22.5" r="3.5" fill="#febc2e"/><circle cx="52" cy="22.5" r="3.5" fill="#28c840"/>
-                  <rect x="88" y="17" width="100" height="11" rx="5.5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.055)" strokeWidth="0.5"/>
-                  <rect x="95" y="20" width="52" height="4" rx="2" fill="rgba(255,255,255,0.09)"/>
-                  {/* Sidebar */}
-                  <rect x="17" y="31" width="48" height="122" fill="rgba(255,255,255,0.018)"/>
-                  <rect x="65" y="31" width="1" height="122" fill="rgba(255,255,255,0.04)"/>
-                  <rect x="24" y="40" width="34" height="5" rx="2.5" fill="rgba(201,162,39,0.5)"/>
-                  <rect x="24" y="50" width="28" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
-                  <rect x="24" y="59" width="30" height="4" rx="2" fill="rgba(255,255,255,0.05)"/>
-                  <rect x="24" y="68" width="26" height="4" rx="2" fill="rgba(255,255,255,0.05)"/>
-                  <rect x="24" y="77" width="32" height="4" rx="2" fill="rgba(255,255,255,0.05)"/>
-                  {/* Stat cards row */}
-                  <rect x="73" y="38" width="56" height="44" rx="5" fill="rgba(201,162,39,0.07)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.7"/>
-                  <rect x="80" y="45" width="26" height="3" rx="1.5" fill="rgba(255,255,255,0.15)"/>
-                  <rect x="80" y="67" width="18" height="9" rx="2" fill="rgba(201,162,39,0.55)"/>
-                  <rect x="100" y="71" width="14" height="5" rx="2" fill="rgba(201,162,39,0.25)"/>
-                  <rect x="116" y="69" width="8" height="7" rx="2" fill="rgba(201,162,39,0.4)"/>
-                  <rect x="137" y="38" width="56" height="44" rx="5" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.07)" strokeWidth="0.7"/>
-                  <rect x="144" y="45" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.13)"/>
-                  <circle cx="165" cy="68" r="10" fill="rgba(201,162,39,0.04)" stroke="rgba(201,162,39,0.22)" strokeWidth="2"/>
-                  <path d="M155 68 A10 10 0 0 1 175 68" stroke="rgba(201,162,39,0.6)" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-                  <rect x="201" y="38" width="56" height="44" rx="5" fill="rgba(40,200,64,0.05)" stroke="rgba(40,200,64,0.14)" strokeWidth="0.7"/>
-                  <rect x="208" y="45" width="28" height="3" rx="1.5" fill="rgba(255,255,255,0.13)"/>
-                  <circle cx="222" cy="68" r="9" fill="rgba(40,200,64,0.08)" stroke="rgba(40,200,64,0.25)" strokeWidth="1.5"/>
-                  <path d="M217 68 L221 72 L229 64" stroke="rgba(40,200,64,0.9)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-                  {/* Progress bars */}
-                  <rect x="73" y="90" width="184" height="1" rx="0.5" fill="rgba(255,255,255,0.035)"/>
-                  <rect x="73" y="98" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="98" width="138" height="7" rx="2" fill="url(#goldBar)"/>
-                  <rect x="73" y="110" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="110" width="160" height="7" rx="2" fill="rgba(255,255,255,0.06)"/>
-                  <rect x="73" y="122" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="122" width="98" height="7" rx="2" fill="rgba(201,162,39,0.12)"/>
-                  <rect x="73" y="134" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="134" width="172" height="7" rx="2" fill="rgba(255,255,255,0.06)"/>
-                  <rect x="73" y="146" width="184" height="7" rx="2" fill="rgba(255,255,255,0.025)"/><rect x="73" y="146" width="110" height="7" rx="2" fill="rgba(201,162,39,0.09)"/>
-                  {/* Camera notch */}
-                  <rect x="124" y="5" width="28" height="5" rx="2.5" fill="#030308"/>
-                  <circle cx="138" cy="7.5" r="1.8" fill="#0a0a10"/>
-                  {/* Hinge */}
-                  <rect x="5" y="162" width="266" height="3.5" rx="1.75" fill="#0c0c0c"/>
-                  {/* Base */}
-                  <rect x="0" y="163" width="276" height="23" rx="7" fill="url(#mbBase)" stroke="#1e1e1e" strokeWidth="1"/>
-                  <rect x="110" y="167" width="56" height="15" rx="4" fill="#0c0c0c" stroke="#181818" strokeWidth="0.7"/>
-                  <rect x="16" y="166" width="88" height="3" rx="1.5" fill="rgba(255,255,255,0.022)"/>
-                  <rect x="172" y="166" width="88" height="3" rx="1.5" fill="rgba(255,255,255,0.022)"/>
-                </svg>
-              </div>
-              {/* iPhone */}
-              <div className="showcase-iphone">
-                <svg aria-hidden="true" width="70" height="138" viewBox="0 0 70 138" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="1" y="1" width="68" height="136" rx="16" fill="#141414" stroke="#1e1e1e" strokeWidth="1"/>
-                  <rect x="5" y="5" width="60" height="128" rx="13" fill="#06060c"/>
-                  <rect x="23" y="9" width="24" height="8" rx="4" fill="#030308"/>
-                  {/* Screen content */}
-                  <rect x="10" y="24" width="50" height="17" rx="5" fill="rgba(201,162,39,0.1)" stroke="rgba(201,162,39,0.18)" strokeWidth="0.6"/>
-                  <rect x="15" y="28" width="26" height="3" rx="1.5" fill="rgba(201,162,39,0.6)"/>
-                  <rect x="15" y="34" width="16" height="2.5" rx="1.25" fill="rgba(255,255,255,0.18)"/>
-                  <rect x="10" y="48" width="40" height="14" rx="5" fill="rgba(255,255,255,0.04)"/>
-                  <rect x="15" y="52" width="28" height="2.5" rx="1.25" fill="rgba(255,255,255,0.15)"/>
-                  <rect x="15" y="57" width="18" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
-                  <rect x="20" y="69" width="40" height="14" rx="5" fill="rgba(201,162,39,0.1)"/>
-                  <rect x="25" y="73" width="28" height="2.5" rx="1.25" fill="rgba(201,162,39,0.5)"/>
-                  <rect x="25" y="78" width="14" height="2" rx="1" fill="rgba(201,162,39,0.22)"/>
-                  <rect x="10" y="90" width="50" height="1" rx="0.5" fill="rgba(255,255,255,0.04)"/>
-                  <rect x="10" y="96" width="50" height="28" rx="6" fill="rgba(40,200,64,0.07)" stroke="rgba(40,200,64,0.17)" strokeWidth="0.7"/>
-                  <circle cx="22" cy="110" r="6" fill="rgba(40,200,64,0.12)"/>
-                  <path d="M19 110 L21 112 L25 108" stroke="rgba(40,200,64,0.92)" strokeWidth="1.2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-                  <rect x="31" y="104" width="24" height="2.5" rx="1.25" fill="rgba(255,255,255,0.16)"/>
-                  <rect x="31" y="110" width="16" height="2" rx="1" fill="rgba(40,200,64,0.45)"/>
-                  <rect x="31" y="116" width="20" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
-                  <rect x="27" y="129" width="16" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
-                </svg>
-              </div>
-              {/* Floating badges */}
+            <div className="hero-photo-wrap">
+              <figure className="hero-photo">
+                {HERO_PHOTO
+                  ? <img src={HERO_PHOTO} alt="An Eagle Info Solutions technician repairing an opened MacBook at the bench" width={800} height={1000} fetchPriority="high" decoding="async"/>
+                  : <div className="hero-photo-slot" role="img" aria-label="Photo of the Eagle Info Solutions shop, coming soon">
+                      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      <span>Shop photo goes here</span>
+                    </div>}
+              </figure>
               <div className="showcase-badge badge-acmt">
                 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
                 ACMT Certified
@@ -1672,24 +1594,6 @@ export default function Home() {
                 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="rgba(201,162,39,0.85)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 4.9 Google Reviews
               </a>
-              <div className="showcase-notif">
-                <div className="notif-dot"/>
-                <span className="notif-text">MacBook Pro repair — Complete</span>
-              </div>
-            </div>
-            {[{val:"ACMT",label:"Apple Macintosh Certified Technicians",icon:<><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></>},{val:"24/7",label:"Technical support availability",icon:<><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>},{val:"6+",label:"Core service lines",icon:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>},{val:"NGO·Gov",label:"Institutional procurement ready",icon:<><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></>}].map(k=>(
-              <div key={k.label} className="hero-kpi">
-                <div><div className="kpi-val">{k.val}</div><div className="kpi-label">{k.label}</div></div>
-                <div className="kpi-icon"><svg aria-hidden="true" viewBox="0 0 24 24">{k.icon}</svg></div>
-              </div>
-            ))}
-            <div className="hero-services-mini">
-              <div className="hsm-head">Our services</div>
-              <div className="hsm-grid">
-                {["Device Sales","Apple Repairs","ICT Support","Networking","Power Solutions","Software"].map(s=>(
-                  <div key={s} className="hsm-chip">{s}</div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
@@ -1704,8 +1608,86 @@ export default function Home() {
         </div>
       </div>
 
+      {/* ── REQUEST A REPAIR ── */}
+      <section id="repairs" className="sec bg-off fade-in">
+        <div className="wrap">
+          <div className="sec-label"><span className="sec-rule"/>Repairs</div>
+          <h2 className="h2">Book a repair <b>request.</b></h2>
+          <p className="lead" style={{marginBottom:"40px"}}>Apple Mac, iPhone, iPad, or Windows laptop — submit a repair request and we'll log it, assign a technician, and keep you updated end-to-end.</p>
+          <div className="repair-feats">
+            {[
+              {icon:<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>, title:"ACMT-Certified Technicians", body:"Every Apple repair handled by ACMT-certified staff to factory standards."},
+              {icon:<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>, title:"24-Hour Response", body:"We respond to all repair requests within 24 hours with a diagnosis and quote."},
+              {icon:<><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></>, title:"All Brands Covered", body:"MacBook, iMac, iPhone, iPad, Dell, HP, Lenovo, Acer — we repair them all."},
+            ].map(({icon,title,body})=>(
+              <div key={title} style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
+                <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
+                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2">{icon}</svg>
+                  </div>
+                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>{title}</div>
+                </div>
+                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>{body}</p>
+              </div>
+            ))}
+          </div>
+          {/* ── Pricing Guide ── */}
+          <div className="rp-wrap">
+            <div className="rp-diag-banner">
+              <div className="rp-diag-icon">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              </div>
+              <div>
+                <span className="rp-diag-title">No fix, <strong>no fee</strong></span>
+                <span className="rp-diag-sub">Diagnosis is free. If we can't repair it, you pay nothing.</span>
+              </div>
+            </div>
+            <div className="rp-grid">
+              {REPAIR_PRICING.map(cat=>(
+                <div key={cat.key} className="rp-card">
+                  <div className="rp-card-head">
+                    <div className="rp-card-icon" style={{background:`${cat.accent}10`,border:`1px solid ${cat.accent}20`}}>
+                      {cat.key==="apple"
+                        ? <svg aria-hidden="true" viewBox="0 0 24 24" height="20" fill={cat.accent}><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>
+                        : <svg aria-hidden="true" viewBox="0 0 24 24" height="20" fill="none" stroke={cat.accent} strokeWidth="1.8" strokeLinecap="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+                      }
+                    </div>
+                    <div>
+                      <div className="rp-card-title">{cat.title}</div>
+                      <div className="rp-card-sub">{cat.sub}</div>
+                    </div>
+                  </div>
+                  <div className="rp-list">
+                    {cat.items.map(item=>(
+                      <div key={item.name} className="rp-row">
+                        <span className="rp-name">{item.name}</span>
+                        <span className="rp-price">From <strong>{item.from}</strong></span>
+                      </div>
+                    ))}
+                  </div>
+                  <a className="rp-enquire-wa" href={waLink(cat.waMsg)} target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" height="14" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Enquire about {cat.title}
+                  </a>
+                </div>
+              ))}
+            </div>
+            <p className="rp-note">All prices are starting from in UGX and vary by device model and condition. Final quote confirmed after in-person assessment.</p>
+          </div>
+
+          <div style={{display:"flex",gap:"12px",flexWrap:"wrap",alignItems:"center"}}>
+            <button className="btn-gold" style={{fontSize:"16px",padding:"16px 40px"}} onClick={()=>setRepairOpen(true)}>
+              Request a Repair
+            </button>
+            <a className="btn-ink" href="https://care.eagleinfosolutions.com" target="_blank" rel="noopener noreferrer" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-2)",textDecoration:"none",fontSize:"16px",padding:"15px 32px"}}>
+              Book or track online
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── SERVICES ── */}
-      <section id="services" className="sec bg-off fade-in">
+      <section id="services" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Services</div>
           <h2 className="h2">Comprehensive IT solutions. <b>Professional expertise.</b></h2>
@@ -2087,84 +2069,6 @@ export default function Home() {
               {q:"Can I get a quotation without committing?",a:"Absolutely. Fill out our contact form or call us for a no-obligation quotation. Quotations are valid for 30 days."},
               {q:"Do you support NGO and government procurement?",a:"Yes. We have extensive experience with NGO and government tenders, including compliant documentation, tax clearance, and delivery to multiple locations."},
             ].map(({q,a})=><div key={q} style={{background:"var(--off)",padding:"24px",borderRadius:"12px",border:"1px solid var(--rule)"}}><div style={{fontWeight:600,fontSize:"15px",marginBottom:"10px",color:"var(--ink)"}}>{q}</div><div style={{fontSize:"14px",color:"var(--ink-3)",lineHeight:1.7}}>{a}</div></div>)}
-          </div>
-        </div>
-      </section>
-
-      {/* ── REQUEST A REPAIR ── */}
-      <section id="repairs" className="sec bg-off fade-in">
-        <div className="wrap">
-          <div className="section-label">REPAIR SERVICES</div>
-          <h2 className="h2">Book a repair <b>request.</b></h2>
-          <p className="lead" style={{marginBottom:"40px"}}>Apple Mac, iPhone, iPad, or Windows laptop — submit a repair request and we'll log it, assign a technician, and keep you updated end-to-end.</p>
-          <div className="repair-feats">
-            {[
-              {icon:<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>, title:"ACMT-Certified Technicians", body:"Every Apple repair handled by ACMT-certified staff to factory standards."},
-              {icon:<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>, title:"24-Hour Response", body:"We respond to all repair requests within 24 hours with a diagnosis and quote."},
-              {icon:<><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></>, title:"All Brands Covered", body:"MacBook, iMac, iPhone, iPad, Dell, HP, Lenovo, Acer — we repair them all."},
-            ].map(({icon,title,body})=>(
-              <div key={title} style={{background:"var(--white)",border:"1px solid var(--rule)",borderRadius:"20px",padding:"28px"}}>
-                <div style={{display:"flex",gap:"12px",marginBottom:"8px",alignItems:"center"}}>
-                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:"rgba(201,162,39,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A227" strokeWidth="2">{icon}</svg>
-                  </div>
-                  <div style={{fontSize:"14px",fontWeight:700,color:"var(--ink)"}}>{title}</div>
-                </div>
-                <p style={{fontSize:"13px",color:"var(--ink-3)",margin:0}}>{body}</p>
-              </div>
-            ))}
-          </div>
-          {/* ── Pricing Guide ── */}
-          <div className="rp-wrap">
-            <div className="rp-diag-banner">
-              <div className="rp-diag-icon">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-              </div>
-              <div>
-                <span className="rp-diag-title">No fix, <strong>no fee</strong></span>
-                <span className="rp-diag-sub">Diagnosis is free. If we can't repair it, you pay nothing.</span>
-              </div>
-            </div>
-            <div className="rp-grid">
-              {REPAIR_PRICING.map(cat=>(
-                <div key={cat.key} className="rp-card">
-                  <div className="rp-card-head">
-                    <div className="rp-card-icon" style={{background:`${cat.accent}10`,border:`1px solid ${cat.accent}20`}}>
-                      {cat.key==="apple"
-                        ? <svg aria-hidden="true" viewBox="0 0 24 24" height="20" fill={cat.accent}><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>
-                        : <svg aria-hidden="true" viewBox="0 0 24 24" height="20" fill="none" stroke={cat.accent} strokeWidth="1.8" strokeLinecap="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
-                      }
-                    </div>
-                    <div>
-                      <div className="rp-card-title">{cat.title}</div>
-                      <div className="rp-card-sub">{cat.sub}</div>
-                    </div>
-                  </div>
-                  <div className="rp-list">
-                    {cat.items.map(item=>(
-                      <div key={item.name} className="rp-row">
-                        <span className="rp-name">{item.name}</span>
-                        <span className="rp-price">From <strong>{item.from}</strong></span>
-                      </div>
-                    ))}
-                  </div>
-                  <a className="rp-enquire-wa" href={waLink(cat.waMsg)} target="_blank" rel="noopener noreferrer">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" height="14" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                    Enquire about {cat.title}
-                  </a>
-                </div>
-              ))}
-            </div>
-            <p className="rp-note">All prices are starting from in UGX and vary by device model and condition. Final quote confirmed after in-person assessment.</p>
-          </div>
-
-          <div style={{display:"flex",gap:"12px",flexWrap:"wrap",alignItems:"center"}}>
-            <button className="btn-gold" style={{fontSize:"16px",padding:"16px 40px"}} onClick={()=>setRepairOpen(true)}>
-              Request a Repair
-            </button>
-            <a className="btn-ink" href="https://care.eagleinfosolutions.com" target="_blank" rel="noopener noreferrer" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-2)",textDecoration:"none",fontSize:"16px",padding:"15px 32px"}}>
-              Book or track online
-            </a>
           </div>
         </div>
       </section>
