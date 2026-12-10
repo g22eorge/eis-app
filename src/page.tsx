@@ -1047,6 +1047,27 @@ export default function Home() {
 
         /* ── ABOUT ─────────────────────────────────────────────────── */
         .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+        .sec-photo{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
+        .sec-photo img{width:100%;height:auto;display:block;object-fit:cover}
+        .sec-photo figcaption{font-size:12px;font-weight:500;color:var(--ink-3);padding:11px 16px;background:var(--white);border-top:1px solid var(--rule)}
+        .about-photo,.contact-photo{margin-top:32px}
+        .about-photo img,.contact-photo img{aspect-ratio:4/3}
+        .products-intro{display:grid;grid-template-columns:1fr;gap:36px}
+        .photo-row{display:grid;gap:16px}
+        .photo-row-3{grid-template-columns:repeat(3,1fr)}
+        .photo-row img{aspect-ratio:4/3}
+        .depts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+        .dept{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:2px solid #C9A227}
+        .dept-title{font-size:15px;font-weight:700;color:var(--ink)}
+        .dept-sub{font-size:13px;color:var(--ink-3);margin:2px 0 0}
+        .dept-photos{display:grid;gap:12px}
+        .dept-photos img{aspect-ratio:4/3}
+        .dept-link{font-size:13px;font-weight:600;color:#8a6d12;text-decoration:none}
+        .dept-link:hover{text-decoration:underline}
+        .bench{margin:8px 0 48px}
+        .bench-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:16px;flex-wrap:wrap}
+        .bench-title{font-size:14px;font-weight:700;color:var(--ink)}
+        .bench-sub{font-size:13px;color:var(--ink-3);margin:0}
         .about-body{font-size:16px;font-weight:300;color:var(--ink-3);line-height:1.85;margin-bottom:16px;letter-spacing:-0.005em}
         .about-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:40px}
         .an{background:var(--white);padding:24px 20px;transition:background 0.15s}
@@ -1403,6 +1424,8 @@ export default function Home() {
           .testimonials-grid{grid-template-columns:1fr 1fr}
           .products-visual{grid-template-columns:1fr 1fr}
           .about-grid,.inst-grid,.contact-grid{grid-template-columns:1fr;gap:52px}
+          .products-intro{grid-template-columns:1fr;gap:32px}
+          .depts{grid-template-columns:1fr 1fr;gap:24px}
 
           .supply-grid{grid-template-columns:1fr 1fr}
           .team-grid{grid-template-columns:1fr 1fr}
@@ -1422,6 +1445,12 @@ export default function Home() {
           .hero-contact-bar .hero-contact-item:last-child{display:none}
           .hero-actions{gap:10px;margin-bottom:28px}
           .hero-photo{aspect-ratio:1/1}
+          .products-intro{grid-template-columns:1fr;gap:28px}
+          .photo-row-3{grid-template-columns:1fr 1fr;gap:10px}
+          .photo-row-3 figure:first-child{grid-column:1/-1}
+          .photo-row figcaption,.dept-photos figcaption{font-size:11px;padding:9px 10px}
+          .depts{grid-template-columns:1fr;gap:28px}
+          .dept-photos{grid-template-columns:1fr 1fr;gap:10px}
           .hero-photo img{object-position:center 55%}
           .hero-photo-wrap{padding:12px 6px}
           .sec{padding:60px var(--pad)}
@@ -1631,6 +1660,26 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="bench">
+            <div className="bench-head">
+              <div className="bench-title">From our bench</div>
+              <p className="bench-sub">Real faults on customers' machines before we repaired them.</p>
+            </div>
+            <div className="photo-row photo-row-3">
+              <figure className="sec-photo">
+                <img src="/repair-liquid.jpg" alt="Liquid damage and corrosion spread across the logic board inside a MacBook" width={800} height={600} loading="lazy" decoding="async"/>
+                <figcaption>Liquid damage inside a MacBook</figcaption>
+              </figure>
+              <figure className="sec-photo">
+                <img src="/repair-corrosion.jpg" alt="White and blue corrosion around a chip on a MacBook logic board" width={800} height={600} loading="lazy" decoding="async"/>
+                <figcaption>Corrosion around a logic-board chip</figcaption>
+              </figure>
+              <figure className="sec-photo">
+                <img src="/repair-burnt.jpg" alt="A burnt component on the power circuit of a Windows laptop motherboard" width={800} height={600} loading="lazy" decoding="async"/>
+                <figcaption>Burnt power component, Windows laptop</figcaption>
+              </figure>
+            </div>
+          </div>
           {/* ── Pricing Guide ── */}
           <div className="rp-wrap">
             <div className="rp-diag-banner">
@@ -1730,6 +1779,10 @@ export default function Home() {
                   <div key={l} className="an"><div className="an-val" data-target={t||undefined}>{v}</div><div className="an-label">{l}</div></div>
                 ))}
               </div>
+              <figure className="sec-photo about-photo">
+                <img src="/about-shop.jpg" alt="Inside the Eagle Info Solutions shop: MacBooks on the shelves, iMacs on the table and the logo wall" width={960} height={720} loading="lazy" decoding="async"/>
+                <figcaption>Our shop at Nalubega Complex, Kampala</figcaption>
+              </figure>
             </div>
             <div>
               <div className="sec-label"><span className="sec-rule"/>Our Values</div>
@@ -1749,9 +1802,80 @@ export default function Home() {
       {/* ── SUPPLY CHAIN / PRODUCTS ── */}
       <section id="products" className="sec bg-w fade-in">
         <div className="wrap">
-          <div className="sec-label"><span className="sec-rule"/>Our Supply Chain</div>
-          <h2 className="h2">Premium IT products. <b>End-to-end support.</b></h2>
-          <p className="lead">Genuine products from leading global providers, delivered and configured with local expertise and competitive pricing.</p>
+          <div className="products-intro">
+            <div>
+              <div className="sec-label"><span className="sec-rule"/>Our Supply Chain</div>
+              <h2 className="h2">Premium IT products. <b>End-to-end support.</b></h2>
+              <p className="lead">Genuine products from leading global providers, delivered and configured with local expertise and competitive pricing.</p>
+            </div>
+            <div className="depts">
+              <div className="dept dept-new">
+                <div className="dept-head">
+                  <div className="dept-title">Brand new</div>
+                  <p className="dept-sub">Sealed in the box, Apple and Windows.</p>
+                </div>
+                <div className="dept-photos">
+                  <figure className="sec-photo">
+                    <img src="/products-new.jpg" alt="Sealed, brand-new Mac mini, MacBook Air and MacBook Pro boxes in front of the Eagle Info Solutions logo" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>Sealed Macs</figcaption>
+                  </figure>
+                  <figure className="sec-photo">
+                    <img src="/products-windows.jpg" alt="A row of sealed, brand-new HP All-in-One PC boxes at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>HP All-in-One PCs</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div className="dept dept-refurb">
+                <div className="dept-head">
+                  <div className="dept-title">Refurbished</div>
+                  <p className="dept-sub">Pre-owned Macs, checked on our bench.</p>
+                </div>
+                <div className="dept-photos">
+                  <figure className="sec-photo">
+                    <img src="/products-refurb-macbooks.jpg" alt="Refurbished MacBooks on display on the shelves at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>MacBooks</figcaption>
+                  </figure>
+                  <figure className="sec-photo">
+                    <img src="/products-display.jpg" alt="A row of refurbished iMacs on the table at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>iMacs</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div className="dept dept-repair">
+                <div className="dept-head">
+                  <div className="dept-title">Repair</div>
+                  <p className="dept-sub">Board-level fixes for Apple and Windows.</p>
+                </div>
+                <div className="dept-photos">
+                  <figure className="sec-photo">
+                    <img src="/repair-coils.jpg" alt="Green corrosion from liquid damage on a MacBook logic board" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>Liquid corrosion</figcaption>
+                  </figure>
+                  <figure className="sec-photo">
+                    <img src="/repair-board.jpg" alt="A burnt area beside the display connector on a Windows laptop motherboard" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>Burnt board</figcaption>
+                  </figure>
+                </div>
+                <a className="dept-link" href="#repairs">See repairs and prices →</a>
+              </div>
+              <div className="dept dept-acc">
+                <div className="dept-head">
+                  <div className="dept-title">Accessories</div>
+                  <p className="dept-sub">Bags, cases, sleeves and chargers.</p>
+                </div>
+                <div className="dept-photos">
+                  <figure className="sec-photo">
+                    <img src="/acc-bags.jpg" alt="Laptop sleeves and bags on the shelves at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>Sleeves and bags</figcaption>
+                  </figure>
+                  <figure className="sec-photo">
+                    <img src="/acc-chargers.jpg" alt="Apple chargers, MagSafe chargers and EarPods boxed on the counter at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>Chargers</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* ── Product Device Showcase ── */}
           <div className="products-visual">
@@ -2105,6 +2229,10 @@ export default function Home() {
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
                 </a>
               </div>
+              <figure className="sec-photo contact-photo">
+                <img src="/contact-shop.jpg" alt="The Eagle Info Solutions logo and certificate wall at the shop" width={960} height={720} loading="lazy" decoding="async"/>
+                <figcaption>Look for this sign at Shop L28, 1st Floor, Nalubega Complex</figcaption>
+              </figure>
             </div>
             <div className="form-panel">
               {fState==="done"?(
