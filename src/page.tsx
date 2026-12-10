@@ -1050,7 +1050,10 @@ export default function Home() {
         .sec-photo{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
         .sec-photo img{width:100%;height:auto;display:block;object-fit:cover}
         .sec-photo figcaption{font-size:12px;font-weight:500;color:var(--ink-3);padding:11px 16px;background:var(--white);border-top:1px solid var(--rule)}
-        .about-photo,.contact-photo{margin-top:32px}
+        .about-photo,.contact-photo,.inst-photo{margin-top:32px}
+        .inst-photo{border-color:rgba(255,255,255,0.12);background:#111}
+        .inst-photo img{aspect-ratio:4/3}
+        .inst-photo figcaption{background:#151515;color:rgba(255,255,255,0.6);border-top-color:rgba(255,255,255,0.1)}
         .about-photo img,.contact-photo img{aspect-ratio:4/3}
         .products-intro{display:grid;grid-template-columns:1fr;gap:36px}
         .photo-row{display:grid;gap:16px}
@@ -1852,8 +1855,8 @@ export default function Home() {
                     <figcaption>Liquid corrosion</figcaption>
                   </figure>
                   <figure className="sec-photo">
-                    <img src="/repair-board.jpg" alt="A burnt area beside the display connector on a Windows laptop motherboard" width={800} height={600} loading="lazy" decoding="async"/>
-                    <figcaption>Burnt board</figcaption>
+                    <img src="/repair-board.jpg" alt="Dark liquid stains on a MacBook logic board" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>Liquid stains</figcaption>
                   </figure>
                 </div>
                 <a className="dept-link" href="#repairs">See repairs and prices →</a>
@@ -1861,7 +1864,7 @@ export default function Home() {
               <div className="dept dept-acc">
                 <div className="dept-head">
                   <div className="dept-title">Accessories</div>
-                  <p className="dept-sub">Bags, cases, sleeves and chargers.</p>
+                  <p className="dept-sub">Sleeves, bags, phone cases and chargers.</p>
                 </div>
                 <div className="dept-photos">
                   <figure className="sec-photo">
@@ -1869,8 +1872,8 @@ export default function Home() {
                     <figcaption>Sleeves and bags</figcaption>
                   </figure>
                   <figure className="sec-photo">
-                    <img src="/acc-chargers.jpg" alt="Apple chargers, MagSafe chargers and EarPods boxed on the counter at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
-                    <figcaption>Chargers</figcaption>
+                    <img src="/acc-cases.jpg" alt="A wall of phone cases, chargers and power banks on the shelves at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
+                    <figcaption>Phone cases and chargers</figcaption>
                   </figure>
                 </div>
               </div>
@@ -2137,6 +2140,10 @@ export default function Home() {
                 <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>View Company Profile</a>
                 <button className="btn-ghost-dark" onClick={()=>scrollTo("contact")}>Request Institutional Support</button>
               </div>
+              <figure className="sec-photo inst-photo">
+                <img src="/inst-expo.jpg" alt="An Eagle Info Solutions team member showing a MacBook to a visitor at our exhibition stand" width={960} height={720} loading="lazy" decoding="async"/>
+                <figcaption>Our stand at the Tusker Lite Rwenzori Marathon exhibition, August 2025</figcaption>
+              </figure>
             </div>
             <div className="inst-feats">
               {INST_FEATS.map(f=>(
@@ -2230,7 +2237,7 @@ export default function Home() {
                 </a>
               </div>
               <figure className="sec-photo contact-photo">
-                <img src="/contact-shop.jpg" alt="The Eagle Info Solutions logo and certificate wall at the shop" width={960} height={720} loading="lazy" decoding="async"/>
+                <img src="/contact-shop.jpg" alt="Our shop counter under the gold Eagle Info Solutions logo" width={960} height={720} loading="lazy" decoding="async"/>
                 <figcaption>Look for this sign at Shop L28, 1st Floor, Nalubega Complex</figcaption>
               </figure>
             </div>
