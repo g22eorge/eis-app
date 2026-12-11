@@ -511,7 +511,8 @@ const CATALOG_DESC: Record<string,string> = {
 function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key:string}; onClose:()=>void; priced:ProductRow[] }) {
   const base = CATALOG[catalog.key];
   const priceItems: ModelEntry[] = priced.filter(r => r.brand === catalog.key && r.price).map(r => ({
-    model: r.model, year: "New", chip: r.processor || "—", price: r.price,
+    // No processor: label it "Accessory" only when the name says it is one; phones and tablets get no chip line.
+    model: r.model, year: "New", chip: r.processor || (/mouse|keyboard|earbud|headset|headphone|charger|adapter|cable|bag|case|stand|dock|hub|drive/i.test(r.model) ? "—" : ""), price: r.price,
     specs: [r.specs, r.part && `Part ${r.part}`, r.stock].filter(Boolean).join(" · "),
   }));
   const data: BrandCatalog = priceItems.length ? { ...base, sections: [{ title: PRICE_SECTION, items: priceItems }, ...base.sections] } : base;
@@ -536,7 +537,7 @@ function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key
             {item.model}
             {item.badge && <span className="cat-badge">{item.badge}</span>}
           </div>
-          <div className="cat-chip">{item.chip !== "—" ? item.chip : "Accessory"}</div>
+          {item.chip && <div className="cat-chip">{item.chip !== "—" ? item.chip : "Accessory"}</div>}
         </div>
         <span className="cat-year">{item.year}</span>
       </div>
