@@ -239,9 +239,9 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"iPhone 17 Air",            year:"2025", chip:"A19",         specs:"6.6\" · Ultra-thin 5.5mm · Single rear camera · Titanium · Apple Intelligence", badge:"New" },
         { model:"iPhone 17 Pro",            year:"2025", chip:"A19 Pro",     specs:"6.3\" · Triple camera · ProRes 8K · 5× Tetraprism · Titanium · Action Button", badge:"New" },
         { model:"iPhone 17 Pro Max",        year:"2025", chip:"A19 Pro",     specs:"6.9\" · 5× Tetraprism · ProRes 8K · Titanium · Largest battery yet", badge:"New" },
-        // From the supplier list: colours and storage only. Add the chip and screen once confirmed.
+        // Colours and storage from the supplier list; chip and screen confirmed by the owner.
         { model:"iPhone 18 Pro",            year:"New",  chip:"A20 Pro",     specs:"6.3\" · Black, Burgundy, Glacier · 256GB" },
-        { model:"iPhone 18 Pro Max",        year:"New",  chip:"",            specs:"Black, Silver, Burgundy, Glacier · 256GB / 512GB" },
+        { model:"iPhone 18 Pro Max",        year:"New",  chip:"A20 Pro",     specs:"6.9\" · Black, Silver, Burgundy, Glacier · 256GB / 512GB" },
       ]},
       { title:"iPad", items:[
         { model:"iPad 6th Gen",               year:"2018", chip:"A10 Fusion",   specs:"9.7\" Retina · 32/128GB · Touch ID · Apple Pencil 1st gen" },
