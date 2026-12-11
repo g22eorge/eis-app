@@ -1,0 +1,115 @@
+# Eagle Info Solutions website: guide for AI assistants
+
+This file explains the whole setup so an AI coding assistant (ChatGPT Codex, Claude Code or similar) can manage the site from this folder. Read it fully before changing anything.
+
+## The business
+
+- **Eagle Info Solutions SMC Limited**: computer sales, repairs and accessories in Kampala, Uganda.
+- Shop L28, Nalubega Complex, Bombo Road, Kampala. Call or WhatsApp **0772 006 344** (`+256772006344`).
+- Brands: Apple, HP, Dell, Lenovo. Products are new and refurbished laptops and desktops, chargers, cables, bags and storage.
+- Live site: https://www.eagleinfosolutions.com
+- Repair bookings run in a **separate app** at https://care.eagleinfosolutions.com. It is not in this repo.
+- GitHub repo: `g22eorge/eis-app`, branch `main`.
+
+Never invent facts: prices, wattages, warranty terms, staff names, opening hours or stock. If a fact is not in the repo or from the owner, ask.
+
+## Rules from the owner
+
+1. **Ask before you commit, push or deploy.** Show a preview first, and wait for a clear "yes, deploy it".
+2. **Commit straight to `main`.** There are no pull requests.
+3. **Never mention warranty in commit messages or deploy notes.**
+4. **Never commit `.hallmark/`.** It is a local design-tool folder. Stage with `git add -A -- . ':!.hallmark'`.
+5. Never commit secrets (`.env`, SMTP passwords, SSH keys).
+6. Write customer-facing text in plain, short British English. Don't use hype words.
+7. Only use photos of Eagle's own shop, staff and work. Never use stock photos of other shops.
+
+## Stack
+
+- Vite + React 19 + TypeScript single-page app. **Bun** is the package manager. On the owner's Mac it is at `/opt/homebrew/bin/bun`.
+- Almost all of the site is in **`src/page.tsx`**: every section, the styles (one `<style>` block), chargers, accessories and the brand catalogue (`CATALOG`).
+- `src/main.tsx` and `src/App.tsx` are the entry points. `src/RepairRequest.tsx` is the repair form.
+- `src/faq.json` holds the FAQ questions and answers. The page and Google's FAQ data both read it.
+- `src/route-meta.json` holds the title, description and share tags for each route.
+- `src/products.ts` + `src/products.json` hold the products and prices (see "Products and prices" below).
+- `public/` holds images, `og-image.png` (the share card), `sitemap.xml`, `robots.txt`, `_redirects`, legal pages and the company profile PDF.
+- `netlify/functions/contact.js` is the contact form email sender. It needs the SMTP env vars.
+- `server/` + `Dockerfile` + `docker-compose.yml` + `deploy/` are the self-hosted copy of the site (Express + nginx).
+- `docs/redesign-plan.md` holds design notes. `docs/Eagle products sheet.csv` is a copy of the products sheet.
+
+### Routes
+
+The site is one page with sections. Each section also has its own URL so it can be shared and found on Google:
+`/about`, `/services`, `/repairs`, `/products`, `/accessories`, `/institutional`, `/projects`, `/team`, `/faq`, `/contact`.
+
+`scripts/prerender-meta.mjs` runs after the build. It writes `dist/<route>.html` for each route, with the right title and share tags from `route-meta.json`. It also adds the FAQPage structured data from `faq.json`.
+
+**To add a route:**
+1. Add it to `route-meta.json`.
+2. Add the section id in `page.tsx`.
+3. Add it to `public/sitemap.xml`.
+
+## Commands
+
+```bash
+bun install
+bun run dev                  # local dev server with hot reload
+bun run lint                 # must show 0 errors before any deploy
+bun run build                # tsc + vite build + prerender into dist/
+bun run preview --port 4173  # serve the built dist/ locally
+```
+
+Always run `bun run lint` and `bun run build` before you commit. **`dist/` is committed**, so rebuild and commit it with every source change.
+
+## Deploying
+
+The live site is served in two places. Both must be updated.
+
+1. **GitHub Actions** (`.github/workflows/deploy.yml`) runs on every push to `main`. Its jobs are "Lint and build", "Build and push image" (to GHCR) and "Deploy to server" (over SSH, then docker compose).
+   - It needs these repo secrets: `SERVER_HOST`, `SERVER_USER`, `SERVER_PORT`, `SERVER_SSH_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`.
+   - Watch a run with `gh run list --branch main --limit 1`, then `gh run watch <id> --exit-status`.
+2. **Netlify** serves www.eagleinfosolutions.com. The folder is already linked (`.netlify/`), and the owner must be logged in to the Netlify CLI.
+   ```bash
+   # preview first (gives a unique URL to show the owner)
+   npx --yes netlify-cli@27.23.1 deploy --no-build --dir=dist --functions=netlify/functions
+   # production, only after the owner says yes
+   npx --yes netlify-cli@27.23.1 deploy --prod --no-build --dir=dist --functions=netlify/functions
+   ```
+
+**Full release, in order:**
+1. Lint and build.
+2. Netlify preview. Show the owner the preview URL.
+3. On approval: commit, `git push origin main`, then the Netlify `--prod` deploy.
+4. Check that the live page loads.
+5. Check that all 3 GitHub Actions jobs pass.
+
+## Products and prices (Google Sheet)
+
+Prices and the "Popular models" list come from a Google Sheet. The owner edits it, and the live site changes within about a minute, with no deploy.
+
+- Sheet: **"Eagle products"** in the owner's Google Drive, tab **"Eagle products sheet"**.
+- It is published to the web as CSV. That link is `SHEET_CSV_URL` in `src/products.ts`.
+- Columns: `Brand, Model, Processor, Specs, Part number, Stock, Price (USD incl. VAT), Popular`.
+  - **Brand** must be Apple, HP, Dell or Lenovo. Other rows are skipped.
+  - **Price** is a plain number like `1625.31`. The site formats it as `$1,625.31`. Leave it blank for "Enquire for pricing".
+  - **Popular** = `Yes` puts the model in the Popular models list on Products.
+- `src/products.ts` fetches the CSV in the browser, with an 8-second time limit.
+  - If the fetch fails, or the sheet has no valid rows, the site uses the built-in copy in `src/products.json`.
+  - After big sheet changes, update `products.json` (and `docs/Eagle products sheet.csv`) to match, and redeploy, so the built-in copy stays current.
+- The brand cards always say "Prices on request". Real prices appear only inside each brand's pop-up, under "Current prices".
+- Don't break the column names. The code matches headers by keyword (brand, model, processor/chip/cpu, spec, part, stock/availab, price, popular).
+
+## Other content and where it lives (all in `src/page.tsx` unless noted)
+
+- **Chargers table**: the `CHARGERS` array (brand, connector, wattages). The Dell small pin wattage is still unknown, so ask the owner before filling it in.
+- **Accessories cards**: the `ACCESSORIES` array (cables, Mac accessories, storage, bags).
+- **Brand pop-ups**: the `CATALOG` object, sections of models per brand.
+- **FAQ**: `src/faq.json`.
+- **Team**: the `TEAM` array (name, role, bio, photo). Photos are in `public/` (`George.jpg`, `Kakande.jpg`, `Dan.jpg`, `Rest.jpg`).
+- **Hero photo**: `public/hero-repair.jpg` (1080×1350).
+- **Share card**: `public/og-image.png`. The text is in `index.html` and `route-meta.json`.
+
+## Known open items
+
+- Apple and HP prices: the owner will add them to the sheet when supplier lists arrive.
+- Dell small pin charger wattage.
+- Sharper team photos, and a larger logo file.
