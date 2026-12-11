@@ -1,0 +1,34 @@
+[
+  {
+    "q": "Do you offer warranties on products?",
+    "a": "Yes. New Apple, HP, Dell and Lenovo devices come with the manufacturer's warranty, usually one year (often three on business lines). We help you register it and handle claims. Certified-refurbished devices include our 6-month warranty on hardware faults. See our Terms for full details."
+  },
+  {
+    "q": "Do you charge for diagnosis?",
+    "a": "No. Diagnosis is free and you get a quote before any work starts. If we can't repair your device, you pay nothing."
+  },
+  {
+    "q": "Are chargers and power damage covered?",
+    "a": "The original charger supplied with your device is covered for 3 months against faults. Damage from power surges, lightning, unstable mains or non-original chargers is not covered, so we recommend a surge protector or UPS, which we supply."
+  },
+  {
+    "q": "How long does an Apple repair take?",
+    "a": "Most screen repairs are completed within 24-48 hours. Complex logic board repairs may take 5-7 business days depending on parts availability."
+  },
+  {
+    "q": "Do you deliver outside Kampala?",
+    "a": "Yes. We deliver across Uganda. For institutional clients, we offer on-site installation and setup in any location."
+  },
+  {
+    "q": "What payment methods do you accept?",
+    "a": "We accept bank transfers, mobile money (MTN, Airtel), and cash. For institutions, we offer credit terms subject to approval."
+  },
+  {
+    "q": "Can I get a quotation without committing?",
+    "a": "Absolutely. Fill out our contact form or call us for a no-obligation quotation. Quotations are valid for 30 days."
+  },
+  {
+    "q": "Do you support NGO and government procurement?",
+    "a": "Yes. We have extensive experience with NGO and government tenders, including compliant documentation, tax clearance, and delivery to multiple locations."
+  }
+]

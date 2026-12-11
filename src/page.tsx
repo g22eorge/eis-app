@@ -1,5 +1,7 @@
 "use client";
 import ROUTE_META from "./route-meta.json";
+import FAQ from "./faq.json";
+import { useProducts, BRAND_NAME, PRICE_SECTION, PRICE_NOTE, type ProductRow, type BrandKey } from "./products";
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { RepairRequestOverlay } from "./RepairRequest";
 
@@ -59,11 +61,11 @@ const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Verified accommodation booking platform digitising hospitality in the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"Duukar", body:"All-in-one business management for shops and service centres: point of sale, inventory, repair jobs, invoicing, finance and WhatsApp updates, with a portal where customers track their repairs.", href:"https://app.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Repair Portal", body:"Our own customer site, built on Duukar: book a repair online, get a written quote on WhatsApp before any work starts, and request pickup anywhere in Kampala.", href:"https://care.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Flowly", body:"Business automation, workflow management, and productivity tools for growing teams.", href:"https://flowly.ug", live:true }];
 const CHARGERS = [
   { brand:"Apple", type:"USB-C", power:"30W, 61W, 70W, 87W, 96W, 140W" },
-  { brand:"Apple", type:"MagSafe 3", power:"" },
+  { brand:"Apple", type:"MagSafe 3", power:"140W" },
   { brand:"Apple", type:"MagSafe 2", power:"60W, 85W" },
   { brand:"Apple", type:"MagSafe 1", power:"85W" },
   { brand:"Dell and HP", type:"Big pin, blue pin, USB-C", power:"65W, 90W" },
-  { brand:"Lenovo", type:"USB-C, USB-style square pin, small pin", power:"" },
+  { brand:"Lenovo", type:"USB-C, USB-style square pin, small pin", power:"65W, 90W" },
   { brand:"Dell", type:"Small pin", power:"" },
 ];
 const ACCESSORIES = [
@@ -169,7 +171,7 @@ const REPAIR_PRICING = [
 
 /* ─── PRODUCT CATALOG ─────────────────────────────────────────────────────── */
 
-type ModelEntry = { model:string; year:string; chip:string; specs:string; badge?:string };
+type ModelEntry = { model:string; year:string; chip:string; specs:string; badge?:string; price?:string };
 type CatalogSection = { title:string; items:ModelEntry[] };
 type BrandCatalog = { accent:string; sections:CatalogSection[] };
 
@@ -506,8 +508,13 @@ const CATALOG_DESC: Record<string,string> = {
 
 /* ─── CATALOG OVERLAY COMPONENT ──────────────────────────────────────────── */
 
-function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}; onClose:()=>void }) {
-  const data = CATALOG[catalog.key];
+function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key:string}; onClose:()=>void; priced:ProductRow[] }) {
+  const base = CATALOG[catalog.key];
+  const priceItems: ModelEntry[] = priced.filter(r => r.brand === catalog.key && r.price).map(r => ({
+    model: r.model, year: "New", chip: r.processor || "—", price: r.price,
+    specs: [r.specs, r.part && `Part ${r.part}`, r.stock].filter(Boolean).join(" · "),
+  }));
+  const data: BrandCatalog = priceItems.length ? { ...base, sections: [{ title: PRICE_SECTION, items: priceItems }, ...base.sections] } : base;
   const [tab, setTab] = useState(0);
 
   useEffect(()=>{
@@ -539,7 +546,7 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
         ))}
       </div>
       <div className="cat-card-foot">
-        <span className="cat-price">Enquire for pricing</span>
+        {item.price ? <span className="cat-price cat-price-set">{item.price} <small>incl. VAT</small></span> : <span className="cat-price">Enquire for pricing</span>}
         <a
           className="cat-mini-wa"
           href={waLink(`Hi Eagle Info Solutions,\n\nI'm interested in the ${item.model} (${item.year}).\nProcessor: ${item.chip}\n\nCould you share availability and pricing?\n\nThank you.`)}
@@ -645,8 +652,8 @@ function CatalogOverlay({ catalog, onClose }:{ catalog:{brand:string;key:string}
             );
           })() : (
             <>
-              {CATALOG_DESC[`${catalog.key}.${section.title}`] && (
-                <p className="cat-section-desc">{CATALOG_DESC[`${catalog.key}.${section.title}`]}</p>
+              {(section.title === PRICE_SECTION ? PRICE_NOTE : CATALOG_DESC[`${catalog.key}.${section.title}`]) && (
+                <p className="cat-section-desc">{section.title === PRICE_SECTION ? PRICE_NOTE : CATALOG_DESC[`${catalog.key}.${section.title}`]}</p>
               )}
               <div className="cat-cards-grid">{section.items.map((item,i)=>renderCard(item,i))}</div>
             </>
@@ -687,6 +694,7 @@ export default function Home() {
   const [fError,     setFError]     = useState<string|null>(null);
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
   const [catalog, setCatalog] = useState<{brand:string;key:string}|null>(null);
+  const products = useProducts();
   const [cookieAccepted, setCookieAccepted] = useState(()=>typeof window!=="undefined"&&localStorage.getItem("eis_cookie")==="1");
   const [repairOpen, setRepairOpen] = useState(() => window.location.hash === "#repair-request");
 
@@ -1363,7 +1371,32 @@ export default function Home() {
         .products-visual{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 52px}
         .pv-card{background:var(--ink);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px 20px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:color 0.35s,background-color 0.35s,border-color 0.35s,box-shadow 0.35s,transform 0.35s,opacity 0.35s;position:relative;overflow:hidden}
         .pv-card::before{content:'';position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.1),transparent 65%);pointer-events:none}
-        .pv-card:hover{border-color:rgba(201,162,39,0.28);transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.35)}
+        @media (hover:hover){.pv-card:hover{border-color:rgba(201,162,39,0.28);transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.35)}}
+        .pv-models{list-style:none;margin:16px 0 0;padding:12px 0 0;width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:8px;text-align:left;border-top:1px solid rgba(255,255,255,0.08);position:relative;z-index:1}
+        .pv-models li{font-size:12px;line-height:1.3;color:rgba(255,255,255,0.86);padding-left:12px;position:relative;min-width:0;overflow-wrap:anywhere}
+        .pv-models li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+        .pv-models li.pv-more{color:var(--gold);font-weight:600}
+        .pv-models li.pv-more::before{display:none}
+        .pv-prices{width:100%;margin:18px 0 18px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,0.08);text-align:left;position:relative;z-index:1;font-size:12px}
+        .pv-prices div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+        .pv-prices dt{color:rgba(255,255,255,0.6)}
+        .pv-prices dd{margin:0;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+        .pv-prices-ask{color:rgba(255,255,255,0.6)}
+        .cat-price.cat-price-set{color:var(--ink);font-weight:700;font-size:15px}
+        .cat-price-set small{font-weight:500;color:var(--ink-3);font-size:0.85em}
+        .pv-card > .pv-prices{margin-top:auto}
+        .pv-popular{margin:-28px 0 52px;padding:22px 24px;border:1px solid var(--rule);border-radius:16px;background:var(--off)}
+        .pv-popular-title{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink)}
+        .pv-popular-group{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+        .pv-popular-group:first-of-type{border-top:0}
+        .pv-popular-brand{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8a6d12;padding-top:8px}
+        .pv-popular-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 20px}
+        .pv-popular-list button{all:unset;cursor:pointer;display:block;font-size:14px;line-height:1.4;color:var(--ink-2,var(--ink));padding:6px 0 6px 14px;position:relative;border-bottom:1px solid var(--rule)}
+        .pv-popular-list button::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:#C9A227}
+        .pv-popular-list button:hover{color:#8a6d12}
+        .pv-popular-list button:focus-visible{outline:2px solid #C9A227;outline-offset:2px;border-radius:4px}
+        .pv-popular-note{margin:14px 0 0;font-size:13px;color:var(--ink-3)}
+        .pv-card > .pv-view-btn{margin-top:0}
         .pv-visual{height:120px;width:100%;max-width:180px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.55));transition:filter 0.3s;position:relative;z-index:1;flex-shrink:0;overflow:hidden}
         .pv-visual svg{max-width:100%;max-height:120px;width:auto;height:auto}
         .pv-card:hover .pv-visual{filter:drop-shadow(0 14px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 30px rgba(201,162,39,0.12))}
@@ -1553,6 +1586,12 @@ export default function Home() {
           .pv-visual{height:70px;margin-bottom:12px}.pv-visual svg{max-height:70px;max-width:120px}
           .pv-badge{padding:3px 8px;font-size:9px;margin-bottom:7px}
           .pv-label{font-size:12px;margin-bottom:2px}.pv-sub{display:none}
+          .pv-models{grid-template-columns:1fr;row-gap:6px;margin-top:10px;padding-top:10px}.pv-models li{font-size:11px}
+          .pv-prices{margin:10px 0 12px;padding-top:10px;font-size:11px}.pv-prices div{flex-direction:column;gap:1px;padding:3px 0}
+          .pv-card > .pv-prices{margin-top:auto}
+          .pv-popular-group{grid-template-columns:1fr;gap:4px}.pv-popular-brand{padding-top:0}
+          .pv-popular{margin:-20px 0 36px;padding:18px 16px}.pv-popular-list{grid-template-columns:1fr 1fr;gap:4px 14px}.pv-popular-list button{font-size:13px}
+          .pv-card > .pv-view-btn{margin-top:0}
           .pv-view-btn{font-size:9px;padding:5px 8px;margin-top:8px;width:100%;box-sizing:border-box;letter-spacing:0.04em}
           .pv-btn-row{gap:4px;margin-top:8px}.pv-btn-row .pv-view-btn{flex:1;width:auto}
           .partners-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:1fr 1fr}
@@ -1982,6 +2021,8 @@ export default function Home() {
               <div className="pv-badge">Apple</div>
               <div className="pv-label">MacBook, iPhone, iPad</div>
               <div className="pv-sub">Full Apple lineup, M-series, genuine stock</div>
+              <ul className="pv-models" aria-label="Apple models">{CATALOG.apple.sections.filter(m=>m.title!=="Current prices").slice(0,6).map(m=><li key={m.title}>{m.title}</li>)}{CATALOG.apple.sections.filter(m=>m.title!=="Current prices").length>6 && <li className="pv-more">+{CATALOG.apple.sections.filter(m=>m.title!=="Current prices").length-6} more ranges</li>}</ul>
+              <p className="pv-prices pv-prices-ask">Prices on request</p>
               <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Apple",key:"apple"})}>View all Apple models</button>
             </div>
 
@@ -1993,6 +2034,8 @@ export default function Home() {
               <div className="pv-badge" style={{background:"rgba(0,150,214,0.15)",color:"var(--brand-hp)",borderColor:"rgba(0,150,214,0.3)"}}>HP</div>
               <div className="pv-label">HP Laptops & Printers</div>
               <div className="pv-sub">EliteBook, ProBook, enterprise hardware</div>
+              <ul className="pv-models" aria-label="HP models">{CATALOG.hp.sections.filter(m=>m.title!=="Current prices").slice(0,6).map(m=><li key={m.title}>{m.title}</li>)}{CATALOG.hp.sections.filter(m=>m.title!=="Current prices").length>6 && <li className="pv-more">+{CATALOG.hp.sections.filter(m=>m.title!=="Current prices").length-6} more ranges</li>}</ul>
+              <p className="pv-prices pv-prices-ask">Prices on request</p>
               <button className="pv-view-btn" onClick={()=>setCatalog({brand:"HP",key:"hp"})}>View HP models</button>
             </div>
 
@@ -2004,6 +2047,8 @@ export default function Home() {
               <div className="pv-badge" style={{background:"rgba(0,123,184,0.15)",color:"var(--brand-dell)",borderColor:"rgba(0,123,184,0.3)"}}>Dell</div>
               <div className="pv-label">Dell Laptops & Desktops</div>
               <div className="pv-sub">XPS, Latitude, Inspiron, workstations</div>
+              <ul className="pv-models" aria-label="Dell models">{CATALOG.dell.sections.filter(m=>m.title!=="Current prices").slice(0,6).map(m=><li key={m.title}>{m.title}</li>)}{CATALOG.dell.sections.filter(m=>m.title!=="Current prices").length>6 && <li className="pv-more">+{CATALOG.dell.sections.filter(m=>m.title!=="Current prices").length-6} more ranges</li>}</ul>
+              <p className="pv-prices pv-prices-ask">Prices on request</p>
               <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Dell",key:"dell"})}>View Dell models</button>
             </div>
 
@@ -2015,8 +2060,28 @@ export default function Home() {
               <div className="pv-badge" style={{background:"rgba(230,0,18,0.12)",color:"var(--brand-lenovo)",borderColor:"rgba(230,0,18,0.3)"}}>Lenovo</div>
               <div className="pv-label">Lenovo Laptops & Servers</div>
               <div className="pv-sub">ThinkPad, IdeaPad, server solutions</div>
+              <ul className="pv-models" aria-label="Lenovo models">{CATALOG.lenovo.sections.filter(m=>m.title!=="Current prices").slice(0,6).map(m=><li key={m.title}>{m.title}</li>)}{CATALOG.lenovo.sections.filter(m=>m.title!=="Current prices").length>6 && <li className="pv-more">+{CATALOG.lenovo.sections.filter(m=>m.title!=="Current prices").length-6} more ranges</li>}</ul>
+              <p className="pv-prices pv-prices-ask">Prices on request</p>
               <button className="pv-view-btn" onClick={()=>setCatalog({brand:"Lenovo",key:"lenovo"})}>View Lenovo models</button>
             </div>
+          </div>
+
+          <div className="pv-popular">
+            <h3 className="pv-popular-title">Popular models</h3>
+            {(["apple","hp","dell","lenovo"] as BrandKey[]).map(key => ({
+              key, brand: BRAND_NAME[key],
+              names: [...new Set(products.filter(r => r.brand === key && r.popular).map(r => r.model))],
+            })).filter(g => g.names.length).map(g => (
+              <div key={g.key} className="pv-popular-group">
+                <div className="pv-popular-brand">{g.brand}</div>
+                <ul className="pv-popular-list">
+                  {g.names.map(name => (
+                    <li key={name}><button type="button" onClick={()=>setCatalog({brand:g.brand,key:g.key})}>{name}</button></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p className="pv-popular-note">Prices on request. Tap a model to see its specifications and, where listed, its current price.</p>
           </div>
 
           <div className="supply-grid">
@@ -2279,16 +2344,7 @@ export default function Home() {
           <div className="sec-label"><span className="sec-rule"/>Frequently Asked Questions</div>
           <h2 className="h2">Common questions <b>answered.</b></h2>
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"24px",marginTop:"40px"}}>
-            {[
-              {q:"Do you offer warranties on products?",a:"Yes. New Apple, HP, Dell and Lenovo devices come with the manufacturer's warranty, usually one year (often three on business lines). We help you register it and handle claims. Certified-refurbished devices include our 6-month warranty on hardware faults. See our Terms for full details."},
-              {q:"Do you charge for diagnosis?",a:"No. Diagnosis is free and you get a quote before any work starts. If we can't repair your device, you pay nothing."},
-              {q:"Are chargers and power damage covered?",a:"The original charger supplied with your device is covered for 3 months against faults. Damage from power surges, lightning, unstable mains or non-original chargers is not covered, so we recommend a surge protector or UPS, which we supply."},
-              {q:"How long does an Apple repair take?",a:"Most screen repairs are completed within 24-48 hours. Complex logic board repairs may take 5-7 business days depending on parts availability."},
-              {q:"Do you deliver outside Kampala?",a:"Yes. We deliver across Uganda. For institutional clients, we offer on-site installation and setup in any location."},
-              {q:"What payment methods do you accept?",a:"We accept bank transfers, mobile money (MTN, Airtel), and cash. For institutions, we offer credit terms subject to approval."},
-              {q:"Can I get a quotation without committing?",a:"Absolutely. Fill out our contact form or call us for a no-obligation quotation. Quotations are valid for 30 days."},
-              {q:"Do you support NGO and government procurement?",a:"Yes. We have extensive experience with NGO and government tenders, including compliant documentation, tax clearance, and delivery to multiple locations."},
-            ].map(({q,a})=><div key={q} style={{background:"var(--off)",padding:"24px",borderRadius:"12px",border:"1px solid var(--rule)"}}><div style={{fontWeight:600,fontSize:"15px",marginBottom:"10px",color:"var(--ink)"}}>{q}</div><div style={{fontSize:"14px",color:"var(--ink-3)",lineHeight:1.7}}>{a}</div></div>)}
+            {FAQ.map(({q,a})=><div key={q} style={{background:"var(--off)",padding:"24px",borderRadius:"12px",border:"1px solid var(--rule)"}}><div style={{fontWeight:600,fontSize:"15px",marginBottom:"10px",color:"var(--ink)"}}>{q}</div><div style={{fontSize:"14px",color:"var(--ink-3)",lineHeight:1.7}}>{a}</div></div>)}
           </div>
         </div>
       </section>
@@ -2377,7 +2433,7 @@ export default function Home() {
       </main>
 
       {/* ── PRODUCT CATALOG OVERLAY ── */}
-      {catalog && <CatalogOverlay catalog={catalog} onClose={()=>setCatalog(null)}/>}
+      {catalog && <CatalogOverlay catalog={catalog} onClose={()=>setCatalog(null)} priced={products}/>}
 
       {/* ── REPAIR REQUEST OVERLAY ── */}
       {repairOpen && <RepairRequestOverlay onClose={()=>setRepairOpen(false)}/>}

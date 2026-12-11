@@ -7,7 +7,19 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const SITE = "https://www.eagleinfosolutions.com";
 const meta = JSON.parse(readFileSync(new URL("../src/route-meta.json", import.meta.url), "utf8"));
-const html = readFileSync("dist/index.html", "utf8");
+let html = readFileSync("dist/index.html", "utf8");
+
+// FAQ search data (schema.org FAQPage), built from the same src/faq.json the
+// page renders, so the two cannot drift apart.
+const faq = JSON.parse(readFileSync(new URL("../src/faq.json", import.meta.url), "utf8"));
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+if (!html.includes("</head>")) throw new Error("prerender-meta: no </head> in dist/index.html");
+html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>\n  </head>`);
+writeFileSync("dist/index.html", html);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const swap = (src, re, value, label, route) => {
