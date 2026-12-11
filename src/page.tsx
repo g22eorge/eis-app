@@ -239,6 +239,9 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"iPhone 17 Air",            year:"2025", chip:"A19",         specs:"6.6\" · Ultra-thin 5.5mm · Single rear camera · Titanium · Apple Intelligence", badge:"New" },
         { model:"iPhone 17 Pro",            year:"2025", chip:"A19 Pro",     specs:"6.3\" · Triple camera · ProRes 8K · 5× Tetraprism · Titanium · Action Button", badge:"New" },
         { model:"iPhone 17 Pro Max",        year:"2025", chip:"A19 Pro",     specs:"6.9\" · 5× Tetraprism · ProRes 8K · Titanium · Largest battery yet", badge:"New" },
+        // From the supplier list: colours and storage only. Add the chip and screen once confirmed.
+        { model:"iPhone 18 Pro",            year:"New",  chip:"",            specs:"Black, Burgundy, Glacier · 256GB" },
+        { model:"iPhone 18 Pro Max",        year:"New",  chip:"",            specs:"Black, Silver, Burgundy, Glacier · 256GB / 512GB" },
       ]},
       { title:"iPad", items:[
         { model:"iPad 6th Gen",               year:"2018", chip:"A10 Fusion",   specs:"9.7\" Retina · 32/128GB · Touch ID · Apple Pencil 1st gen" },
@@ -477,7 +480,7 @@ const CATALOG_DESC: Record<string,string> = {
   "apple.MacBook Air":               "Ultra-thin, fanless, all-day battery. The everyday Mac powered by M-series chips — ideal for students, travellers, and everyday professionals.",
   "apple.MacBook Pro":               "Maximum performance in a portable form. Choose 14\" or 16\" with M3, M4, or M5 Pro/Max for video editing, development, and scientific workloads.",
   "apple.iMac":                      "An all-in-one desktop with a 4.5K Retina display, M-series silicon, and a clean minimal footprint. Available in 7 colours for home or office.",
-  "apple.iPhone":                    "The full iPhone lineup from XS to iPhone 17 Pro Max. Genuine stock with all storage variants — Face ID on every model since iPhone X.",
+  "apple.iPhone":                    "The full iPhone lineup from XS to iPhone 18 Pro Max. Genuine stock with all storage variants — Face ID on every model since iPhone X.",
   "apple.iPad":                      "Tablets for education, creativity, and productivity — from the affordable iPad 9th Gen to the ultra-thin M4 iPad Pro with OLED display.",
   "apple.Mac mini":                  "The most affordable Mac. Compact, powerful, and versatile — bring your own display and peripherals for home use, creative work, or server deployments.",
   "apple.Mac Studio":                "A desktop powerhouse for creative professionals. M-series Max and Ultra chips designed for video production, 3D, and AI workloads.",
