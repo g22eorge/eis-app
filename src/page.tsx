@@ -33,7 +33,7 @@ const PRODUCTS   = ["Laptops & Desktops","Apple Products","Tablets & iPads","Net
 const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical & financial proposal preparation","Company profiles, policies & certifications","Timely delivery, installation & after-sales support"];
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
 const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"We deliver reliable products and services that meet client expectations, on time and without compromise." },{ title:"Integrity & Ethical Practice", body:"We conduct all operations with transparency, honesty, and full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"Our team is continuously trained and certified, held to the highest quality standards in everything we do." }];
-const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"/George.jpg" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"/Rest.jpg" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"/Kakande.jpg" },{ name:"Pollar Brian", role:"Full-Stack Developer", bio:"Specialises in full-stack web development, server management, and scalable system architecture.", img:"/Brian.jpg" }];
+const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"/George.jpg" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"/Rest.jpg" },{ name:"Kamuleo Dan", role:"Corporate Sales Executive", bio:"Looks after corporate and institutional clients, from quotations to delivery.", img:"/Dan.jpg" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"/Kakande.jpg" }];
 const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"Apple", desc:"ACMT-certified Apple repairs",
     logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="38" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg> },
@@ -1073,7 +1073,8 @@ export default function Home() {
         .acc-block{margin-top:40px;padding:28px;border:1px solid var(--rule);border-radius:20px;background:var(--surface);border-top:2px solid #C9A227;scroll-margin-top:90px}
         .acc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
         .acc-title{font-size:18px;font-weight:700;color:var(--ink);margin:0}
-        .acc-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+        .acc-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+        .acc-col{display:flex;flex-direction:column;gap:24px}
         .dept-list-head{margin-top:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
         .dept-list li{font-size:13px;line-height:1.45;color:var(--ink-2,var(--ink));padding-left:16px;position:relative}
         .dept-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#C9A227}
@@ -1626,7 +1627,7 @@ export default function Home() {
             <div className="hero-photo-wrap">
               <figure className="hero-photo">
                 {HERO_PHOTO
-                  ? <img src={HERO_PHOTO} alt="An Eagle Info Solutions technician repairing an opened MacBook at the bench" width={800} height={1000} fetchPriority="high" decoding="async"/>
+                  ? <img src={HERO_PHOTO} alt="An opened MacBook Pro on the Eagle Info Solutions repair bench, showing the logic board and fan" width={1080} height={1350} fetchPriority="high" decoding="async"/>
                   : <div className="hero-photo-slot" role="img" aria-label="Photo of the Eagle Info Solutions shop, coming soon">
                       <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
                       <span>Shop photo goes here</span>
@@ -1880,11 +1881,12 @@ export default function Home() {
               <div className="acc-head">
                 <div>
                   <h3 className="acc-title">Accessories</h3>
-                  <p className="dept-sub">Chargers, bags, Mac accessories and storage, in stock at our Kampala shop.</p>
+                  <p className="dept-sub">Chargers, cables, bags, Mac accessories and storage, in stock at our Kampala shop.</p>
                 </div>
                 <a className="dept-link" href="https://api.whatsapp.com/send/?phone=256772006344&text=Hello%20Eagle%20Info%20Solutions%2C%20I%20am%20looking%20for%20an%20accessory." target="_blank" rel="noopener noreferrer">Ask for your model on WhatsApp →</a>
               </div>
               <div className="acc-grid">
+                <div className="acc-col">
                 <div className="acc-group">
                   <h4 className="dept-list-head">Laptop chargers</h4>
                   <ul className="dept-list">
@@ -1898,6 +1900,8 @@ export default function Home() {
                     <li>Power cables</li>
                   </ul>
                 </div>
+                </div>
+                <div className="acc-col">
                 <div className="acc-group">
                   <h4 className="dept-list-head">Laptop bags</h4>
                   <ul className="dept-list">
@@ -1906,6 +1910,15 @@ export default function Home() {
                     <li>Laptop backpacks</li>
                   </ul>
                 </div>
+                <div className="acc-group">
+                  <h4 className="dept-list-head">Storage</h4>
+                  <ul className="dept-list">
+                    <li>External hard drives and SSDs, 1TB to 4TB</li>
+                    <li><b>Transcend</b>, <b>Toshiba</b>, <b>LaCie</b> and <b>Seagate</b></li>
+                  </ul>
+                </div>
+                </div>
+                <div className="acc-col">
                 <div className="acc-group">
                   <h4 className="dept-list-head">Mac accessories</h4>
                   <ul className="dept-list">
@@ -1917,11 +1930,14 @@ export default function Home() {
                   </ul>
                 </div>
                 <div className="acc-group">
-                  <h4 className="dept-list-head">Storage</h4>
+                  <h4 className="dept-list-head">Cables</h4>
                   <ul className="dept-list">
-                    <li>External hard drives and SSDs, 1TB to 4TB</li>
-                    <li><b>Transcend</b>, <b>Toshiba</b>, <b>LaCie</b> and <b>Seagate</b></li>
+                    <li><b>iPhone</b> USB-C to USB-C, woven</li>
+                    <li><b>iPhone</b> USB-C to Lightning</li>
+                    <li><b>MacBook</b> USB-C to USB-C, woven</li>
+                    <li><b>MacBook</b> USB-C to MagSafe 3</li>
                   </ul>
+                </div>
                 </div>
               </div>
             </div>
