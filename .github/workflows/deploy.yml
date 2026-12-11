@@ -36,8 +36,21 @@ env:
   VITE_MRMS_API_BASE_URL: ${{ vars.VITE_MRMS_API_BASE_URL || 'https://care.eagleinfosolutions.com' }}
 
 jobs:
+  check:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run build
+
   build:
     name: Build and push image
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       contents: read

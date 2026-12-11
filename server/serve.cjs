@@ -54,7 +54,8 @@ app.use(
   '/assets',
   express.static(path.join(DIST, 'assets'), { immutable: true, maxAge: '1y', fallthrough: false }),
 );
-app.use(express.static(DIST, { maxAge: '1h', index: 'index.html' }));
+// extensions: /repairs serves dist/repairs.html (per-route title and share tags).
+app.use(express.static(DIST, { maxAge: '1h', index: 'index.html', extensions: ['html'] }));
 
 // SPA fallback, as `/* /index.html 200` in public/_redirects.
 app.use((req, res, next) => {

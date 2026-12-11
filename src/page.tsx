@@ -1,4 +1,5 @@
 "use client";
+import ROUTE_META from "./route-meta.json";
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { RepairRequestOverlay } from "./RepairRequest";
 
@@ -786,18 +787,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const SECTION_META: Record<string, { title: string; description: string }> = {
-      top:           { title: "Eagle Info Solutions SMC Limited | ICT Supply, Repairs & Support - Kampala, Uganda", description: "ACMT-certified Apple repairs, genuine Apple and Windows devices, ICT support, network infrastructure, and institutional procurement across Uganda." },
-      services:      { title: "Our Services | Device Sales, Repairs & ICT Support – Eagle Info Solutions", description: "Device sales, ACMT-certified Apple & Windows repairs, ICT support, networking, power solutions, and software licensing in Kampala, Uganda." },
-      about:         { title: "About Us | ACMT-Certified ICT Company in Kampala – Eagle Info Solutions", description: "Eagle Info Solutions SMC Limited is an ACMT-certified ICT company in Kampala offering Apple repairs, device supply, and professional ICT services across Uganda." },
-      products:      { title: "Product Catalog | Apple, Windows & ICT Devices – Eagle Info Solutions", description: "Browse our catalog of genuine Apple MacBooks, iMacs, Windows laptops, networking equipment, power solutions, and licensed software." },
-      team:          { title: "Our Team | Eagle Info Solutions SMC Limited", description: "Meet the certified technicians and professionals behind Eagle Info Solutions — delivering reliable ICT services across Uganda." },
-      projects:      { title: "Our Projects | Apps & Digital Solutions – Eagle Info Solutions", description: "Explore digital products built by Eagle Info Solutions: EagleStays, Duukar, Flowly, and more apps serving Uganda." },
-      institutional: { title: "Institutional Procurement | Tenders & RFQ – Eagle Info Solutions", description: "We support schools, NGOs, corporates, and government entities with compliant RFQ/ITB responses, device supply, deployment, and after-sales support." },
-      faq:           { title: "FAQs | Common Questions About Our Services – Eagle Info Solutions", description: "Answers to frequently asked questions about Eagle Info Solutions repairs, pricing, warranties, and ICT services in Kampala." },
-      repairs:       { title: "Computer Repairs | ACMT-Certified Apple & Windows Repairs in Kampala", description: "ACMT-certified Apple logic board, screen, and data recovery repairs. Windows laptop and desktop repairs across all major brands in Kampala." },
-      contact:       { title: "Contact Us | Eagle Info Solutions – Kampala, Uganda", description: "Get in touch with Eagle Info Solutions at Shop L28, Nalubega Complex, Kampala. Call +256 772 006 344 or send us a message." },
-    };
+    const SECTION_META: Record<string, { title: string; description: string }> = ROUTE_META;
 
     const setMeta = (id: string) => {
       const meta = SECTION_META[id];
@@ -811,15 +801,27 @@ export default function Home() {
       .map(id => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
 
+    // The page's HTML already carries the right title for the route it was
+    // loaded on (scripts/prerender-meta.mjs), so only follow the visitor once
+    // they scroll themselves, not on load or on the route's own jump to its section.
+    let userScrolled = false;
+    const onUser = () => { userScrolled = true; };
+    const userEvents = ["wheel", "touchmove", "keydown"] as const;
+    userEvents.forEach(ev => window.addEventListener(ev, onUser, { passive: true, once: true }));
+
     const obs = new IntersectionObserver(
       (entries) => {
+        if (!userScrolled) return;
         const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible.length > 0) setMeta(visible[0].target.id);
       },
-      { threshold: 0.3 }
+      { threshold: [0.1, 0.3] }
     );
     sections.forEach(el => obs.observe(el));
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+      userEvents.forEach(ev => window.removeEventListener(ev, onUser));
+    };
   }, []);
 
   useEffect(() => {
@@ -2009,7 +2011,7 @@ export default function Home() {
           <div className="testimonials-grid">
             {TESTIMONIALS.map((t,i)=>{
               const avatarColors = ["#4285f4","#ea4335","#34a853","#fbbc04"];
-              const starCount = (t as any).stars ?? 5;
+              const starCount = ("stars" in t ? t.stars : undefined) ?? 5;
               return (
                 <div key={t.name} className="testi-card">
                   <div className="testi-header">
