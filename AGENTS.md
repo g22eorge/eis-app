@@ -91,7 +91,10 @@ Prices and the "Popular models" list come from a Google Sheet. The owner edits i
 - Columns: `Brand, Model, Processor, Specs, Part number, Stock, Price (USD incl. VAT), Popular`.
   - **Brand** must be Apple, HP, Dell or Lenovo. Other rows are skipped.
   - **Price** is a plain number like `1625.31`. The site formats it as `$1,625.31`. Leave it blank for "Enquire for pricing".
-  - **Popular** = `Yes` puts the model in the Popular models list on Products.
+  - **Popular**: `Yes` = in the daily rotation, `Always` = always listed, `No` or blank = never listed.
+  - **Stock**: a row that says "Out of stock", "Sold out", "Unavailable", "0" or "qty 0" is hidden everywhere on the site (Popular models and the price pop-up) until the stock text changes.
+- **Popular models rotate by themselves.** Each brand shows up to 8 models a day (`POPULAR_PER_BRAND` in `src/products.ts`): the `Always` ones first, then a shuffle of the `Yes` ones. The shuffle changes at midnight Kampala time, and every visitor sees the same picks that day.
+- `src/products.json` may use either short keys (`brand`, `price`) or the sheet's own headings (`Brand`, `Price (USD incl. VAT)`). Both are read.
 - `src/products.ts` fetches the CSV in the browser, with an 8-second time limit.
   - If the fetch fails, or the sheet has no valid rows, the site uses the built-in copy in `src/products.json`.
   - After big sheet changes, update `products.json` (and `docs/Eagle products sheet.csv`) to match, and redeploy, so the built-in copy stays current.

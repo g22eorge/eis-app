@@ -1,352 +1,382 @@
 [
- {
-  "brand": "Apple",
-  "model": "MacBook Air 13\" M4",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "MacBook Air 15\" M4",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "MacBook Air 13\" M1 (refurbished)",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "MacBook Pro 14\" M4",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "MacBook Pro 16\" M4 Pro",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "iMac 24\" M4",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "Mac mini M4",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "iPhone 17 Pro",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "iPhone 17 Pro Max",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "iPad Air 11\" and 13\"",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Apple",
-  "model": "AirPods Pro 2",
-  "processor": "",
-  "specs": "",
-  "part": "",
-  "stock": "",
-  "price": "",
-  "popular": "Yes"
- },
- {
-  "brand": "Dell",
-  "model": "Dell Pro 14 Plus PB14250",
-  "processor": "Intel Core Ultra 7 255U",
-  "specs": "16GB DDR5 · 512GB SSD · 14\"",
-  "part": "NBPRO14+203-UB",
-  "stock": "Limited stock",
-  "price": "2291.29",
-  "popular": "Yes"
- },
- {
-  "brand": "Dell",
-  "model": "Dell Pro 15 Essential PV15250",
-  "processor": "Intel Core i5-1334U",
-  "specs": "8GB DDR5 · 15.6\" FHD 120Hz IPS anti-glare",
-  "part": "NBPRO15-002-UB",
-  "stock": "Available",
-  "price": "1030.68",
-  "popular": "Yes"
- },
- {
-  "brand": "Dell",
-  "model": "Dell Pro Tower QCT1250",
-  "processor": "Intel Core 14th Gen",
-  "specs": "8GB DDR5 · Desktop tower",
-  "part": "DTPRO-002-UB",
-  "stock": "Limited stock",
-  "price": "1189.25",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkPad E16 Gen 3",
-  "processor": "Intel",
-  "specs": "16GB LPDDR5X (soldered) · 512GB SSD · 16\" WUXGA IPS",
-  "part": "22AY0000UE",
-  "stock": "Limited stock",
-  "price": "1625.31",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkPad E16 Gen 4",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 16\" WUXGA IPS 400 nits",
-  "part": "21YC0021UE",
-  "stock": "Limited stock",
-  "price": "2029.65",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkPad E14 Gen 8",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS 400 nits",
-  "part": "21Y60025UE",
-  "stock": "Limited stock",
-  "price": "2029.65",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkPad E14 Gen 8",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS 400 nits",
-  "part": "21Y6002KUE",
-  "stock": "Limited stock",
-  "price": "1871.09",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkBook 14 Gen 9 IRL",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS 400 nits · Two RAM slots",
-  "part": "21UY002CUE",
-  "stock": "Limited stock",
-  "price": "1395.39",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkBook 14 Gen 8 IAL",
-  "processor": "Intel",
-  "specs": "8GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS",
-  "part": "21SJ0000UE",
-  "stock": "Limited stock",
-  "price": "1260.60",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkBook 14 Gen 8 IAL",
-  "processor": "Intel",
-  "specs": "8GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS",
-  "part": "21SJ000FUE",
-  "stock": "Limited stock",
-  "price": "1276.46",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkBook 14 Gen 9 IPL",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS 400 nits",
-  "part": "21UX001YUE",
-  "stock": "Limited stock",
-  "price": "1419.17",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkBook 16 Gen 9 IPL",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 16\" WUXGA IPS 400 nits",
-  "part": "21UR003PUE",
-  "stock": "Limited stock",
-  "price": "1577.74",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkBook 16 Gen 9 IPL",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 16\" WUXGA IPS 400 nits",
-  "part": "21UR002CUE",
-  "stock": "Limited stock",
-  "price": "1419.17",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkBook 16 Gen 9 IPL",
-  "processor": "Intel",
-  "specs": "16GB DDR5-5600 · 512GB SSD · 16\" WUXGA IPS 400 nits",
-  "part": "21UR003WUE",
-  "stock": "Limited stock",
-  "price": "1593.59",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkCentre neo 50a 27 Gen 5",
-  "processor": "All-in-One",
-  "specs": "8GB DDR5-5200 · 512GB SSD · 27\" FHD IPS",
-  "part": "12SA000FUM",
-  "stock": "Limited stock",
-  "price": "1395.39",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkCentre neo 50t Gen 6",
-  "processor": "Desktop tower",
-  "specs": "512GB SSD",
-  "part": "13BD002KUM",
-  "stock": "Limited stock",
-  "price": "1553.95",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkCentre neo 50t Gen 6",
-  "processor": "Desktop tower",
-  "specs": "512GB SSD",
-  "part": "13BD002WUM",
-  "stock": "Limited stock",
-  "price": "1228.89",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkCentre neo 50t Gen 5",
-  "processor": "Desktop tower",
-  "specs": "512GB SSD",
-  "part": "12UD00E1UM",
-  "stock": "Limited stock",
-  "price": "1514.31",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "ThinkCentre neo 30t Gen 5",
-  "processor": "Desktop tower",
-  "specs": "8GB DDR5-5200 · 512GB SSD",
-  "part": "13K80030UM",
-  "stock": "Limited stock",
-  "price": "1189.25",
-  "popular": "Yes"
- },
- {
-  "brand": "Lenovo",
-  "model": "Lenovo 100 Wireless Keyboard and Mouse",
-  "processor": "",
-  "specs": "Wireless combo",
-  "part": "4X31N94475",
-  "stock": "Limited stock",
-  "price": "33.30",
-  "popular": "No"
- },
- {
-  "brand": "Lenovo",
-  "model": "Lenovo E310 True Wireless Earbuds",
-  "processor": "",
-  "specs": "Black",
-  "part": "4XD1T85469",
-  "stock": "Limited stock",
-  "price": "33.30",
-  "popular": "No"
- },
- {
-  "brand": "Lenovo",
-  "model": "Lenovo 120 Wired Mouse",
-  "processor": "",
-  "specs": "USB",
-  "part": "4Y51M70368",
-  "stock": "Limited stock",
-  "price": "11.10",
-  "popular": "No"
- },
- {
-  "brand": "Lenovo",
-  "model": "Lenovo 150 Wireless Mouse",
-  "processor": "",
-  "specs": "Wireless",
-  "part": "4Y51M70369",
-  "stock": "Limited stock",
-  "price": "12.69",
-  "popular": "No"
- },
- {
-  "brand": "Lenovo",
-  "model": "Lenovo Wireless Stereo Headset",
-  "processor": "",
-  "specs": "Wireless",
-  "part": "4XD1Q30302",
-  "stock": "Limited stock",
-  "price": "80.87",
-  "popular": "No"
- }
+  {
+    "Brand": "Apple",
+    "Model": "MacBook Air 13\" M4",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "MacBook Air 15\" M4",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "MacBook Air 13\" M1 (refurbished)",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "MacBook Pro 14\" M4",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "MacBook Pro 16\" M4 Pro",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iMac 24\" M4",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "Mac mini M4",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 17 Pro",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 17 Pro Max",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPad Air 11\" and 13\"",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "AirPods Pro 2",
+    "Processor": "",
+    "Specs": "",
+    "Part number": "",
+    "Stock": "",
+    "Price (USD incl. VAT)": "",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro",
+    "Processor": "",
+    "Specs": "Black · 256GB",
+    "Part number": "MJRP4AF/A",
+    "Stock": "Supplier qty 5; confirm",
+    "Price (USD incl. VAT)": "2556.70",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro",
+    "Processor": "",
+    "Specs": "Burgundy · 256GB",
+    "Part number": "MJRR4AF/A",
+    "Stock": "Supplier qty 12; confirm",
+    "Price (USD incl. VAT)": "2556.70",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro",
+    "Processor": "",
+    "Specs": "Glacier · 256GB",
+    "Part number": "MJRT4AF/A",
+    "Stock": "Supplier qty 6; confirm",
+    "Price (USD incl. VAT)": "2556.70",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro Max",
+    "Processor": "",
+    "Specs": "Black · 256GB",
+    "Part number": "MJXN4AF/A",
+    "Stock": "Supplier qty 37; confirm",
+    "Price (USD incl. VAT)": "2752.93",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro Max",
+    "Processor": "",
+    "Specs": "Silver · 256GB",
+    "Part number": "MJXP4AF/A",
+    "Stock": "Supplier qty 10; confirm",
+    "Price (USD incl. VAT)": "2752.93",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro Max",
+    "Processor": "",
+    "Specs": "Burgundy · 256GB",
+    "Part number": "MJXQ4AF/A",
+    "Stock": "Supplier qty 79; confirm",
+    "Price (USD incl. VAT)": "2788.61",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro Max",
+    "Processor": "",
+    "Specs": "Glacier · 256GB",
+    "Part number": "MJXR4AF/A",
+    "Stock": "Supplier qty 27; confirm",
+    "Price (USD incl. VAT)": "2788.61",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro Max",
+    "Processor": "",
+    "Specs": "Black · 512GB",
+    "Part number": "MJXT4AF/A",
+    "Stock": "Supplier qty 28; confirm",
+    "Price (USD incl. VAT)": "3127.54",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro Max",
+    "Processor": "",
+    "Specs": "Burgundy · 512GB",
+    "Part number": "MJXV4AF/A",
+    "Stock": "Supplier qty 3; confirm",
+    "Price (USD incl. VAT)": "3145.38",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Apple",
+    "Model": "iPhone 18 Pro Max",
+    "Processor": "",
+    "Specs": "Glacier · 512GB",
+    "Part number": "MJXW4AF/A",
+    "Stock": "Supplier qty 10; confirm",
+    "Price (USD incl. VAT)": "3145.38",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Dell",
+    "Model": "Dell Pro 14 Plus PB14250",
+    "Processor": "Intel Core Ultra 7 255U",
+    "Specs": "16GB DDR5 · 512GB SSD · 14\"",
+    "Part number": "NBPRO14+203-UB",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "2291.29",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Dell",
+    "Model": "Dell Pro 15 Essential PV15250",
+    "Processor": "Intel Core i5-1334U",
+    "Specs": "8GB DDR5 · 15.6\" FHD 120Hz IPS anti-glare",
+    "Part number": "NBPRO15-002-UB",
+    "Stock": "Available",
+    "Price (USD incl. VAT)": "1030.68",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Dell",
+    "Model": "Dell Pro Tower QCT1250",
+    "Processor": "Intel Core 14th Gen",
+    "Specs": "8GB DDR5 · Desktop tower",
+    "Part number": "DTPRO-002-UB",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1189.25",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkPad E16 Gen 4",
+    "Processor": "Intel Core Ultra 7 355",
+    "Specs": "16GB DDR5-5600 · 512GB SSD · 16\" WUXGA IPS 400 nits",
+    "Part number": "21YC0021UE",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "2045.51",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkPad E14 Gen 8",
+    "Processor": "Intel Core Ultra 7 355",
+    "Specs": "16GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS 400 nits",
+    "Part number": "21Y60025UE",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "2093.08",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkPad E14 Gen 8",
+    "Processor": "Intel Core Ultra 5 325",
+    "Specs": "16GB DDR5-5600 · 512GB SSD · 14\" WUXGA IPS 400 nits",
+    "Part number": "21Y6002KUE",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1879.01",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkCentre neo 50a 27 Gen 5",
+    "Processor": "Intel Core i5-13420H",
+    "Specs": "8GB DDR5-5200 · 512GB SSD · 27\" FHD IPS All-in-One",
+    "Part number": "12SA000FUM",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1403.31",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkCentre neo 50t Gen 6",
+    "Processor": "Intel Core Ultra 7 265",
+    "Specs": "8GB DDR5-5600 · 512GB SSD · Tower",
+    "Part number": "13BD002KUM",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1561.88",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkCentre neo 50t Gen 6",
+    "Processor": "Intel Core Ultra 5 225",
+    "Specs": "8GB DDR5-5600 · 512GB SSD · Tower",
+    "Part number": "13BD002WUM",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1236.82",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkCentre neo 50t Gen 5",
+    "Processor": "Intel Core i7-14700",
+    "Specs": "8GB DDR5-5600 · 512GB SSD · Tower",
+    "Part number": "12UD00E1UM",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1522.24",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkCentre neo 30t Gen 5",
+    "Processor": "Intel Core i5-13420H",
+    "Specs": "8GB DDR5-5200 · 512GB SSD · Tower",
+    "Part number": "13K80030UM",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1181.32",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "ThinkCentre neo 30t Gen 5",
+    "Processor": "Intel Core i3-1315U",
+    "Specs": "8GB DDR5-5200 · 512GB SSD · Tower",
+    "Part number": "13K8002WUM",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "1038.61",
+    "Popular": "Yes"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "Lenovo 100 Wireless Combo Keyboard and Mouse",
+    "Processor": "",
+    "Specs": "Wireless combo",
+    "Part number": "4X31N94475",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "34.88",
+    "Popular": "No"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "Lenovo E310 True Wireless Stereo Earbuds",
+    "Processor": "",
+    "Specs": "Black",
+    "Part number": "4XD1T85469",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "28.54",
+    "Popular": "No"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "Lenovo 120 Wired Mouse",
+    "Processor": "",
+    "Specs": "USB",
+    "Part number": "4Y51M70368",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "11.10",
+    "Popular": "No"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "Lenovo 150 Wireless Mouse",
+    "Processor": "",
+    "Specs": "Wireless",
+    "Part number": "4Y51M70369",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "12.69",
+    "Popular": "No"
+  },
+  {
+    "Brand": "Lenovo",
+    "Model": "Lenovo Wireless Stereo Headset",
+    "Processor": "",
+    "Specs": "Wireless",
+    "Part number": "4XD1Q30302",
+    "Stock": "Limited stock",
+    "Price (USD incl. VAT)": "80.87",
+    "Popular": "No"
+  }
 ]

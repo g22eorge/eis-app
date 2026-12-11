@@ -2,6 +2,9 @@
 // a published Google Sheet when SHEET_CSV_URL is set and reachable, otherwise
 // the copy bundled in products.json. Sheet columns (first row, any order):
 // Brand, Model, Processor, Specs, Part number, Stock, Price (USD incl. VAT), Popular
+//
+// Popular column: "Yes" = in the daily rotation, "Always" = always listed, "No" (or blank) = never.
+// A row whose Stock says out of stock, sold out, unavailable or a quantity of 0 is hidden everywhere.
 import { useEffect, useState } from "react";
 import BUNDLED from "./products.json";
 
@@ -9,7 +12,7 @@ import BUNDLED from "./products.json";
 export const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSeIQrMOEVlVEkQrcIEZ0GdF0KC5b-MhBuz-rsIke7VcPsKOYOpKKdryIdvyUh33vp1gHrVhxcvs1xp/pub?gid=108238317&single=true&output=csv";
 
 export type BrandKey = "apple" | "hp" | "dell" | "lenovo";
-export type ProductRow = { brand: BrandKey; model: string; processor: string; specs: string; part: string; stock: string; price: string; popular: boolean };
+export type ProductRow = { brand: BrandKey; model: string; processor: string; specs: string; part: string; stock: string; price: string; popular: boolean; always: boolean };
 
 const BRANDS: Record<string, BrandKey> = { apple: "apple", hp: "hp", dell: "dell", lenovo: "lenovo" };
 export const BRAND_NAME: Record<BrandKey, string> = { apple: "Apple", hp: "HP", dell: "Dell", lenovo: "Lenovo" };
@@ -25,22 +28,42 @@ export function formatPrice(raw: string): string {
   return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-function toRow(r: Record<string, string>): ProductRow | null {
+const HEADERS: [string, RegExp][] = [
+  ["brand", /^brand/i], ["model", /^model/i], ["processor", /^(processor|chip|cpu)/i], ["specs", /^spec/i],
+  ["part", /^part/i], ["stock", /^(stock|availab)/i], ["price", /^price/i], ["popular", /^popular/i],
+];
+const headerKey = (h: string) => HEADERS.find(([, re]) => re.test(h.trim()))?.[0];
+
+/** True when the Stock cell says the item cannot be had: "Out of stock", "Sold out", "Unavailable", "0", "qty 0". */
+export function isOutOfStock(stock: string): boolean {
+  const s = stock.toLowerCase();
+  if (/out of stock|sold out|unavailable|not available|no stock|none left/.test(s)) return true;
+  const qty = s.match(/^\s*(\d+)\s*$/) || s.match(/\b(?:qty|quantity|stock)\s*:?\s*(\d+)\b/);
+  return !!qty && Number(qty[1]) === 0;
+}
+
+function toRow(raw: Record<string, unknown>): ProductRow | null {
+  // Accept either short keys (brand, price) or the sheet's headings (Brand, Price (USD incl. VAT)).
+  const r: Record<string, string> = {};
+  for (const [k, v] of Object.entries(raw)) { const key = headerKey(k); if (key && !(key in r)) r[key] = String(v ?? ""); }
   const brand = BRANDS[clip(r.brand).toLowerCase()];
   const model = clip(r.model, 120);
-  if (!brand || !model) return null;
+  const stock = clip(r.stock, 40);
+  if (!brand || !model || isOutOfStock(stock)) return null;
+  const pop = clip(r.popular, 10);
   return {
     brand, model,
     processor: clip(r.processor, 80),
     specs: clip(r.specs, 240),
     part: clip(r.part, 40),
-    stock: clip(r.stock, 40),
+    stock,
     price: formatPrice(clip(r.price, 30)),
-    popular: /^(y|yes|true|1)$/i.test(clip(r.popular, 5)),
+    popular: /^(y|yes|true|1|always)$/i.test(pop),
+    always: /^always$/i.test(pop),
   };
 }
 
-export const BUNDLED_ROWS: ProductRow[] = (BUNDLED as Record<string, string>[]).map(toRow).filter((r): r is ProductRow => r !== null);
+export const BUNDLED_ROWS: ProductRow[] = (BUNDLED as Record<string, unknown>[]).map(toRow).filter((r): r is ProductRow => r !== null);
 
 /** RFC 4180 CSV: quoted fields, doubled quotes, commas and line breaks inside quotes. */
 export function parseCsv(text: string): string[][] {
@@ -57,16 +80,11 @@ export function parseCsv(text: string): string[][] {
   return out;
 }
 
-const HEADERS: [keyof Record<string, string>, RegExp][] = [
-  ["brand", /^brand/i], ["model", /^model/i], ["processor", /^(processor|chip|cpu)/i], ["specs", /^spec/i],
-  ["part", /^part/i], ["stock", /^(stock|availab)/i], ["price", /^price/i], ["popular", /^popular/i],
-];
-
 export function rowsFromCsv(text: string): ProductRow[] {
   const [head, ...body] = parseCsv(text.replace(/^\uFEFF/, ""));
   if (!head) return [];
   const idx: Record<string, number> = {};
-  head.forEach((h, i) => { const hit = HEADERS.find(([, re]) => re.test(h.trim())); if (hit && !(hit[0] in idx)) idx[hit[0]] = i; });
+  head.forEach((h, i) => { const key = headerKey(h); if (key && !(key in idx)) idx[key] = i; });
   if (!("brand" in idx) || !("model" in idx)) return [];
   return body.slice(0, MAX_ROWS).map(cells => {
     const r: Record<string, string> = {};
@@ -90,6 +108,34 @@ export function useProducts(): ProductRow[] {
     return () => { clearTimeout(t); ctl.abort(); };
   }, []);
   return rows;
+}
+
+/** How many models each brand shows in "Popular models" on a given day. */
+export const POPULAR_PER_BRAND = 8;
+
+/** Today's date in Kampala (UTC+3) as a number like 20261211, so everyone sees the same picks all day. */
+export function kampalaDay(now = new Date()): number {
+  const d = new Date(now.getTime() + 3 * 3600 * 1000);
+  return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+}
+
+function seeded(seed: number) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const hash = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+
+/**
+ * The model names a brand shows today: every "Always" model, then a daily shuffle of
+ * the "Yes" models to fill up to `limit`. Same picks for every visitor on the same Kampala day.
+ */
+export function popularToday(rows: ProductRow[], brand: BrandKey, day = kampalaDay(), limit = POPULAR_PER_BRAND): string[] {
+  const mine = rows.filter(r => r.brand === brand && r.popular);
+  const pinned = [...new Set(mine.filter(r => r.always).map(r => r.model))];
+  const pool = [...new Set(mine.filter(r => !r.always).map(r => r.model))].filter(m => !pinned.includes(m));
+  const rand = seeded(day ^ hash(brand));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return [...pinned, ...pool].slice(0, Math.max(limit, pinned.length));
 }
 
 export const PRICE_SECTION = "Current prices";

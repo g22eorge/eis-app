@@ -1,7 +1,7 @@
 "use client";
 import ROUTE_META from "./route-meta.json";
 import FAQ from "./faq.json";
-import { useProducts, BRAND_NAME, PRICE_SECTION, PRICE_NOTE, type ProductRow, type BrandKey } from "./products";
+import { useProducts, popularToday, BRAND_NAME, PRICE_SECTION, PRICE_NOTE, type ProductRow, type BrandKey } from "./products";
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { RepairRequestOverlay } from "./RepairRequest";
 
@@ -2070,7 +2070,7 @@ export default function Home() {
             <h3 className="pv-popular-title">Popular models</h3>
             {(["apple","hp","dell","lenovo"] as BrandKey[]).map(key => ({
               key, brand: BRAND_NAME[key],
-              names: [...new Set(products.filter(r => r.brand === key && r.popular).map(r => r.model))],
+              names: popularToday(products, key),
             })).filter(g => g.names.length).map(g => (
               <div key={g.key} className="pv-popular-group">
                 <div className="pv-popular-brand">{g.brand}</div>
