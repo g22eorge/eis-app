@@ -57,6 +57,39 @@ const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
     logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="38" fill="#2D50A5"><path d="M22.5896 16.3222c-.779 0-1.4104-.6315-1.4104-1.4105 0-.779.6314-1.4104 1.4104-1.4104S24 14.1328 24 14.9117c0 .779-.6315 1.4105-1.4104 1.4105zM.1507 19.8272c-.35.6959-.0696 1.5438.6263 1.8938.6959.35 1.5438.0695 1.8938-.6263 0 0 7.8494-16.0114 14.2545-16.1487 4.2299-.0907 4.2313 5.642 4.2313 5.642 0 .779.6314 1.4104 1.4104 1.4104s1.4104-.6314 1.4104-1.4104c0 0 .0566-8.3813-7.0196-8.4569C8.7634 1.8711.1507 19.8272.1507 19.8272z"/></svg> },
 ];
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Verified accommodation booking platform digitising hospitality in the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"Duukar", body:"All-in-one business management for shops and service centres: point of sale, inventory, repair jobs, invoicing, finance and WhatsApp updates, with a portal where customers track their repairs.", href:"https://app.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Repair Portal", body:"Our own customer site, built on Duukar: book a repair online, get a written quote on WhatsApp before any work starts, and request pickup anywhere in Kampala.", href:"https://care.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Flowly", body:"Business automation, workflow management, and productivity tools for growing teams.", href:"https://flowly.ug", live:true }];
+const CHARGERS = [
+  { brand:"Apple", type:"USB-C", power:"30W, 61W, 70W, 87W, 96W, 140W" },
+  { brand:"Apple", type:"MagSafe 3", power:"" },
+  { brand:"Apple", type:"MagSafe 2", power:"60W, 85W" },
+  { brand:"Apple", type:"MagSafe 1", power:"85W" },
+  { brand:"Dell and HP", type:"Big pin, blue pin, USB-C", power:"65W, 90W" },
+  { brand:"Lenovo", type:"USB-C, USB-style square pin, small pin", power:"" },
+  { brand:"Dell", type:"Small pin", power:"" },
+];
+const ACCESSORIES = [
+  { key:"cables", title:"Cables",
+    icon:<><path d="M4 9V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 002 2h4a2 2 0 002-2V5a2 2 0 012-2h0a2 2 0 012 2v4"/></>,
+    groups:[
+      { label:"iPhone", items:["USB-C to USB-C, woven","USB-C to Lightning"] },
+      { label:"MacBook", items:["USB-C to USB-C, woven","USB-C to MagSafe 3"] },
+    ] },
+  { key:"mac", title:"Mac accessories",
+    icon:<><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 6v4"/></>,
+    groups:[
+      { label:"", items:["Apple Magic Mouse","Apple Magic Keyboard","MacBook hardshell cases","MacBook keyboard covers","Laptop stands"] },
+    ] },
+  { key:"storage", title:"Storage",
+    icon:<><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/><circle cx="17" cy="17.5" r="0.6"/></>,
+    groups:[
+      { label:"", items:["External hard drives","SSDs","1TB to 4TB"] },
+      { label:"Brands", items:["Transcend, Toshiba, LaCie, Seagate"] },
+    ] },
+  { key:"bags", title:"Laptop bags",
+    icon:<><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/><path d="M3 12h18"/></>,
+    groups:[
+      { label:"", items:["Laptop sleeves","Leather executive laptop bags","Laptop backpacks"] },
+    ] },
+];
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
 const INST_FEATS = [{ title:"Quotation Support", body:"Accurate quotations with full specifications and commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"RFQ, EOI, and ITB responses with compliance documentation and certifications handled end-to-end.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Supply, deployment, and full technical setup at your location, anywhere in Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive technical follow-up post-delivery.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
 
@@ -1062,19 +1095,40 @@ export default function Home() {
         .photo-row{display:grid;gap:16px}
         .photo-row-3{grid-template-columns:repeat(3,1fr)}
         .photo-row img{aspect-ratio:4/3}
-        .depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+        .depts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
         .dept{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:2px solid #C9A227}
         .dept-title{font-size:15px;font-weight:700;color:var(--ink)}
         .dept-sub{font-size:13px;color:var(--ink-3);margin:2px 0 0}
-        .dept-photos{display:grid;gap:12px}
+        .dept-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         .dept-photos img{aspect-ratio:4/3}
         .dept-link{font-size:13px;font-weight:600;color:#8a6d12;text-decoration:none}
         .dept-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
         .acc-block{margin-top:40px;padding:28px;border:1px solid var(--rule);border-radius:20px;background:var(--surface);border-top:2px solid #C9A227;scroll-margin-top:90px}
         .acc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-        .acc-title{font-size:18px;font-weight:700;color:var(--ink);margin:0}
-        .acc-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
-        .acc-col{display:flex;flex-direction:column;gap:24px}
+        .acc-title{font-family:'DM Serif Display',Georgia,serif;font-size:30px;font-weight:400;line-height:1.15;color:var(--ink);margin:0 0 6px}
+        .acc-head .dept-sub{font-size:14px;line-height:1.5;max-width:52ch}
+        .acc-same th,.acc-same td{border-top-style:dashed!important}
+        .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        .acc-chargers{background:var(--white,#fff);border:1px solid var(--rule);border-radius:14px;padding:20px 22px 16px;margin-bottom:16px}
+        .acc-table{width:100%;border-collapse:collapse;font-size:14px}
+        .acc-table th,.acc-table td{text-align:left;padding:11px 12px 11px 0;border-top:1px solid var(--rule);vertical-align:top}
+        .acc-table thead th{border-top:0;font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);padding-top:4px}
+        .acc-table tbody th{font-weight:700;color:var(--ink);width:20%}
+        .acc-table td{color:var(--ink-2,var(--ink))}
+        .acc-table td:last-child{width:36%;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+        .acc-muted{color:var(--ink-4,var(--ink-3))!important}
+        .acc-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;line-height:1.5;color:var(--ink-3)}
+        .acc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+        .acc-card{background:var(--white,#fff);border:1px solid var(--rule);border-radius:14px;padding:20px}
+        .acc-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+        .acc-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--gold-subtle,rgba(201,162,39,0.12));color:#8a6d12;flex:none}
+        .acc-card-title{margin:0;font-size:16px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+        .acc-group + .acc-group{margin-top:14px}
+        .acc-group-label{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+        .acc-list{list-style:none;margin:0;padding:0}
+        .acc-list li{font-size:14px;line-height:1.4;color:var(--ink-2,var(--ink));padding:7px 0 7px 16px;position:relative;border-top:1px solid var(--rule)}
+        .acc-list li:first-child{border-top:0}
+        .acc-list li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:#C9A227}
         .dept-list-head{margin-top:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
         .dept-list li{font-size:13px;line-height:1.45;color:var(--ink-2,var(--ink));padding-left:16px;position:relative}
         .dept-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#C9A227}
@@ -1460,16 +1514,25 @@ export default function Home() {
           .hero-contact-bar{flex-direction:column;gap:10px}
           .hero-contact-bar .hero-contact-item:last-child{display:none}
           .hero-actions{gap:10px;margin-bottom:28px}
-          .hero-photo{aspect-ratio:1/1}
+          .hero-photo{aspect-ratio:4/5}
           .products-intro{grid-template-columns:1fr;gap:28px}
           .photo-row-3{grid-template-columns:1fr 1fr;gap:10px}
           .photo-row-3 figure:first-child{grid-column:1/-1}
           .photo-row figcaption,.dept-photos figcaption{font-size:11px;padding:9px 10px}
           .depts{grid-template-columns:1fr;gap:28px}
           .acc-grid{grid-template-columns:1fr}
+          .acc-chargers{padding:18px 16px 14px}
+          .acc-table thead{display:none}
+          .acc-table,.acc-table tbody,.acc-table tr,.acc-table th,.acc-table td{display:block;width:auto!important}
+          .acc-table tr{padding:12px 0;border-top:1px solid var(--rule)}
+          .acc-table tbody tr:first-child{border-top:0}
+          .acc-table th,.acc-table td{border:0;padding:0}
+          .acc-table td{font-size:13px;margin-top:3px}
+          .acc-table td::before{content:attr(data-label) ": ";color:var(--ink-3)}
+          .acc-table td.acc-muted{display:none}
           .acc-block{padding:22px 18px}
           .dept-photos{grid-template-columns:1fr 1fr;gap:10px}
-          .hero-photo img{object-position:center 55%}
+          .hero-photo img{object-position:center}
           .hero-photo-wrap{padding:12px 6px}
           .sec{padding:60px var(--pad)}
           .sec-sm{padding:52px var(--pad)}
@@ -1627,7 +1690,7 @@ export default function Home() {
             <div className="hero-photo-wrap">
               <figure className="hero-photo">
                 {HERO_PHOTO
-                  ? <img src={HERO_PHOTO} alt="An opened MacBook Pro on the Eagle Info Solutions repair bench, showing the logic board and fan" width={1080} height={1350} fetchPriority="high" decoding="async"/>
+                  ? <img src={HERO_PHOTO} alt="An Eagle Info Solutions technician working on an opened MacBook at the shop counter" width={1080} height={1350} fetchPriority="high" decoding="async"/>
                   : <div className="hero-photo-slot" role="img" aria-label="Photo of the Eagle Info Solutions shop, coming soon">
                       <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
                       <span>Shop photo goes here</span>
@@ -1859,23 +1922,6 @@ export default function Home() {
                   </figure>
                 </div>
               </div>
-              <div className="dept dept-repair">
-                <div className="dept-head">
-                  <div className="dept-title">Repair</div>
-                  <p className="dept-sub">Board-level fixes for Apple and Windows.</p>
-                </div>
-                <div className="dept-photos">
-                  <figure className="sec-photo">
-                    <img src="/repair-coils.jpg" alt="Green corrosion from liquid damage on a MacBook logic board" width={800} height={600} loading="lazy" decoding="async"/>
-                    <figcaption>Liquid corrosion</figcaption>
-                  </figure>
-                  <figure className="sec-photo">
-                    <img src="/repair-board.jpg" alt="Dark liquid stains on a MacBook logic board" width={800} height={600} loading="lazy" decoding="async"/>
-                    <figcaption>Liquid stains</figcaption>
-                  </figure>
-                </div>
-                <a className="dept-link" href="#repairs">See repairs and prices →</a>
-              </div>
             </div>
             <div id="accessories" className="acc-block">
               <div className="acc-head">
@@ -1885,60 +1931,40 @@ export default function Home() {
                 </div>
                 <a className="dept-link" href="https://api.whatsapp.com/send/?phone=256772006344&text=Hello%20Eagle%20Info%20Solutions%2C%20I%20am%20looking%20for%20an%20accessory." target="_blank" rel="noopener noreferrer">Ask for your model on WhatsApp →</a>
               </div>
+              <div className="acc-chargers">
+                <div className="acc-card-head">
+                  <span className="acc-icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 01-12 0z"/><path d="M12 18v4"/></svg></span>
+                  <h4 className="acc-card-title">Laptop chargers</h4>
+                </div>
+                <table className="acc-table">
+                  <thead><tr><th scope="col">Brand</th><th scope="col">Connector</th><th scope="col">Power</th></tr></thead>
+                  <tbody>
+                    {CHARGERS.map((c, i) => (
+                      <tr key={c.brand + c.type} className={i > 0 && CHARGERS[i - 1].brand === c.brand ? "acc-same" : undefined}>
+                        <th scope="row">{i > 0 && CHARGERS[i - 1].brand === c.brand ? <span className="sr-only">{c.brand}</span> : c.brand}</th>
+                        <td data-label="Connector">{c.type}</td>
+                        <td data-label="Power" className={c.power ? "" : "acc-muted"}>{c.power || "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="acc-note">Also in stock: laptop power cables. Not sure which charger fits? Send us your laptop model on WhatsApp.</p>
+              </div>
               <div className="acc-grid">
-                <div className="acc-col">
-                <div className="acc-group">
-                  <h4 className="dept-list-head">Laptop chargers</h4>
-                  <ul className="dept-list">
-                    <li><b>Apple USB-C</b> 30W, 61W, 70W, 87W, 96W and 140W</li>
-                    <li><b>Apple MagSafe 3</b> chargers</li>
-                    <li><b>Apple MagSafe 2</b> 60W and 85W</li>
-                    <li><b>Apple MagSafe 1</b> 85W</li>
-                    <li><b>Dell and HP</b> big pin, blue pin and USB-C, 65W and 90W</li>
-                    <li><b>Lenovo</b> USB-C, USB-style square pin and small pin</li>
-                    <li><b>Dell</b> small pin</li>
-                    <li>Power cables</li>
-                  </ul>
-                </div>
-                </div>
-                <div className="acc-col">
-                <div className="acc-group">
-                  <h4 className="dept-list-head">Laptop bags</h4>
-                  <ul className="dept-list">
-                    <li>Laptop sleeves</li>
-                    <li>Leather executive laptop bags</li>
-                    <li>Laptop backpacks</li>
-                  </ul>
-                </div>
-                <div className="acc-group">
-                  <h4 className="dept-list-head">Storage</h4>
-                  <ul className="dept-list">
-                    <li>External hard drives and SSDs, 1TB to 4TB</li>
-                    <li><b>Transcend</b>, <b>Toshiba</b>, <b>LaCie</b> and <b>Seagate</b></li>
-                  </ul>
-                </div>
-                </div>
-                <div className="acc-col">
-                <div className="acc-group">
-                  <h4 className="dept-list-head">Mac accessories</h4>
-                  <ul className="dept-list">
-                    <li>Apple Magic Mouse</li>
-                    <li>Apple Magic Keyboard</li>
-                    <li>MacBook hardshell cases</li>
-                    <li>MacBook keyboard covers</li>
-                    <li>Laptop stands</li>
-                  </ul>
-                </div>
-                <div className="acc-group">
-                  <h4 className="dept-list-head">Cables</h4>
-                  <ul className="dept-list">
-                    <li><b>iPhone</b> USB-C to USB-C, woven</li>
-                    <li><b>iPhone</b> USB-C to Lightning</li>
-                    <li><b>MacBook</b> USB-C to USB-C, woven</li>
-                    <li><b>MacBook</b> USB-C to MagSafe 3</li>
-                  </ul>
-                </div>
-                </div>
+                {ACCESSORIES.map(c => (
+                  <div key={c.key} className="acc-card">
+                    <div className="acc-card-head">
+                      <span className="acc-icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{c.icon}</svg></span>
+                      <h4 className="acc-card-title">{c.title}</h4>
+                    </div>
+                    {c.groups.map((g, i) => (
+                      <div key={i} className="acc-group">
+                        {g.label && <div className="acc-group-label">{g.label}</div>}
+                        <ul className="acc-list">{g.items.map(t => <li key={t}>{t}</li>)}</ul>
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
