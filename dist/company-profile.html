@@ -74,6 +74,12 @@
     font-size: 13px;
     font-weight: 600;
   }
+  .print-actions { display: flex; gap: 10px; }
+  .print-btn {
+    border: 1.5px solid var(--gold); color: var(--gold); text-decoration: none;
+    padding: 6.5px 18px; border-radius: 6px; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
   .print-bar button {
     background: var(--gold);
     color: var(--dark);
@@ -91,247 +97,44 @@
   /* ── COVER PAGE ── */
   .cover {
     background: var(--dark);
-    min-height: 297mm;
+    height: 297mm;
     display: flex;
     flex-direction: column;
     position: relative;
     overflow: hidden;
-  }
-  .cover-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  .cover-glow {
-    position: absolute;
-    width: 500px; height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,162,39,0.18), transparent 65%);
-    top: -100px; right: -100px;
-    pointer-events: none;
-  }
-  .cover-glow-2 {
-    position: absolute;
-    width: 300px; height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,162,39,0.1), transparent 65%);
-    bottom: 80px; left: -60px;
-    pointer-events: none;
-  }
-  .cover-top {
-    padding: 40px 48px 0;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .cover-logo {
-    width: 48px; height: 48px;
-  }
-  .cover-brand-name {
-    font-size: 15px;
-    font-weight: 700;
     color: #fff;
-    letter-spacing: -0.01em;
   }
-  .cover-brand-sub {
-    font-size: 10px;
-    color: rgba(255,255,255,0.4);
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-top: 1px;
+  .cover-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 34px 48px 30px;
   }
-
-  .cover-main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 34px;
-    align-items: center;
-    padding: 0 48px;
-    position: relative;
-    z-index: 2;
+  .cover-brand { display: flex; align-items: center; gap: 14px; }
+  .cover-logo { width: 46px; height: 46px; object-fit: contain; filter: brightness(10); }
+  .cover-brand-name { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .cover-brand-sub { font-size: 9.5px; color: rgba(255,255,255,0.5); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; }
+  .cover-doc { font-size: 9.5px; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; text-align: right; line-height: 1.6; }
+  .cover-photo { position: relative; height: 490px; margin: 0 48px; border-radius: 4px; overflow: hidden; }
+  .cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+  .cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,15,0) 55%, rgba(10,10,15,0.55) 100%); }
+  .cover-photo-cap { position: absolute; left: 18px; bottom: 14px; z-index: 1; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); font-weight: 600; }
+  .cover-title { padding: 40px 48px 0; }
+  .cover-kicker { display: flex; align-items: center; gap: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .cover-kicker::before { content: ""; width: 32px; height: 1.5px; background: var(--gold); }
+  .cover-h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.01em; }
+  .cover-h1 em { font-style: normal; color: var(--gold); }
+  .cover-lede { font-size: 13.5px; color: rgba(255,255,255,0.68); line-height: 1.65; max-width: 520px; margin-top: 16px; }
+  .cover-info {
+    margin-top: auto;
+    display: grid; grid-template-columns: 1.05fr 1.2fr 1fr;
+    border-top: 1px solid rgba(201,162,39,0.45);
+    margin-left: 48px; margin-right: 48px;
   }
-  .cover-left { padding-right: 6px; }
-  .cover-right {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    min-height: 420px;
-  }
-  .cover-mark {
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(201,162,39,0.22);
-    background:
-      radial-gradient(circle at 30% 25%, rgba(201,162,39,0.13), transparent 60%),
-      radial-gradient(circle at 70% 80%, rgba(255,255,255,0.06), transparent 55%),
-      rgba(255,255,255,0.03);
-    box-shadow: 0 28px 70px rgba(0,0,0,0.35);
-    overflow: hidden;
-  }
-  .cover-mark::before {
-    content: "";
-    position: absolute;
-    inset: 14px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  .cover-mark::after {
-    content: "";
-    position: absolute;
-    inset: -60px;
-    background: conic-gradient(from 210deg, rgba(201,162,39,0.0), rgba(201,162,39,0.18), rgba(201,162,39,0.0));
-    opacity: 0.7;
-    filter: blur(10px);
-  }
-  .cover-mark-watermark {
-    position: absolute;
-    inset: -10px;
-    opacity: 0.12;
-    filter: contrast(1.2) brightness(1.2);
-    transform: rotate(-8deg) scale(1.05);
-    pointer-events: none;
-  }
-  .cover-mark svg { position: relative; z-index: 1; }
-  .cover-hero-logo {
-    position: relative;
-    z-index: 1;
-    width: 250px;
-    height: 250px;
-    object-fit: contain;
-    border-radius: 50%;
-    padding: 26px;
-    background:
-      radial-gradient(circle at 30% 25%, rgba(201,162,39,0.14), transparent 62%),
-      radial-gradient(circle at 70% 80%, rgba(255,255,255,0.06), transparent 58%),
-      rgba(255,255,255,0.02);
-    border: 1px solid rgba(201,162,39,0.18);
-    /* Make the black logo read as premium gold on dark. */
-    filter:
-      brightness(0) saturate(100%)
-      invert(72%) sepia(44%) saturate(610%) hue-rotate(7deg) brightness(96%) contrast(92%)
-      drop-shadow(0 0 18px rgba(201,162,39,0.22))
-      drop-shadow(0 18px 44px rgba(0,0,0,0.55));
-  }
-  .cover-mark-caption { display: none; }
-  .cover-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-  .cover-eyebrow-line {
-    width: 32px; height: 1px;
-    background: var(--gold);
-  }
-  .cover-eyebrow-text {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-  .cover-headline {
-    font-family: 'DM Serif Display',Georgia,serif;
-    font-size: 52px;
-    line-height: 1.05;
-    color: #fff;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .cover-headline em {
-    font-style: italic;
-    color: var(--gold);
-  }
-  .cover-sub {
-    font-size: 15px;
-    color: rgba(255,255,255,0.45);
-    font-weight: 300;
-    margin-bottom: 40px;
-    max-width: 420px;
-    line-height: 1.7;
-  }
-  .cover-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 52px;
-  }
-  .cover-pill {
-    background: rgba(201,162,39,0.12);
-    border: 1px solid rgba(201,162,39,0.25);
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border-radius: 100px;
-  }
-  .cover-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-    padding: 28px 0;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .cover-stat-num {
-    font-family: 'DM Serif Display',Georgia,serif;
-    font-size: 30px;
-    color: var(--gold);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .cover-stat-lbl {
-    font-size: 10px;
-    color: rgba(255,255,255,0.35);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .cover-footer {
-    padding: 28px 48px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
-  .cover-footer-label {
-    font-size: 9px;
-    color: rgba(255,255,255,0.2);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 4px;
-  }
-  .cover-footer-val {
-    font-size: 12px;
-    color: rgba(255,255,255,0.5);
-  }
-  .cover-year {
-    font-family: 'DM Serif Display',Georgia,serif;
-    font-size: 96px;
-    color: rgba(255,255,255,0.03);
-    position: absolute;
-    bottom: 16px;
-    right: 40px;
-    line-height: 1;
-    pointer-events: none;
-  }
+  .cover-info > div { padding: 18px 18px 30px 0; }
+  .cover-info > div + div { padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.1); }
+  .cover-info-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .cover-info-val { font-size: 10.5px; color: rgba(255,255,255,0.82); line-height: 1.65; }
+  .cover-info-val span { color: rgba(255,255,255,0.5); }
+  .cover-band { height: 6px; background: var(--gold); }
 
   /* ── INNER PAGES ── */
   .page-header {
@@ -527,7 +330,7 @@
   /* ── CONTACT PAGE ── */
   .contact-cover {
     background: var(--dark);
-    min-height: 297mm;
+    height: 297mm;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -669,80 +472,52 @@
 
 <div class="print-bar no-print">
   <span>Eagle Info Solutions — Company Profile 2026 &nbsp;·&nbsp; Print or Save as PDF</span>
-  <button onclick="window.print()">Print / Save PDF</button>
+  <span class="print-actions">
+    <a class="print-btn" href="/Eagle_Info_Solutions_Company_Profile_2026.pdf" download>Download PDF</a>
+    <button onclick="window.print()">Print</button>
+  </span>
 </div>
 
 <!-- ═══════════════════════════════════════════════ COVER -->
 <div class="page">
   <div class="cover">
-    <div class="cover-grid"></div>
-    <div class="cover-glow"></div>
-    <div class="cover-glow-2"></div>
-
-    <div class="cover-top">
-      <img src="/Eagle Logo Black.png" alt="EIS Logo" class="cover-logo" style="filter:brightness(10)"/>
-      <div>
-        <div class="cover-brand-name">Eagle Info Solutions SMC Limited</div>
-        <div class="cover-brand-sub">ICT Supply · Repairs · Institutional Support</div>
+    <div class="cover-head">
+      <div class="cover-brand">
+        <img src="/Eagle Logo Black.png" alt="Eagle Info Solutions logo" class="cover-logo"/>
+        <div>
+          <div class="cover-brand-name">Eagle Info Solutions SMC Limited</div>
+          <div class="cover-brand-sub">ICT Supply · Repairs · Institutional Support</div>
+        </div>
       </div>
+      <div class="cover-doc">Company Profile<br>Edition 2026</div>
     </div>
 
-    <div class="cover-main">
-      <div class="cover-left">
-        <div class="cover-eyebrow">
-          <div class="cover-eyebrow-line"></div>
-          <div class="cover-eyebrow-text">Company Profile · 2026</div>
-        </div>
-        <div class="cover-headline">Premium IT.<br><em>Expert support.</em></div>
-        <div class="cover-sub">Genuine Apple &amp; Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement across Uganda.</div>
-        <div class="cover-pills">
-          <span class="cover-pill">ACMT Certified</span>
-          <span class="cover-pill">Device Sales</span>
-          <span class="cover-pill">ICT Support</span>
-          <span class="cover-pill">Institutional Supply</span>
-          <span class="cover-pill">Network Infrastructure</span>
-          <span class="cover-pill">Software Licensing</span>
-        </div>
-        <div class="cover-stats">
-          <div>
-            <div class="cover-stat-num">10+</div>
-            <div class="cover-stat-lbl">Years Active</div>
-          </div>
-          <div>
-            <div class="cover-stat-num">500+</div>
-            <div class="cover-stat-lbl">Clients Served</div>
-          </div>
-          <div>
-            <div class="cover-stat-num"><a href="https://g.page/r/CWWQ5YM1JfUsEAE" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none" aria-label="Rated 4.9 on Google. See our Google reviews">4.9★</a></div>
-            <div class="cover-stat-lbl">Google Rating</div>
-          </div>
-          <div>
-            <div class="cover-stat-num">6</div>
-            <div class="cover-stat-lbl">Service Lines</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cover-right" aria-hidden="true">
-        <div class="cover-mark">
-          <img src="/Eagle Logo Black.png" alt="" class="cover-mark-watermark" />
-          <img src="/Eagle Logo Black.png" alt="" class="cover-hero-logo" />
-          <!-- intentionally no caption on the cover mark -->
-        </div>
-      </div>
+    <div class="cover-photo">
+      <img src="/about-shop.jpg" alt="Inside the Eagle Info Solutions shop at Nalubega Complex, Kampala"/>
+      <div class="cover-photo-cap">Our shop · Nalubega Complex, Kampala</div>
     </div>
 
-    <div class="cover-footer">
+    <div class="cover-title">
+      <div class="cover-kicker">Company Profile</div>
+      <div class="cover-h1">Computers, repairs and<br><em>ICT supply in Uganda.</em></div>
+      <div class="cover-lede">Genuine Apple and Windows devices, ACMT-certified repairs, network infrastructure and institutional procurement, from our shop on Bombo Road, Kampala.</div>
+    </div>
+
+    <div class="cover-info">
       <div>
-        <div class="cover-footer-label">Address</div>
-        <div class="cover-footer-val">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</div>
+        <div class="cover-info-label">Registration</div>
+        <div class="cover-info-val"><span>URSB</span> 80020001087955<br><span>PPDA</span> PRV/SUPLS/SRVCS/<br>26111802/NOV/26</div>
       </div>
       <div>
-        <div class="cover-footer-label">Contact</div>
-        <div class="cover-footer-val">+256 772 006 344 · +256 754 006 344 · info@eagleinfosolutions.com</div>
+        <div class="cover-info-label">Office</div>
+        <div class="cover-info-val">Shop L28, 1st Floor, Nalubega Complex<br>Opp Watoto Church, Bombo Road<br>P.O. Box 109347, Kampala, Uganda</div>
+      </div>
+      <div>
+        <div class="cover-info-label">Contact</div>
+        <div class="cover-info-val">+256 772 006 344<br>+256 754 006 344<br>info@eagleinfosolutions.com<br>eagleinfosolutions.com</div>
       </div>
     </div>
-    <div class="cover-year">2026</div>
+    <div class="cover-band"></div>
   </div>
 </div>
 
@@ -1356,7 +1131,6 @@
           <div class="team-bio">Handles deliveries, field operations, and customer engagements across Kampala and beyond.</div>
         </div>
       </div>
-      </div>
     </div>
 
     <div class="divider"></div>
@@ -1453,13 +1227,13 @@
 <div class="page">
   <div class="contact-cover">
     <div class="contact-grid"></div>
-    <div class="cover-glow" style="top:-80px;right:-80px"></div>
-
-    <div class="cover-top" style="position:relative;z-index:2">
-      <img src="/Eagle Logo Black.png" alt="EIS Logo" class="cover-logo" style="filter:brightness(10)"/>
-      <div>
-        <div class="cover-brand-name">Eagle Info Solutions SMC Limited</div>
-        <div class="cover-brand-sub">ICT Supply · Repairs · Institutional Support</div>
+    <div class="cover-head" style="position:relative;z-index:2;color:#fff">
+      <div class="cover-brand">
+        <img src="/Eagle Logo Black.png" alt="Eagle Info Solutions logo" class="cover-logo"/>
+        <div>
+          <div class="cover-brand-name">Eagle Info Solutions SMC Limited</div>
+          <div class="cover-brand-sub">ICT Supply · Repairs · Institutional Support</div>
+        </div>
       </div>
     </div>
 
@@ -1495,17 +1269,17 @@
       </div>
     </div>
 
-    <div class="cover-footer" style="position:relative;z-index:2">
+    <div class="cover-info" style="position:relative;z-index:2;grid-template-columns:1fr 1fr">
       <div>
-        <div class="cover-footer-label">Company</div>
-        <div class="cover-footer-val">Eagle Info Solutions SMC Limited — One Stop ICT Solutions</div>
+        <div class="cover-info-label">Company</div>
+        <div class="cover-info-val">Eagle Info Solutions SMC Limited — One Stop ICT Solutions</div>
       </div>
       <div style="text-align:right">
-        <div class="cover-footer-label">Profile</div>
-        <div class="cover-footer-val">© 2026 · All rights reserved</div>
+        <div class="cover-info-label">Profile</div>
+        <div class="cover-info-val">© 2026 · All rights reserved</div>
       </div>
     </div>
-    <div class="cover-year" style="font-size:80px;opacity:0.03">EIS</div>
+    <div class="cover-band"></div>
   </div>
 </div>
 

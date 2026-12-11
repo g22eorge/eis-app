@@ -2336,6 +2336,7 @@ export default function Home() {
                 ))}
               </div>
               <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" style={{marginRight:"12px",textDecoration:"none",display:"inline-block"}} className="btn-ink">View Company Profile</a>
+              <a href="/Eagle_Info_Solutions_Company_Profile_2026.pdf" download className="btn-ink" style={{marginRight:"12px",textDecoration:"none",display:"inline-block",background:"transparent",border:"1.5px solid var(--ink)",color:"var(--ink)"}}>Download PDF</a>
               <button className="btn-ink" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-3)"}} onClick={()=>scrollTo("contact")}>Request More</button>
             </div>
           </div>
