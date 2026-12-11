@@ -10,7 +10,7 @@
     document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=820');
   }
 </script>
-<title>Eagle Info Solutions SMC Limited — Company Profile 2025</title>
+<title>Eagle Info Solutions SMC Limited — Company Profile 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300..700&display=swap" rel="stylesheet"/>
@@ -620,12 +620,54 @@
     line-height: 1.7;
   }
   .highlight strong { color: var(--gold); font-weight: 700; }
+
+  /* ── DENSE PAGES ── */
+  table.compact tbody td { padding: 6px 12px; font-size: 11px; line-height: 1.5; }
+  table.compact thead th { padding: 8px 12px; }
+  .dense .divider { margin: 18px 0; }
+  .dense .section-sub { margin-bottom: 18px; }
+  .dense .card { padding: 12px 14px !important; }
+  .dense .card-body { line-height: 1.55; }
+  .dense .emoji { display: none; }
+
+  /* ── STEPS / PRICES / QUOTES ── */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .step { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; background: var(--off); }
+  .step-num { font-family: 'DM Serif Display', Georgia, serif; font-size: 22px; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+  .step-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .step-body { font-size: 10.5px; color: var(--ink-3); line-height: 1.55; }
+  table.price td:last-child, table.price th:last-child { text-align: right; white-space: nowrap; }
+  .quote { border-left: 3px solid var(--gold); background: var(--off); border-radius: 0 10px 10px 0; padding: 12px 16px; }
+  .quote-text { font-family: 'DM Serif Display', Georgia, serif; font-size: 16px; color: var(--ink); line-height: 1.35; margin-bottom: 6px; }
+  .quote-by { font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .terms dt { font-size: 11px; font-weight: 700; color: var(--ink); margin-top: 10px; }
+  .terms dt:first-child { margin-top: 0; }
+  .terms dd { font-size: 11px; color: var(--ink-3); line-height: 1.6; }
+  .platform-link { font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; margin-top: 6px; display: inline-block; text-decoration: none; }
+
+  /* ── PHOTOS ── */
+  .photo-grid { display: grid; gap: 12px; }
+  .photo-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .photo-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .photo { margin: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .photo img { display: block; width: 100%; height: 132px; object-fit: cover; }
+  .photo.tall img { height: 260px; }
+  .photo.wide { grid-column: span 2; }
+  .photo figcaption { padding: 8px 12px; font-size: 10px; color: var(--ink-3); line-height: 1.5; background: var(--white); }
+  .label-gold { font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+
+  /* ── COMPLIANCE ── */
+  .reg-table td:nth-child(2) { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 11px; }
+  .reg-table td.pending { font-family: inherit; color: var(--ink-3); font-style: italic; }
+  .doc-list { columns: 2; column-gap: 24px; list-style: none; }
+  .doc-list li { break-inside: avoid; font-size: 11px; color: var(--ink-2); padding: 5px 0 5px 16px; position: relative; border-bottom: 1px solid var(--rule); }
+  .doc-list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 </style>
 </head>
 <body>
 
 <div class="print-bar no-print">
-  <span>Eagle Info Solutions — Company Profile 2025 &nbsp;·&nbsp; Print or Save as PDF</span>
+  <span>Eagle Info Solutions — Company Profile 2026 &nbsp;·&nbsp; Print or Save as PDF</span>
   <button onclick="window.print()">Print / Save PDF</button>
 </div>
 
@@ -648,7 +690,7 @@
       <div class="cover-left">
         <div class="cover-eyebrow">
           <div class="cover-eyebrow-line"></div>
-          <div class="cover-eyebrow-text">Company Profile · 2025</div>
+          <div class="cover-eyebrow-text">Company Profile · 2026</div>
         </div>
         <div class="cover-headline">Premium IT.<br><em>Expert support.</em></div>
         <div class="cover-sub">Genuine Apple &amp; Windows devices, ACMT-certified repairs, network infrastructure, and institutional procurement across Uganda.</div>
@@ -699,11 +741,11 @@
         <div class="cover-footer-val">+256 772 006 344 · +256 754 006 344 · info@eagleinfosolutions.com</div>
       </div>
     </div>
-    <div class="cover-year">2025</div>
+    <div class="cover-year">2026</div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 2 — ABOUT -->
+<!-- ═══════════════════════════════════════════════ ABOUT -->
 <div class="page">
   <div class="page-header">
     <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
@@ -770,13 +812,13 @@
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 3 — SERVICES -->
+<!-- ═══════════════════════════════════════════════ SERVICES -->
 <div class="page">
   <div class="page-header">
     <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
     <span class="page-header-url">eagleinfosolutions.com</span>
   </div>
-  <div class="page-body">
+  <div class="page-body dense">
     <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Services</div></div>
     <div class="section-title">What we do.</div>
     <div class="section-sub">Six core service lines covering the full lifecycle of your technology needs.</div>
@@ -813,6 +855,16 @@
         <div class="card-body">We supply genuine, licensed software for professionals and organisations — Adobe Creative Cloud, Microsoft 365, Windows OS, AutoCAD, ArchiCAD, Kaspersky, and productivity tools.</div>
       </div>
     </div>
+
+    <div class="divider"></div>
+    <div class="label-gold">Why clients choose us</div>
+    <div class="value-list" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 24px">
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Genuine products</div><div class="value-body">Verified products with the manufacturer's warranty and authentic provenance.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">ACMT-supported repairs</div><div class="value-body">Apple Certified Macintosh Technician expertise behind every Apple repair.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Transparent pricing</div><div class="value-body">Clearly structured quotes with no hidden costs, and a written quote before any repair starts.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Professional documentation</div><div class="value-body">Complete compliance documents for institutional and tender procurement.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Reliable delivery</div><div class="value-body">Coordinated delivery, installation and after-sales support, anywhere in Uganda.</div></div></div>
+    </div>
   </div>
   <div class="page-footer">
     <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
@@ -820,15 +872,15 @@
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 4 — APPLE -->
+<!-- ═══════════════════════════════════════════════ APPLE -->
 <div class="page">
   <div class="page-header">
     <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
     <span class="page-header-url">eagleinfosolutions.com</span>
   </div>
-  <div class="page-body">
+  <div class="page-body dense">
     <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Apple Products &amp; Repairs</div></div>
-    <div class="section-title">Uganda's trusted Apple partner.</div>
+    <div class="section-title">Genuine Apple, certified repairs.</div>
     <div class="section-sub">ACMT-certified repairs and genuine Apple products — MacBook, iPhone, iPad, iMac, Mac mini, Mac Studio, AirPods, and accessories.</div>
 
     <div class="highlight">
@@ -837,7 +889,7 @@
 
     <div style="margin-top:20px">
       <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Current Apple Lineup</div>
-      <table>
+      <table class="compact">
         <thead>
           <tr>
             <th>Category</th>
@@ -851,7 +903,7 @@
           <tr><td>iMac</td><td>24" M4 (2024)</td><td>4.5K Retina, 10-core GPU, ultra-thin design</td></tr>
           <tr><td>Mac mini</td><td>M4 / M4 Pro (2024)</td><td>Most compact Mac, Thunderbolt 5</td></tr>
           <tr><td>Mac Studio</td><td>M4 Max / M3 Ultra</td><td>Pro workstation, up to 192GB memory</td></tr>
-          <tr><td>iPhone</td><td>iPhone 16 / 16 Plus / 16 Pro / 16 Pro Max</td><td>A18 chip, Camera Control, Apple Intelligence</td></tr>
+          <tr><td>iPhone</td><td>iPhone 18 Pro (6.3") / 18 Pro Max (6.9") · iPhone 17 / 17 Air / 17 Pro / 17 Pro Max</td><td>A20 Pro on the iPhone 18 Pro range; A19 and A19 Pro on iPhone 17</td></tr>
           <tr><td>iPad Pro</td><td>11" &amp; 13" M4 (2024)</td><td>Ultra Retina XDR OLED, thinnest Apple product ever</td></tr>
           <tr><td>iPad Air</td><td>11" &amp; 13" M3 (2025)</td><td>Landscape front camera, M3 chip performance</td></tr>
           <tr><td>iPad mini</td><td>iPad mini 7 — A17 Pro</td><td>Compact powerhouse, Apple Intelligence</td></tr>
@@ -885,35 +937,171 @@
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 5 — INSTITUTIONAL -->
+<!-- ═══════════════════════════════════════════════ REPAIRS -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body dense">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Repairs</div></div>
+    <div class="section-title">No fix, no fee.</div>
+    <div class="section-sub">Apple and Windows repairs at our Nalubega Complex workshop. Diagnosis is free, and you get a written quote before any work starts. If we can't repair it, you pay nothing.</div>
+
+    <div class="label-gold">How a repair works</div>
+    <div class="steps" style="margin-bottom:18px">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Book or walk in</div><div class="step-body">Book online at care.eagleinfosolutions.com, message us on WhatsApp, or bring the device to Shop L28.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Free diagnosis</div><div class="step-body">A technician finds the fault. Pickup is available anywhere in Kampala.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Written quote</div><div class="step-body">You get the price on WhatsApp and decide. Nothing is done without your yes.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Repair and collect</div><div class="step-body">Most screen repairs take 24 to 48 hours. Logic boards take 5 to 7 business days, depending on parts.</div></div>
+    </div>
+
+    <div class="label-gold">Price guide (UGX, starting prices)</div>
+    <div class="grid-2" style="margin-bottom:16px">
+      <table class="compact price">
+        <thead><tr><th>Apple</th><th>From</th></tr></thead>
+        <tbody>
+          <tr><td>MacBook screen replacement</td><td>320,000</td></tr>
+          <tr><td>MacBook battery replacement</td><td>150,000</td></tr>
+          <tr><td>MacBook keyboard replacement</td><td>200,000</td></tr>
+          <tr><td>iPhone screen replacement</td><td>80,000</td></tr>
+          <tr><td>iPhone battery replacement</td><td>50,000</td></tr>
+          <tr><td>iPad screen replacement</td><td>200,000</td></tr>
+          <tr><td>Water damage repairs</td><td>120,000</td></tr>
+        </tbody>
+      </table>
+      <table class="compact price">
+        <thead><tr><th>Windows PC</th><th>From</th></tr></thead>
+        <tbody>
+          <tr><td>Laptop screen replacement</td><td>200,000</td></tr>
+          <tr><td>Battery replacement</td><td>100,000</td></tr>
+          <tr><td>Keyboard replacement</td><td>70,000</td></tr>
+          <tr><td>RAM / SSD upgrade (labour)</td><td>50,000</td></tr>
+          <tr><td>OS installation &amp; setup</td><td>35,000</td></tr>
+          <tr><td>Virus removal &amp; cleanup</td><td>25,000</td></tr>
+          <tr><td>Water damage repairs</td><td>120,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--ink-3)">Starting prices for common jobs. The final price depends on the model and parts, and is confirmed in your written quote after the free diagnosis.</p>
+
+    <div class="divider"></div>
+    <div class="label-gold">What we repair</div>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">Apple</div><div class="card-body">MacBook, iMac, iPhone and iPad: screens, batteries, keyboards, charging faults and board-level repair.</div></div>
+      <div class="card"><div class="card-title">Windows</div><div class="card-body">Dell, HP, Lenovo and other laptops, desktops and All-in-Ones: screens, batteries, keyboards and upgrades.</div></div>
+      <div class="card"><div class="card-title">Liquid &amp; power damage</div><div class="card-body">Liquid-damaged and burnt boards cleaned, diagnosed and repaired at component level.</div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PRODUCTS IN STOCK -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body dense">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Products</div></div>
+    <div class="section-title">On our shelves.</div>
+    <div class="section-sub">Brand-new and refurbished computers at our Nalubega Complex shop, plus the business ranges we supply to offices and institutions.</div>
+
+    <div class="photo-grid cols-2" style="margin-bottom:20px">
+      <figure class="photo"><img src="/products-new.jpg" alt="Sealed, brand-new Mac mini, MacBook Air and MacBook Pro boxes in front of the Eagle Info Solutions logo"/><figcaption>Brand new, sealed: Mac mini, MacBook Air and MacBook Pro</figcaption></figure>
+      <figure class="photo"><img src="/products-windows.jpg" alt="A row of sealed, brand-new HP All-in-One PC boxes at Eagle Info Solutions"/><figcaption>Brand new, sealed: HP All-in-One PCs</figcaption></figure>
+      <figure class="photo"><img src="/products-refurb-macbooks.jpg" alt="Refurbished MacBooks on display on the shelves at Eagle Info Solutions"/><figcaption>Refurbished MacBooks, checked on our bench</figcaption></figure>
+      <figure class="photo"><img src="/products-display.jpg" alt="A row of refurbished iMacs on the table at Eagle Info Solutions"/><figcaption>Refurbished iMacs on display</figcaption></figure>
+    </div>
+
+    <div class="label-gold">Windows business ranges</div>
+    <table class="compact" style="margin-bottom:16px">
+      <thead><tr><th>Brand</th><th>Laptops</th><th>Desktops &amp; workstations</th></tr></thead>
+      <tbody>
+        <tr><td>Dell</td><td>Dell Pro 14 Plus, Dell Pro 15 Essential, Latitude, XPS, Vostro</td><td>Dell Pro Tower, Precision workstations, Dell monitors</td></tr>
+        <tr><td>HP</td><td>EliteBook, ProBook, ZBook, Envy, Victus</td><td>EliteDesk, ProDesk, All-in-One PCs, printers</td></tr>
+        <tr><td>Lenovo</td><td>ThinkPad E14 Gen 8, ThinkPad E16 Gen 4, ThinkPad X1, T and P series, IdeaPad, Legion</td><td>ThinkCentre neo 30t, 50t and 50a All-in-One</td></tr>
+      </tbody>
+    </table>
+
+    <div class="label-gold">Accessories</div>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">Laptop chargers</div><div class="card-body">Apple USB-C 30W to 140W; MagSafe 3 140W; MagSafe 2 60W and 85W; MagSafe 1 85W. Dell and HP 65W and 90W. Lenovo 65W and 90W.</div></div>
+      <div class="card"><div class="card-title">Cables &amp; Mac accessories</div><div class="card-body">USB-C, Lightning and MagSafe 3 cables. Magic Mouse, Magic Keyboard, MacBook cases, keyboard covers and laptop stands.</div></div>
+      <div class="card"><div class="card-title">Storage &amp; bags</div><div class="card-body">External hard drives and SSDs, 1TB to 4TB (Transcend, Toshiba, LaCie, Seagate). Laptop sleeves, leather executive bags and backpacks.</div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ SHOP & WORK -->
 <div class="page">
   <div class="page-header">
     <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
     <span class="page-header-url">eagleinfosolutions.com</span>
   </div>
   <div class="page-body">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Inside Eagle</div></div>
+    <div class="section-title">Our shop and our work.</div>
+    <div class="section-sub">Shop L28, 1st Floor, Nalubega Complex, opposite Watoto Church on Bombo Road. Walk in for sales, repairs and free diagnosis.</div>
+
+    <div class="photo-grid cols-2" style="margin-bottom:12px">
+      <figure class="photo tall"><img src="/about-shop.jpg" alt="Inside the Eagle Info Solutions shop: MacBooks on the shelves, iMacs on the table and the logo wall"/><figcaption>Inside the shop: MacBooks on the shelves, iMacs on the table</figcaption></figure>
+      <figure class="photo tall"><img src="/hero-repair.jpg" alt="An Eagle Info Solutions technician working on an opened MacBook at the shop counter" style="object-position:center 70%"/><figcaption>A technician at work on an opened MacBook</figcaption></figure>
+    </div>
+    <div class="photo-grid cols-2" style="margin-bottom:20px">
+      <figure class="photo"><img src="/contact-shop.jpg" alt="Our shop counter under the gold Eagle Info Solutions logo"/><figcaption>Our counter under the Eagle logo</figcaption></figure>
+      <figure class="photo"><img src="/inst-expo.jpg" alt="An Eagle Info Solutions team member showing a MacBook to a visitor at our exhibition stand"/><figcaption>Showing a MacBook at our exhibition stand</figcaption></figure>
+    </div>
+
+    <div class="label-gold">Board-level repair, from our bench</div>
+    <div class="photo-grid cols-3">
+      <figure class="photo"><img src="/repair-liquid.jpg" alt="Liquid damage and corrosion spread across the logic board inside a MacBook"/><figcaption>Liquid damage inside a MacBook</figcaption></figure>
+      <figure class="photo"><img src="/repair-corrosion.jpg" alt="White and blue corrosion around a chip on a MacBook logic board"/><figcaption>Corrosion around a logic-board chip</figcaption></figure>
+      <figure class="photo"><img src="/repair-burnt.jpg" alt="A burnt component on the power circuit of a Windows laptop motherboard"/><figcaption>Burnt power component, Windows laptop</figcaption></figure>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ INSTITUTIONAL -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body dense">
     <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Institutional Supply</div></div>
     <div class="section-title">Your procurement partner.</div>
     <div class="section-sub">End-to-end supply, documentation, and after-sales support for organisations, government entities, NGOs, and institutional buyers.</div>
 
     <div class="grid-2" style="margin-bottom:20px">
       <div class="card" style="padding:22px">
-        <div style="font-size:22px;margin-bottom:10px">📄</div>
+        <div class="emoji" style="font-size:22px;margin-bottom:10px">📄</div>
         <div class="card-title" style="font-size:13px;margin-bottom:6px">Quotation Support</div>
         <div class="card-body">We prepare accurate quotations with full product specifications and correct commercial structure for organisational procurement — RFQ, RFP, and ITB responses.</div>
       </div>
       <div class="card" style="padding:22px">
-        <div style="font-size:22px;margin-bottom:10px">✅</div>
+        <div class="emoji" style="font-size:22px;margin-bottom:10px">✅</div>
         <div class="card-title" style="font-size:13px;margin-bottom:6px">Tender Readiness</div>
         <div class="card-body">We handle EOI and tender responses along with company profiles, compliance policies, certifications, and all required procurement documentation for any institutional buyer.</div>
       </div>
       <div class="card" style="padding:22px">
-        <div style="font-size:22px;margin-bottom:10px">🚚</div>
+        <div class="emoji" style="font-size:22px;margin-bottom:10px">🚚</div>
         <div class="card-title" style="font-size:13px;margin-bottom:6px">Delivery &amp; Installation</div>
         <div class="card-body">We supply, deploy, and configure devices at your location anywhere across Uganda — with full technical setup, staff orientation, and handover documentation included.</div>
       </div>
       <div class="card" style="padding:22px">
-        <div style="font-size:22px;margin-bottom:10px">🛠</div>
+        <div class="emoji" style="font-size:22px;margin-bottom:10px">🛠</div>
         <div class="card-title" style="font-size:13px;margin-bottom:6px">After-Sales Support</div>
         <div class="card-body">We stay accountable after delivery — warranty management, scheduled maintenance, and responsive technical follow-up ensure your investment keeps performing.</div>
       </div>
@@ -949,43 +1137,100 @@
   </div>
   <div class="page-footer">
     <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
-    <span>Page 5</span>
+    <span>Page 8</span>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 6 — PARTNERS -->
+<!-- ═══════════════════════════════════════════════ REGISTRATION & COMPLIANCE -->
 <div class="page">
   <div class="page-header">
     <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
     <span class="page-header-url">eagleinfosolutions.com</span>
   </div>
-  <div class="page-body">
-    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Brand Partnerships</div></div>
-    <div class="section-title">Backed by the world's best.</div>
-    <div class="section-sub">Authorised reseller and service partnerships with leading global technology manufacturers.</div>
+  <div class="page-body dense">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Registration &amp; Compliance</div></div>
+    <div class="section-title">Registered and licensed.</div>
+    <div class="section-sub">Our statutory registrations, licences and certifications for procurement and tender evaluation. Copies of every certificate are available on request.</div>
 
-    <table>
+    <table class="reg-table compact" style="margin-bottom:16px">
+      <thead><tr><th>Registration</th><th>Number</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Company registration (URSB)</td><td>80020001087955</td><td>Eagle Infosolutions SMC Limited, registered with the Uganda Registration Services Bureau</td></tr>
+        <tr><td>KCCA trade licence</td><td>TLC 20261827214</td><td>COIN 0000376409 · Retailers, Central Division, Nakasero III · valid to 8 June 2027</td></tr>
+        <tr><td>PPDA Register of Providers</td><td>PRV/SUPLS/SRVCS/26111802/NOV/26</td><td>Supplies and services · valid 18 November 2026 to 18 November 2027</td></tr>
+        <tr><td>URA Tax Identification Number</td><td class="pending">Available on request</td><td>Uganda Revenue Authority</td></tr>
+        <tr><td>VAT registration</td><td class="pending">Available on request</td><td>Uganda Revenue Authority</td></tr>
+        <tr><td>NSSF employer registration</td><td class="pending">Available on request</td><td>National Social Security Fund</td></tr>
+        <tr><td>NITA-U registration</td><td class="pending">Available on request</td><td>National Information Technology Authority, Uganda</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="card">
+        <div class="card-title">PPDA supply categories</div>
+        <div class="card-body">Computer equipment and accessories; computers, software and consumables; consumer electronics and communication equipment; mobile phones and tablets; ICT hardware and software solutions.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">PPDA service categories</div>
+        <div class="card-body">Computer and IT service delivery; information services; ICT training and capacity building; installation of solar power systems; maintenance and repair of office equipment; SLAs for preventive maintenance of IT equipment and its power; website maintenance.</div>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-bottom:20px">
+      <p><strong>Apple Certified Macintosh Technician (ACMT).</strong> Our Director, George Bwambale, has held Apple's ACMT certification since 23 June 2014, covering troubleshooting and repair of Mac computers.</p>
+    </div>
+
+    <div class="label-gold">Documents available on request</div>
+    <ul class="doc-list">
+      <li>Certificate of incorporation (URSB)</li>
+      <li>KCCA trade licence certificate</li>
+      <li>PPDA certificate of registration</li>
+      <li>URA TIN certificate</li>
+      <li>VAT registration certificate</li>
+      <li>NSSF registration certificate</li>
+      <li>NITA-U certificate</li>
+      <li>Apple ACMT certificate</li>
+    </ul>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PARTNERS -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body dense">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Brands We Supply</div></div>
+    <div class="section-title">Backed by the world's best.</div>
+    <div class="section-sub">Genuine products and licences from leading global manufacturers. We are authorised for Dell, HP and Lenovo through their distributors.</div>
+
+    <table class="compact">
       <thead>
         <tr>
           <th>#</th>
           <th>Brand</th>
-          <th>Partnership</th>
+          <th>How we supply</th>
           <th>Products</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>01</td><td>Apple</td><td>ACMT-Certified Reseller &amp; Service</td><td>MacBook, iPhone, iPad, iMac, Mac mini, AirPods, Accessories</td></tr>
-        <tr><td>02</td><td>Microsoft</td><td>Genuine Software Partner</td><td>Microsoft 365, Windows OS, Volume Licensing</td></tr>
-        <tr><td>03</td><td>Dell</td><td>Partner-Direct Registered</td><td>Laptops, Desktops, Servers, Storage &amp; Accessories</td></tr>
-        <tr><td>04</td><td>HP</td><td>Official Business Partner</td><td>Computing, Servers, Printers, Imaging &amp; Peripherals</td></tr>
-        <tr><td>05</td><td>Lenovo</td><td>Authorised Reseller</td><td>ThinkPad, IdeaPad, Legion, Workstations &amp; Servers</td></tr>
-        <tr><td>06</td><td>APC (Schneider)</td><td>Select Partner</td><td>UPS, Power Protection, Racks &amp; Physical Infrastructure</td></tr>
-        <tr><td>07</td><td>Adobe</td><td>Authorised Reseller</td><td>Creative Cloud, Acrobat, Adobe Stock &amp; Enterprise Licences</td></tr>
-        <tr><td>08</td><td>Kaspersky</td><td>Security Partner</td><td>Antivirus, Endpoint Security, Threat Intelligence</td></tr>
-        <tr><td>09</td><td>AutoCAD (Autodesk)</td><td>Authorised Reseller</td><td>AutoCAD LT, AutoCAD, Revit &amp; Construction Cloud</td></tr>
-        <tr><td>10</td><td>ArchiCAD (Graphisoft)</td><td>Authorised Reseller</td><td>Archicad, BIMx, BIMcloud &amp; DDScad BIM Solutions</td></tr>
-        <tr><td>11</td><td>Cisco</td><td>Networking Partner</td><td>Routers, Switches, Wireless &amp; Network Infrastructure</td></tr>
-        <tr><td>12</td><td>Sophos</td><td>Security Partner</td><td>Next-Gen Firewalls, Endpoint Protection &amp; MTR</td></tr>
+        <tr><td>01</td><td>Apple</td><td>Genuine products; ACMT-certified repairs</td><td>MacBook, iPhone, iPad, iMac, Mac mini, AirPods, Accessories</td></tr>
+        <tr><td>02</td><td>Microsoft</td><td>Genuine licences</td><td>Microsoft 365, Windows OS, Volume Licensing</td></tr>
+        <tr><td>03</td><td>Dell</td><td>Authorised through distributor</td><td>Laptops, Desktops, Servers, Storage &amp; Accessories</td></tr>
+        <tr><td>04</td><td>HP</td><td>Authorised through distributor</td><td>Computing, Servers, Printers, Imaging &amp; Peripherals</td></tr>
+        <tr><td>05</td><td>Lenovo</td><td>Authorised through distributor</td><td>ThinkPad, IdeaPad, Legion, Workstations &amp; Servers</td></tr>
+        <tr><td>06</td><td>APC (Schneider)</td><td>Genuine products</td><td>UPS, Power Protection, Racks &amp; Physical Infrastructure</td></tr>
+        <tr><td>07</td><td>Adobe</td><td>Genuine licences</td><td>Creative Cloud, Acrobat, Adobe Stock &amp; Enterprise Licences</td></tr>
+        <tr><td>08</td><td>Kaspersky</td><td>Genuine licences</td><td>Antivirus, Endpoint Security, Threat Intelligence</td></tr>
+        <tr><td>09</td><td>AutoCAD (Autodesk)</td><td>Genuine licences</td><td>AutoCAD LT, AutoCAD, Revit &amp; Construction Cloud</td></tr>
+        <tr><td>10</td><td>ArchiCAD (Graphisoft)</td><td>Genuine licences</td><td>Archicad, BIMx, BIMcloud &amp; DDScad BIM Solutions</td></tr>
+        <tr><td>11</td><td>Cisco</td><td>Genuine products</td><td>Routers, Switches, Wireless &amp; Network Infrastructure</td></tr>
+        <tr><td>12</td><td>Sophos</td><td>Genuine products and licences</td><td>Next-Gen Firewalls, Endpoint Protection &amp; MTR</td></tr>
       </tbody>
     </table>
 
@@ -1009,11 +1254,64 @@
   </div>
   <div class="page-footer">
     <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
-    <span>Page 6</span>
+    <span>Page 10</span>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 7 — TEAM -->
+<!-- ═══════════════════════════════════════════════ WORKING WITH US -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
+    <span class="page-header-url">eagleinfosolutions.com</span>
+  </div>
+  <div class="page-body dense">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Working With Us</div></div>
+    <div class="section-title">Clear terms, from quote to after-sales.</div>
+    <div class="section-sub">How we quote, deliver, get paid and stand behind what we sell.</div>
+
+    <div class="grid-2" style="margin-bottom:18px">
+      <div class="card">
+        <dl class="terms">
+          <dt>Quotations</dt><dd>Free and with no obligation. Quotations are valid for 30 days.</dd>
+          <dt>Payment</dt><dd>Bank transfer, mobile money (MTN and Airtel) and cash. Credit terms for institutions, subject to approval.</dd>
+          <dt>Delivery</dt><dd>Across Uganda. On-site installation and setup for institutional clients in any location.</dd>
+          <dt>Procurement</dt><dd>Experience with NGO and government tenders, including compliant documentation and delivery to multiple locations.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <dl class="terms">
+          <dt>New devices</dt><dd>Apple, HP, Dell and Lenovo devices carry the manufacturer's warranty, usually one year and often three on business lines. We help you register it and handle claims.</dd>
+          <dt>Refurbished devices</dt><dd>Our 6-month warranty on hardware faults.</dd>
+          <dt>Chargers</dt><dd>The original charger supplied with a device is covered for 3 months against faults. Damage from power surges, lightning, unstable mains or non-original chargers is not covered.</dd>
+          <dt>Repairs</dt><dd>Free diagnosis, a written quote before work starts, and no fee if we can't fix it.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="label-gold">What customers say on Google</div>
+    <div class="grid-3" style="margin-bottom:14px">
+      <div class="card" style="text-align:center"><div style="font-family:'DM Serif Display',Georgia,serif;font-size:34px;color:var(--gold);line-height:1">4.9★</div><div style="font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-top:6px">Google rating</div></div>
+      <div class="quote"><div class="quote-text">“Great customer care!”</div><div class="quote-by">Vanessa N. · Google review</div></div>
+      <div class="quote"><div class="quote-text">“Welcoming and the services are good.”</div><div class="quote-by">Kavin Davis · Google review</div></div>
+    </div>
+    <p style="font-size:11px;color:var(--ink-3)">Read every review on our Google profile: <a href="https://g.page/r/CWWQ5YM1JfUsEAE" style="color:var(--gold);text-decoration:none">g.page/r/CWWQ5YM1JfUsEAE</a></p>
+
+    <div class="divider"></div>
+    <div class="label-gold">Ways to reach us</div>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">Walk in</div><div class="card-body">Shop L28, 1st Floor, Nalubega Complex, opposite Watoto Church, Bombo Road. Mon to Sat, 08:00 to 17:00.</div></div>
+      <div class="card"><div class="card-title">Call or WhatsApp</div><div class="card-body">+256 772 006 344<br>+256 754 006 344</div></div>
+      <div class="card"><div class="card-title">Online</div><div class="card-body">info@eagleinfosolutions.com<br>eagleinfosolutions.com<br>care.eagleinfosolutions.com for repairs</div></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
+    <span>Page 11</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ TEAM -->
 <div class="page">
   <div class="page-header">
     <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
@@ -1096,57 +1394,61 @@
   </div>
   <div class="page-footer">
     <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
-    <span>Page 7</span>
+    <span>Page 12</span>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 8 — PROJECTS -->
+<!-- ═══════════════════════════════════════════════ PROJECTS -->
 <div class="page">
   <div class="page-header">
     <span class="page-header-brand">Eagle Info Solutions SMC Limited</span>
     <span class="page-header-url">eagleinfosolutions.com</span>
   </div>
-  <div class="page-body">
-    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Innovation</div></div>
-    <div class="section-title">Projects under development.</div>
-    <div class="section-sub">Building a connected digital infrastructure ecosystem for modern businesses.</div>
+  <div class="page-body dense">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><div class="section-eyebrow-text">Digital Platforms</div></div>
+    <div class="section-title">Software we build and run.</div>
+    <div class="section-sub">Beyond hardware and repairs, we build software for Ugandan businesses. These platforms are live today.</div>
 
-    <p>Eagle Info Solutions is expanding beyond traditional ICT support into the development of additional digital infrastructure capabilities designed for modern businesses. These initiatives focus on secure, scalable technology platforms that strengthen communication, identity management, and business operations.</p>
-    <p><strong>Note:</strong> This roadmap is shared at a high level for external audiences. Detailed technical architecture, implementation timelines, and internal operational plans are shared only with qualified partners and clients under appropriate confidentiality.</p>
+    <div class="grid-2" style="margin-bottom:18px">
+      <div class="card-dark" style="padding:18px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Duukar</div>
+        <div class="card-body">All-in-one business management for shops and service centres: point of sale, inventory, repair jobs, invoicing, finance and WhatsApp updates, with a portal where customers track their repairs.</div>
+        <a class="platform-link" href="https://app.eagleinfosolutions.com">app.eagleinfosolutions.com</a>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Repair Portal</div>
+        <div class="card-body">Our own customer site, built on Duukar: book a repair online, get a written quote on WhatsApp before any work starts, and request pickup anywhere in Kampala.</div>
+        <a class="platform-link" href="https://care.eagleinfosolutions.com">care.eagleinfosolutions.com</a>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Eagle Stays</div>
+        <div class="card-body">A verified accommodation booking platform digitising hospitality in the Rwenzori region.</div>
+        <a class="platform-link" href="https://eaglestays.ug">eaglestays.ug</a>
+      </div>
+      <div class="card-dark" style="padding:18px">
+        <div class="card-title" style="font-size:13px;margin-bottom:6px">Flowly</div>
+        <div class="card-body">Business automation, workflow management and productivity tools for growing teams.</div>
+        <a class="platform-link" href="https://flowly.ug">flowly.ug</a>
+      </div>
+    </div>
 
     <div class="divider"></div>
-
-    <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Core Platforms</div>
-    <div class="grid-2" style="margin-bottom:20px">
-      <div class="card" style="padding:22px">
-        <div class="card-title" style="font-size:13px;margin-bottom:6px">Identity &amp; Access Management</div>
-        <div class="card-body">A security-focused foundation for user access: secure login, verification, and access controls to protect users and sensitive workflows.</div>
-      </div>
-      <div class="card-dark" style="padding:22px">
-        <div class="card-title" style="font-size:13px;margin-bottom:6px">Notifications &amp; Messaging</div>
-        <div class="card-body">Unified notifications for user communication such as in-app alerts, email updates, and SMS messaging across supported platforms.</div>
-      </div>
-      <div class="card-dark" style="padding:22px">
-        <div class="card-title" style="font-size:13px;margin-bottom:6px">Domain &amp; DNS Management</div>
-        <div class="card-body">Improved domain record management and service verification workflows to support reliable internet-facing infrastructure.</div>
-      </div>
-      <div class="card" style="padding:22px">
-        <div class="card-title" style="font-size:13px;margin-bottom:6px">Business Email Platform</div>
-        <div class="card-body">Secure organisational email services designed for reliability, administration, and compliance needs of business users.</div>
-      </div>
+    <div class="label-gold">In development</div>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Identity &amp; Access Management</div><div class="value-body">Secure login, verification and access controls for users and sensitive workflows.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Notifications &amp; Messaging</div><div class="value-body">In-app alerts, email updates and SMS across supported platforms.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Domain &amp; DNS Management</div><div class="value-body">Domain record management and service verification for internet-facing infrastructure.</div></div></div>
+      <div class="value-item"><div class="value-dot"></div><div><div class="value-title">Business Email Platform</div><div class="value-body">Secure organisational email built for reliability, administration and compliance.</div></div></div>
     </div>
-
-    <div class="info-box">
-      <p><strong>Why it matters:</strong> This work strengthens Eagle Info Solutions’ ability to deliver integrated, secure, and reliable solutions, with long-term support for SMEs and institutions. For deeper technical scope and implementation details, please contact us directly.</p>
-    </div>
+    <div class="info-box"><p>Detailed technical architecture and timelines are shared with qualified partners and clients under confidentiality. Contact us for deeper scope.</p></div>
   </div>
   <div class="page-footer">
     <span>Eagle Info Solutions SMC Limited · Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda</span>
-    <span>Page 8</span>
+    <span>Page 13</span>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════ PAGE 9 — CONTACT -->
+<!-- ═══════════════════════════════════════════════ CONTACT -->
 <div class="page">
   <div class="contact-cover">
     <div class="contact-grid"></div>
@@ -1167,7 +1469,7 @@
       <div class="grid-2" style="gap:32px;max-width:480px">
         <div class="contact-block">
           <div class="contact-label">Address</div>
-    <div class="contact-val">Shop L28, 1st Floor, Nalubega Complex<br>Kampala, Uganda<br>Opp Watoto Church, Bombo Road</div>
+    <div class="contact-val">Shop L28, 1st Floor, Nalubega Complex<br>Opp Watoto Church, Bombo Road<br>P.O. Box 109347, Kampala, Uganda</div>
         </div>
         <div class="contact-block">
           <div class="contact-label">Phone / WhatsApp</div>
@@ -1199,7 +1501,7 @@
       </div>
       <div style="text-align:right">
         <div class="cover-footer-label">Profile</div>
-        <div class="cover-footer-val">© 2025 · All rights reserved</div>
+        <div class="cover-footer-val">© 2026 · All rights reserved</div>
       </div>
     </div>
     <div class="cover-year" style="font-size:80px;opacity:0.03">EIS</div>
