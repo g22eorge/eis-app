@@ -743,6 +743,7 @@ export default function Home() {
         "/address": "Address",
         "/repairs": "repairs",
         "/repair": "repairs",
+        "/accessories": "accessories",
       };
 
       const targetId = map[path];
@@ -1061,13 +1062,21 @@ export default function Home() {
         .photo-row{display:grid;gap:16px}
         .photo-row-3{grid-template-columns:repeat(3,1fr)}
         .photo-row img{aspect-ratio:4/3}
-        .depts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+        .depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
         .dept{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:2px solid #C9A227}
         .dept-title{font-size:15px;font-weight:700;color:var(--ink)}
         .dept-sub{font-size:13px;color:var(--ink-3);margin:2px 0 0}
         .dept-photos{display:grid;gap:12px}
         .dept-photos img{aspect-ratio:4/3}
         .dept-link{font-size:13px;font-weight:600;color:#8a6d12;text-decoration:none}
+        .dept-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+        .acc-block{margin-top:40px;padding:28px;border:1px solid var(--rule);border-radius:20px;background:var(--surface);border-top:2px solid #C9A227;scroll-margin-top:90px}
+        .acc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+        .acc-title{font-size:18px;font-weight:700;color:var(--ink);margin:0}
+        .acc-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+        .dept-list-head{margin-top:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+        .dept-list li{font-size:13px;line-height:1.45;color:var(--ink-2,var(--ink));padding-left:16px;position:relative}
+        .dept-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#C9A227}
         .dept-link:hover{text-decoration:underline}
         .bench{margin:8px 0 48px}
         .bench-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:16px;flex-wrap:wrap}
@@ -1430,7 +1439,8 @@ export default function Home() {
           .products-visual{grid-template-columns:1fr 1fr}
           .about-grid,.inst-grid,.contact-grid{grid-template-columns:1fr;gap:52px}
           .products-intro{grid-template-columns:1fr;gap:32px}
-          .depts{grid-template-columns:1fr 1fr;gap:24px}
+          .depts{gap:16px}
+          .acc-grid{grid-template-columns:1fr 1fr}
 
           .supply-grid{grid-template-columns:1fr 1fr}
           .team-grid{grid-template-columns:1fr 1fr}
@@ -1455,6 +1465,8 @@ export default function Home() {
           .photo-row-3 figure:first-child{grid-column:1/-1}
           .photo-row figcaption,.dept-photos figcaption{font-size:11px;padding:9px 10px}
           .depts{grid-template-columns:1fr;gap:28px}
+          .acc-grid{grid-template-columns:1fr}
+          .acc-block{padding:22px 18px}
           .dept-photos{grid-template-columns:1fr 1fr;gap:10px}
           .hero-photo img{object-position:center 55%}
           .hero-photo-wrap{padding:12px 6px}
@@ -1863,20 +1875,53 @@ export default function Home() {
                 </div>
                 <a className="dept-link" href="#repairs">See repairs and prices →</a>
               </div>
-              <div className="dept dept-acc">
-                <div className="dept-head">
-                  <div className="dept-title">Accessories</div>
-                  <p className="dept-sub">Sleeves, bags, phone cases and chargers.</p>
+            </div>
+            <div id="accessories" className="acc-block">
+              <div className="acc-head">
+                <div>
+                  <h3 className="acc-title">Accessories</h3>
+                  <p className="dept-sub">Chargers, bags, Mac accessories and storage, in stock at our Kampala shop.</p>
                 </div>
-                <div className="dept-photos">
-                  <figure className="sec-photo">
-                    <img src="/acc-bags.jpg" alt="Laptop sleeves and bags on the shelves at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
-                    <figcaption>Sleeves and bags</figcaption>
-                  </figure>
-                  <figure className="sec-photo">
-                    <img src="/acc-cases.jpg" alt="A wall of phone cases, chargers and power banks on the shelves at Eagle Info Solutions" width={800} height={600} loading="lazy" decoding="async"/>
-                    <figcaption>Phone cases and chargers</figcaption>
-                  </figure>
+                <a className="dept-link" href="https://api.whatsapp.com/send/?phone=256772006344&text=Hello%20Eagle%20Info%20Solutions%2C%20I%20am%20looking%20for%20an%20accessory." target="_blank" rel="noopener noreferrer">Ask for your model on WhatsApp →</a>
+              </div>
+              <div className="acc-grid">
+                <div className="acc-group">
+                  <h4 className="dept-list-head">Laptop chargers</h4>
+                  <ul className="dept-list">
+                    <li><b>Apple USB-C</b> 30W, 61W, 70W, 87W, 96W and 140W</li>
+                    <li><b>Apple MagSafe 3</b> chargers</li>
+                    <li><b>Apple MagSafe 2</b> 60W and 85W</li>
+                    <li><b>Apple MagSafe 1</b> 85W</li>
+                    <li><b>Dell and HP</b> big pin, blue pin and USB-C, 65W and 90W</li>
+                    <li><b>Lenovo</b> USB-C, USB-style square pin and small pin</li>
+                    <li><b>Dell</b> small pin</li>
+                    <li>Power cables</li>
+                  </ul>
+                </div>
+                <div className="acc-group">
+                  <h4 className="dept-list-head">Laptop bags</h4>
+                  <ul className="dept-list">
+                    <li>Laptop sleeves</li>
+                    <li>Leather executive laptop bags</li>
+                    <li>Laptop backpacks</li>
+                  </ul>
+                </div>
+                <div className="acc-group">
+                  <h4 className="dept-list-head">Mac accessories</h4>
+                  <ul className="dept-list">
+                    <li>Apple Magic Mouse</li>
+                    <li>Apple Magic Keyboard</li>
+                    <li>MacBook hardshell cases</li>
+                    <li>MacBook keyboard covers</li>
+                    <li>Laptop stands</li>
+                  </ul>
+                </div>
+                <div className="acc-group">
+                  <h4 className="dept-list-head">Storage</h4>
+                  <ul className="dept-list">
+                    <li>External hard drives and SSDs, 1TB to 4TB</li>
+                    <li><b>Transcend</b>, <b>Toshiba</b>, <b>LaCie</b> and <b>Seagate</b></li>
+                  </ul>
                 </div>
               </div>
             </div>
