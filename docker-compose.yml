@@ -15,8 +15,6 @@ services:
     image: ${IMAGE_PREFIX:-eis}-web:${IMAGE_TAG:-latest}
     build:
       context: .
-      args:
-        VITE_MRMS_API_BASE_URL: ${VITE_MRMS_API_BASE_URL:-https://care.eagleinfosolutions.com}
     restart: unless-stopped
     environment:
       SMTP_HOST: ${SMTP_HOST:-}

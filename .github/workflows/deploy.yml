@@ -14,8 +14,6 @@
 #   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
 #                 the contact form's mail account (Netlify → Site → Environment
 #                 variables has the current ones)
-# Repository variable (optional):
-#   VITE_MRMS_API_BASE_URL   default https://care.eagleinfosolutions.com
 #
 # One-time on the server, as root:
 #   mkdir -p /var/www/eis-web && chown <SERVER_USER> /var/www/eis-web
@@ -33,7 +31,6 @@ concurrency:
 
 env:
   DEPLOY_PATH: /var/www/eis-web
-  VITE_MRMS_API_BASE_URL: ${{ vars.VITE_MRMS_API_BASE_URL || 'https://care.eagleinfosolutions.com' }}
 
 jobs:
   check:
@@ -93,8 +90,6 @@ jobs:
         with:
           context: .
           push: true
-          build-args: |
-            VITE_MRMS_API_BASE_URL=${{ env.VITE_MRMS_API_BASE_URL }}
           # Pulled by commit on the server: what runs is exactly what was built.
           tags: |
             ${{ steps.names.outputs.image }}:${{ github.sha }}

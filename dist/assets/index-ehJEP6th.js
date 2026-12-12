@@ -161,7 +161,6 @@ Thank you.`,items:[{name:`Laptop screen replacement`,from:`200,000`},{name:`Batt
         .bg-w{background:var(--white)}
         .bg-off{background:var(--off)}
         .bg-surf{background:var(--surface)}
-        .bg-dark{background:var(--ink)}
         .sec-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
         .sec-rule{width:20px;height:1.5px;background:var(--gold);flex-shrink:0}
         .h2{font-size:clamp(30px,3.8vw,50px);font-weight:400;letter-spacing:-0.01em;color:var(--ink);line-height:1.12;margin-bottom:18px;font-family:'DM Serif Display',Georgia,serif}
@@ -203,7 +202,6 @@ Thank you.`,items:[{name:`Laptop screen replacement`,from:`200,000`},{name:`Batt
         .dept-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         .dept-photos img{aspect-ratio:4/3}
         .dept-link{font-size:13px;font-weight:600;color:#8a6d12;text-decoration:none}
-        .dept-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
         .acc-block{margin-top:40px;padding:28px;border:1px solid var(--rule);border-radius:20px;background:var(--surface);border-top:2px solid #C9A227;scroll-margin-top:90px}
         .acc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
         .acc-title{font-family:'DM Serif Display',Georgia,serif;font-size:30px;font-weight:400;line-height:1.15;color:var(--ink);margin:0 0 6px}
@@ -230,9 +228,6 @@ Thank you.`,items:[{name:`Laptop screen replacement`,from:`200,000`},{name:`Batt
         .acc-list li{font-size:14px;line-height:1.4;color:var(--ink-2,var(--ink));padding:7px 0 7px 16px;position:relative;border-top:1px solid var(--rule)}
         .acc-list li:first-child{border-top:0}
         .acc-list li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:#C9A227}
-        .dept-list-head{margin-top:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
-        .dept-list li{font-size:13px;line-height:1.45;color:var(--ink-2,var(--ink));padding-left:16px;position:relative}
-        .dept-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#C9A227}
         .dept-link:hover{text-decoration:underline}
         .bench{margin:8px 0 48px}
         .bench-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:16px;flex-wrap:wrap}
@@ -557,7 +552,6 @@ Thank you.`,items:[{name:`Laptop screen replacement`,from:`200,000`},{name:`Batt
         @media(max-width:480px){.cat-enq-long{display:none}}
         .pv-view-btn{margin-top:12px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;color:var(--gold);background:transparent;border:1px solid rgba(201,162,39,0.35);border-radius:7px;padding:6px 12px;cursor:pointer;transition:color 0.2s,background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.2s,opacity 0.2s;position:relative;z-index:2;flex-shrink:0}
         .pv-view-btn:hover{background:rgba(201,162,39,0.1);border-color:var(--gold)}
-        .pv-btn-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;position:relative;z-index:2}
         @media(max-width:768px){
           .cat-header{padding:20px 20px 16px}
           .cat-tabs{padding:12px 20px 0}
@@ -693,7 +687,6 @@ Thank you.`,items:[{name:`Laptop screen replacement`,from:`200,000`},{name:`Batt
           .pv-popular{margin:-20px 0 36px;padding:18px 16px}.pv-popular-list{grid-template-columns:1fr 1fr;gap:4px 14px}.pv-popular-list button{font-size:13px}
           .pv-card > .pv-view-btn{margin-top:0}
           .pv-view-btn{font-size:9px;padding:5px 8px;margin-top:8px;width:100%;box-sizing:border-box;letter-spacing:0.04em}
-          .pv-btn-row{gap:4px;margin-top:8px}.pv-btn-row .pv-view-btn{flex:1;width:auto}
           .partners-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:1fr 1fr}
           .mid-grid{grid-template-columns:1fr}
           .ind-chips{grid-template-columns:1fr}

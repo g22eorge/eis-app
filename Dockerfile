@@ -1,7 +1,7 @@
 # eagleinfosolutions.com on the VPS. Built on GitHub's runners by
 # .github/workflows/deploy.yml; the server only pulls the image.
 #
-#   docker build --build-arg VITE_MRMS_API_BASE_URL=https://care.eagleinfosolutions.com -t eis-web .
+#   docker build -t eis-web .
 #   docker run --rm -p 3020:3000 -e SMTP_HOST=... -e SMTP_USER=... -e SMTP_PASS=... eis-web
 
 # ── build: the same `tsc -b && vite build` Netlify runs ──────────────────────
@@ -10,11 +10,6 @@ WORKDIR /src
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
-# Vite inlines VITE_* at build time: the repair form posts to MRMS at this URL.
-ARG VITE_MRMS_API_BASE_URL
-ENV VITE_MRMS_API_BASE_URL=${VITE_MRMS_API_BASE_URL}
-RUN test -n "$VITE_MRMS_API_BASE_URL" \
-      || { echo "VITE_MRMS_API_BASE_URL is required (the repair form's MRMS API)"; exit 1; }
 RUN bun run build
 
 # ── runtime deps only ────────────────────────────────────────────────────────
