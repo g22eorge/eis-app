@@ -399,8 +399,8 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"Vostro 5640/5650",       year:"2024",    chip:"Intel Core Ultra", img:"/catalog/dell-vostro-5640-5650-2024-intel-core-ultra.jpg",             specs:"16\" · Up to 32GB · AI-Ready · FHD+ IPS · Wi-Fi 6E · Slim" },
       ]},
       { title:"Alienware & Gaming", items:[
-        { model:"Alienware m16 R1",       year:"2023",    chip:"Intel 13th Gen / AMD Ryzen",   specs:"16\" QHD+ 240Hz · Up to 32GB · NVIDIA RTX 4070 · Cherry MX KB" },
-        { model:"Alienware m16 R2",       year:"2024",    chip:"Intel Core Ultra",             specs:"16\" QHD+ 240Hz · Up to 64GB · RTX 4080 · Thunderbolt 4 · Cryo-Tech", badge:"New" },
+        { model:"Alienware m16 R1",       year:"2023",    chip:"Intel 13th Gen / AMD Ryzen", img:"/catalog/dell-alienware-m16-r1-2023.jpg",   specs:"16\" QHD+ 240Hz · Up to 32GB · NVIDIA RTX 4070 · Cherry MX KB" },
+        { model:"Alienware m16 R2",       year:"2024",    chip:"Intel Core Ultra", img:"/catalog/dell-alienware-m16-r2-2024.jpg",             specs:"16\" QHD+ 240Hz · Up to 64GB · RTX 4080 · Thunderbolt 4 · Cryo-Tech", badge:"New" },
         { model:"Alienware x14 R2",       year:"2023",    chip:"Intel 13th Gen", img:"/catalog/dell-alienware-x14-r2-2023-intel-13th-gen.jpg",               specs:"14\" FHD 165Hz · Ultra-thin · Up to 32GB · RTX 4060 · Cryo-Tech", badge:"Popular" },
         { model:"Dell G15/G16",           year:"2022–24", chip:"Intel 12th/13th + NVIDIA RTX", img:"/catalog/dell-dell-g15-g16-2022-24-intel-12th-13th-nvidia-rtx.jpg", specs:"15.6\"/16\" 165Hz · Up to 32GB · RTX 3050–4060 · Budget gaming" },
       ]},
@@ -510,12 +510,45 @@ const CATALOG_DESC: Record<string,string> = {
 
 /* ─── CATALOG OVERLAY COMPONENT ──────────────────────────────────────────── */
 
+/* Photos for products from the Google Sheet, matched by model name (lower case). */
+const SHEET_PHOTOS: Record<string,string> = {
+  'macbook air 13" m4': "/catalog/apple-macbook-air-13-2025-apple-m4.jpg",
+  'macbook air 15" m4': "/catalog/apple-macbook-air-15-2025-apple-m4.jpg",
+  'macbook air 13" m1 (refurbished)': "/catalog/macbook-air-m1.jpg",
+  'macbook pro 14" m4': "/catalog/macbook-pro-14-m4.jpg",
+  'macbook pro 16" m4 pro': "/catalog/apple-macbook-pro-16-2024-m4-pro-m4-max.jpg",
+  'imac 24" m4': "/catalog/apple-imac-24-2024-apple-m4.jpg",
+  "mac mini m4": "/catalog/apple-mac-mini-2024-apple-m4.jpg",
+  "iphone 17 pro": "/catalog/apple-iphone-17-pro-2025-a19-pro.jpg",
+  "iphone 17 pro max": "/catalog/apple-iphone-17-pro-max-2025-a19-pro.jpg",
+  "iphone 18 pro": "/catalog/apple-iphone-18-pro-new-a20-pro.jpg",
+  "iphone 18 pro max": "/catalog/apple-iphone-18-pro-max-new-a20-pro.jpg",
+  'ipad air 11" and 13"': "/catalog/apple-ipad-air-11-13-2024-apple-m2.jpg",
+  "airpods pro 2": "/catalog/apple-airpods-pro-2nd-gen-2022-h2-chip.jpg",
+  "dell pro 14 plus pb14250": "/catalog/dell-dell-pro-14-plus-pb14250.jpg",
+  "dell pro 15 essential pv15250": "/catalog/dell-dell-pro-15-essential-pv15250.jpg",
+  "dell pro tower qct1250": "/catalog/dell-dell-pro-tower-qct1250.jpg",
+  "thinkpad e16 gen 4": "/catalog/lenovo-thinkpad-e16-gen-4.jpg",
+  "thinkpad e14 gen 8": "/catalog/lenovo-thinkpad-e14-gen-8.jpg",
+  "thinkcentre neo 50a 27 gen 5": "/catalog/lenovo-thinkcentre-neo-50a-27-gen-5.jpg",
+  "thinkcentre neo 50t gen 6": "/catalog/lenovo-thinkcentre-neo-50t-gen-6.jpg",
+  "thinkcentre neo 50t gen 5": "/catalog/lenovo-thinkcentre-neo-50t-gen-5.jpg",
+  "thinkcentre neo 30t gen 5": "/catalog/lenovo-thinkcentre-neo-30t-gen-5.jpg",
+  "lenovo 100 wireless combo keyboard and mouse": "/catalog/lenovo-lenovo-100-wireless-combo-keyboard-and-mouse.jpg",
+  "lenovo e310 true wireless stereo earbuds": "/catalog/lenovo-lenovo-e310-true-wireless-stereo-earbuds.jpg",
+  "lenovo 120 wired mouse": "/catalog/lenovo-lenovo-120-wired-mouse.jpg",
+  "lenovo 150 wireless mouse": "/catalog/lenovo-lenovo-150-wireless-mouse.jpg",
+  "lenovo wireless stereo headset": "/catalog/lenovo-lenovo-wireless-stereo-headset.jpg",
+};
+const sheetPhoto = (model: string) => SHEET_PHOTOS[model.trim().toLowerCase().replace(/\s+/g, " ")];
+
 function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key:string}; onClose:()=>void; priced:ProductRow[] }) {
   const base = CATALOG[catalog.key];
   const priceItems: ModelEntry[] = priced.filter(r => r.brand === catalog.key && r.price).map(r => ({
     // No processor: label it "Accessory" only when the name says it is one; phones and tablets get no chip line.
     model: r.model, year: "New", chip: r.processor || (/mouse|keyboard|earbud|headset|headphone|charger|adapter|cable|bag|case|stand|dock|hub|drive/i.test(r.model) ? "—" : ""), price: r.price,
     specs: [r.specs, r.part && `Part ${r.part}`, r.stock].filter(Boolean).join(" · "),
+    img: sheetPhoto(r.model),
   }));
   const data: BrandCatalog = priceItems.length ? { ...base, sections: [{ title: PRICE_SECTION, items: priceItems }, ...base.sections] } : base;
   const [tab, setTab] = useState(0);
