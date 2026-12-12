@@ -1095,11 +1095,23 @@ export default function Home() {
         .sec-photo{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
         .sec-photo img{width:100%;height:auto;display:block;object-fit:cover}
         .sec-photo figcaption{font-size:12px;font-weight:500;color:var(--ink-3);padding:11px 16px;background:var(--white);border-top:1px solid var(--rule)}
-        .about-photo,.contact-photo,.inst-photo{margin-top:32px}
+        .about-photo,.inst-photo{grid-column:1/-1;margin-top:0}
+        .about-grid,.inst-grid{row-gap:56px}
         .inst-photo{border-color:rgba(255,255,255,0.12);background:#111}
-        .inst-photo img{aspect-ratio:4/3}
+        .inst-photo img{aspect-ratio:21/9;object-position:center 35%}
         .inst-photo figcaption{background:#151515;color:rgba(255,255,255,0.6);border-top-color:rgba(255,255,255,0.1)}
-        .about-photo img,.contact-photo img{aspect-ratio:4/3}
+        .about-photo img{aspect-ratio:21/9}
+        .contact-find{display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;margin-top:64px;align-items:stretch}
+        .contact-photo{margin:0}
+        .contact-photo img{aspect-ratio:16/10}
+        .find-card{border:1px solid var(--rule);border-radius:16px;background:var(--surface);padding:36px;display:flex;flex-direction:column;justify-content:center}
+        .find-title{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.3;margin:4px 0 12px}
+        .find-body{font-size:15px;color:var(--ink-3);line-height:1.7;margin:0 0 12px}
+        .find-hours{font-size:14px;font-weight:600;color:var(--ink-2);margin:0 0 28px}
+        .find-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+        .find-call{font-size:14px;font-weight:600;color:#8a6d12;text-decoration:none}
+        .find-call:hover{text-decoration:underline}
+        @media(max-width:768px){.about-photo img,.inst-photo img{aspect-ratio:4/3}.contact-find{grid-template-columns:1fr;margin-top:40px}.find-card{padding:28px}}
         .products-intro{display:grid;grid-template-columns:1fr;gap:36px}
         .photo-row{display:grid;gap:16px}
         .photo-row-3{grid-template-columns:repeat(3,1fr)}
@@ -1904,10 +1916,6 @@ export default function Home() {
                   <div key={l} className="an"><div className="an-val" data-target={t||undefined}>{v}</div><div className="an-label">{l}</div></div>
                 ))}
               </div>
-              <figure className="sec-photo about-photo">
-                <img src="/about-shop.jpg" alt="Inside the Eagle Info Solutions shop: MacBooks on the shelves, iMacs on the table and the logo wall" width={960} height={720} loading="lazy" decoding="async"/>
-                <figcaption>Our shop at Nalubega Complex, Kampala</figcaption>
-              </figure>
             </div>
             <div>
               <div className="sec-label"><span className="sec-rule"/>Our Values</div>
@@ -1920,6 +1928,10 @@ export default function Home() {
                 ))}
               </div>
             </div>
+            <figure className="sec-photo about-photo">
+              <img src="/about-shop.jpg" alt="Inside the Eagle Info Solutions shop: MacBooks on the shelves, iMacs on the table and the logo wall" width={960} height={720} loading="lazy" decoding="async"/>
+              <figcaption>Our shop at Nalubega Complex, Kampala</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -2299,10 +2311,6 @@ export default function Home() {
                 <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>View Company Profile</a>
                 <button className="btn-ghost-dark" onClick={()=>scrollTo("contact")}>Request Institutional Support</button>
               </div>
-              <figure className="sec-photo inst-photo">
-                <img src="/inst-expo.jpg" alt="An Eagle Info Solutions team member showing a MacBook to a visitor at our exhibition stand" width={960} height={720} loading="lazy" decoding="async"/>
-                <figcaption>Our stand at the Tusker Lite Rwenzori Marathon exhibition, August 2025</figcaption>
-              </figure>
             </div>
             <div className="inst-feats">
               {INST_FEATS.map(f=>(
@@ -2313,6 +2321,10 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <figure className="sec-photo inst-photo">
+              <img src="/inst-expo.jpg" alt="An Eagle Info Solutions team member showing a MacBook to a visitor at our exhibition stand" width={960} height={720} loading="lazy" decoding="async"/>
+              <figcaption>Our stand at the Tusker Lite Rwenzori Marathon exhibition, August 2025</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -2387,10 +2399,6 @@ export default function Home() {
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
                 </a>
               </div>
-              <figure className="sec-photo contact-photo">
-                <img src="/contact-shop.jpg" alt="Our shop counter under the gold Eagle Info Solutions logo" width={960} height={720} loading="lazy" decoding="async"/>
-                <figcaption>Look for this sign at Shop L28, 1st Floor, Nalubega Complex</figcaption>
-              </figure>
             </div>
             <div className="form-panel">
               {fState==="done"?(
@@ -2433,6 +2441,22 @@ export default function Home() {
               )}
             </div>
           </div>
+          <div className="contact-find">
+            <figure className="sec-photo contact-photo">
+              <img src="/contact-shop.jpg" alt="The gold Eagle Info Solutions sign above our shop counter" width={640} height={400} loading="lazy" decoding="async"/>
+              <figcaption>Our sign above the shop counter</figcaption>
+            </figure>
+            <div className="find-card">
+              <div className="sec-label"><span className="sec-rule"/>Find Us</div>
+              <h3 className="find-title">Shop L28, 1st Floor, Nalubega Complex</h3>
+              <p className="find-body">Bombo Road, Kampala, opposite Watoto Church. Look for the gold Eagle Info Solutions sign above our counter.</p>
+              <p className="find-hours">Monday to Saturday · 8:00 AM – 5:00 PM EAT</p>
+              <div className="find-actions">
+                <a className="btn-gold" href={MAPS_URL} target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",display:"inline-block"}}>Open in Google Maps</a>
+                <a className="find-call" href="tel:+256772006344">Call +256 772 006 344</a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -2441,7 +2465,6 @@ export default function Home() {
       {/* ── PRODUCT CATALOG OVERLAY ── */}
       {catalog && <CatalogOverlay catalog={catalog} onClose={()=>setCatalog(null)} priced={products}/>}
 
-      {/* ── REPAIR REQUEST OVERLAY ── */}
 
       {/* ── FOOTER ── */}
       <footer className="footer">

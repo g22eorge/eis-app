@@ -27,7 +27,7 @@ Never invent facts: prices, wattages, warranty terms, staff names, opening hours
 
 - Vite + React 19 + TypeScript single-page app. **Bun** is the package manager. On the owner's Mac it is at `/opt/homebrew/bin/bun`.
 - Almost all of the site is in **`src/page.tsx`**: every section, the styles (one `<style>` block), chargers, accessories and the brand catalogue (`CATALOG`).
-- `src/main.tsx` and `src/App.tsx` are the entry points. `src/RepairRequest.tsx` is the repair form.
+- `src/main.tsx` and `src/App.tsx` are the entry points.
 - `src/faq.json` holds the FAQ questions and answers. The page and Google's FAQ data both read it.
 - `src/route-meta.json` holds the title, description and share tags for each route.
 - `src/products.ts` + `src/products.json` hold the products and prices (see "Products and prices" below).
