@@ -217,7 +217,7 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:'iMac 24"',   year:"2021", chip:"Apple M1", img:"/catalog/apple-imac-24-2021-apple-m1.jpg",                 specs:"Up to 16GB · Up to 2TB SSD · 4.5K Retina · 7 colors · Touch ID", badge:"M1" },
         { model:'iMac 24"',   year:"2023", chip:"Apple M3", img:"/catalog/apple-imac-24-2023-apple-m3.jpg",                 specs:"Up to 24GB · Up to 2TB SSD · 4.5K Retina · Wi-Fi 6E · 7 colors", badge:"M3" },
         { model:'iMac 24"',   year:"2024", chip:"Apple M4", img:"/catalog/apple-imac-24-2024-apple-m4.jpg",                 specs:"Up to 32GB · Up to 2TB SSD · 4.5K Retina · Nano-texture glass · 7 colors", badge:"M4" },
-        { model:'iMac 24"',   year:"2025", chip:"Apple M5", img:"/catalog/apple-imac-24-2024-apple-m4.jpg",                 specs:"Up to 32GB · Up to 2TB SSD · 4.5K Retina · Wi-Fi 7 · 7 colors", badge:"M5" },
+        { model:'iMac 24"',   year:"2026", chip:"Apple M6", img:"/catalog/apple-imac-24-m6.jpg",                 specs:"Up to 32GB · Up to 2TB SSD · 4.5K Retina · Wi-Fi 7", badge:"M6" },
       ]},
       { title:"iPhone", items:[
         { model:"iPhone XS / XS Max",       year:"2018", chip:"A12 Bionic", img:"/catalog/apple-iphone-xs-xs-max-2018-a12-bionic.jpg",  specs:"5.8\" / 6.5\" Super Retina OLED · Face ID · Dual 12MP cameras" },
@@ -235,7 +235,7 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"iPhone 16 / Plus",         year:"2024", chip:"A18", img:"/catalog/apple-iphone-16-plus-2024-a18.jpg",         specs:"6.1\" / 6.7\" · Camera Control · Apple Intelligence · USB-C" },
         { model:"iPhone 16 Pro / Pro Max",  year:"2024", chip:"A18 Pro", img:"/catalog/apple-iphone-16-pro-pro-max-2024-a18-pro.jpg",     specs:"6.3\" / 6.9\" · Camera Control · 4K 120fps · 5× Tetraprism" },
         { model:"iPhone 17",                year:"2025", chip:"A19", img:"/catalog/apple-iphone-17-2025-a19.jpg",         specs:"6.1\" OLED · Thinner aluminium design · 48MP · Apple Intelligence · USB-C", badge:"New" },
-        { model:"iPhone 17 Air",            year:"2025", chip:"A19", img:"/catalog/apple-iphone-17-air-2025-a19.jpg",         specs:"6.6\" · Ultra-thin 5.5mm · Single rear camera · Titanium · Apple Intelligence", badge:"New" },
+        { model:"iPhone Air",            year:"2025", chip:"A19", img:"/catalog/apple-iphone-17-air-2025-a19.jpg",         specs:"6.6\" · Ultra-thin 5.5mm · Single rear camera · Titanium · Apple Intelligence", badge:"New" },
         { model:"iPhone 17 Pro",            year:"2025", chip:"A19 Pro", img:"/catalog/apple-iphone-17-pro-2025-a19-pro.jpg",     specs:"6.3\" · Triple camera · ProRes 8K · 5× Tetraprism · Titanium · Action Button", badge:"New" },
         { model:"iPhone 17 Pro Max",        year:"2025", chip:"A19 Pro", img:"/catalog/apple-iphone-17-pro-max-2025-a19-pro.jpg",     specs:"6.9\" · 5× Tetraprism · ProRes 8K · Titanium · Largest battery yet", badge:"New" },
         // Colours and storage from the supplier list; chip and screen confirmed by the owner.
@@ -275,7 +275,7 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"Mac Studio",      year:"2023", chip:"Apple M2 Max", img:"/catalog/apple-mac-studio-2023-apple-m2-max.jpg",          specs:"Up to 96GB · Up to 8TB SSD · 5× Thunderbolt 4 · HDMI 2.1 · Wi-Fi 6E", badge:"M2 Max" },
         { model:"Mac Studio",      year:"2023", chip:"Apple M2 Ultra", img:"/catalog/apple-mac-studio-2023-apple-m2-max.jpg",        specs:"Up to 192GB · Up to 8TB SSD · 5× Thunderbolt 4 · 2× HDMI · 10GbE LAN", badge:"M2 Ultra" },
         { model:"Mac Studio",      year:"2025", chip:"Apple M4 Max", img:"/catalog/apple-mac-studio-2023-apple-m2-max.jpg",          specs:"Up to 128GB · Up to 8TB SSD · 5× Thunderbolt 5 · HDMI 2.1 · Wi-Fi 6E", badge:"M4 Max" },
-        { model:"Mac Studio",      year:"2025", chip:"Apple M4 Ultra", img:"/catalog/apple-mac-studio-2023-apple-m2-max.jpg",        specs:"Up to 512GB · Up to 8TB SSD · 5× Thunderbolt 5 · 2× HDMI · 10GbE LAN", badge:"M4 Ultra" },
+        { model:"Mac Studio",      year:"2025", chip:"Apple M3 Ultra", img:"/catalog/apple-mac-studio-2023-apple-m2-max.jpg",        specs:"Up to 512GB · Up to 8TB SSD · 5× Thunderbolt 5 · 2× HDMI · 10GbE LAN", badge:"M3 Ultra" },
       ]},
       { title:"AirPods", items:[
         { model:"AirPods 2nd Gen",           year:"2019", chip:"H1 chip", img:"/catalog/apple-airpods-2nd-gen-2019-h1-chip.jpg",    specs:"In-ear · 5h listening · MagSafe / Lightning charging case · Siri hands-free" },
@@ -349,7 +349,7 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"ZBook Ultra 14/16 G1a",   year:"2024",    chip:"AMD Ryzen AI Max Pro", img:"/catalog/hp-zbook-ultra-14-16-g1a-2024-amd-ryzen-ai-max-pro.jpg",         specs:"14\"/16\" · Up to 128GB · RDNA 3.5 integrated · Copilot+ · 5G", badge:"New" },
       ]},
       { title:"HP Desktops & All-in-One", items:[
-        { model:"HP EliteOne 800 G9",      year:"2022–23", chip:"Intel 12th/13th Gen", img:"/catalog/hp-hp-eliteone-800-g9-2022-23-intel-12th-13th-gen.jpg",         specs:"27\" All-in-One · Up to 64GB · 4K UHD IPS · vPro · Wolf Security" },
+        { model:"HP EliteOne 870 G9",      year:"2022–23", chip:"Intel 12th/13th Gen", img:"/catalog/hp-hp-eliteone-800-g9-2022-23-intel-12th-13th-gen.jpg",         specs:"27\" All-in-One · Up to 64GB · 4K UHD IPS · vPro · Wolf Security" },
         { model:"HP ProOne 440 G9",        year:"2022–23", chip:"Intel 12th/13th Gen", img:"/catalog/hp-hp-proone-440-g9-2022-23-intel-12th-13th-gen.jpg",         specs:"23.8\" All-in-One · Up to 32GB · FHD · Business · Integrated" },
         { model:"HP Z2 Tower G9",          year:"2022–23", chip:"Intel 12th/13th Gen vPro", img:"/catalog/hp-hp-z2-tower-g9-2022-23-intel-12th-13th-gen-vpro.jpg",    specs:"Tower workstation · Up to 128GB · NVIDIA RTX 4000 · PCIe 5.0", badge:"Workstation" },
         { model:"HP EliteDesk 800 G9",     year:"2022–23", chip:"Intel 12th/13th Gen vPro", img:"/catalog/hp-hp-elitedesk-800-g9-2022-23-intel-12th-13th-gen-vpro.jpg",    specs:"Mini/SFF/Tower · Up to 64GB · Thunderbolt 4 · Wolf Security" },
@@ -407,7 +407,7 @@ const CATALOG: Record<string,BrandCatalog> = {
       { title:"Precision Workstations", items:[
         { model:"Precision 3480/3580",    year:"2023",    chip:"Intel 13th Gen", img:"/catalog/dell-precision-3480-3580-2023-intel-13th-gen.jpg",               specs:"14\"/15.6\" · Up to 64GB · NVIDIA RTX A500/A1000 · ISV certified" },
         { model:"Precision 3581",         year:"2023",    chip:"Intel 13th Gen HX", img:"/catalog/dell-precision-3581-2023-intel-13th-gen-hx.jpg",            specs:"15.6\" · Up to 64GB · NVIDIA RTX 3500 Ada · Mobile workstation", badge:"Workstation" },
-        { model:"Precision 5580/5590",    year:"2023–24", chip:"Intel 13th/Core Ultra Gen", img:"/catalog/dell-precision-5580-5590-2023-24-intel-13th-core-ultra-gen.jpg",    specs:"15.6\" OLED · Up to 128GB · NVIDIA RTX 5000 Ada · Thunderbolt 4" },
+        { model:"Precision 5580",    year:"2023", chip:"Intel 13th Gen", img:"/catalog/dell-precision-5580-5590-2023-24-intel-13th-core-ultra-gen.jpg",    specs:"15.6\" OLED · Up to 128GB · NVIDIA RTX 5000 Ada · Thunderbolt 4" },
         { model:"Precision 7680/7780",    year:"2023",    chip:"Intel 13th Gen HX", img:"/catalog/dell-precision-7680-7780-2023-intel-13th-gen-hx.jpg",            specs:"16\"/17.3\" · Up to 128GB · NVIDIA RTX 5000 Ada · Dual storage", badge:"Workstation" },
       ]},
       { title:"Dell Desktops & Monitors", items:[
