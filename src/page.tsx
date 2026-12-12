@@ -3,7 +3,6 @@ import ROUTE_META from "./route-meta.json";
 import FAQ from "./faq.json";
 import { useProducts, popularToday, BRAND_NAME, PRICE_SECTION, PRICE_NOTE, type ProductRow, type BrandKey } from "./products";
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
-import { RepairRequestOverlay } from "./RepairRequest";
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
@@ -557,7 +556,7 @@ function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key
           target="_blank"
           rel="noopener noreferrer"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" height="11" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
           Quick Enquire
         </a>
       </div>
@@ -675,10 +674,11 @@ function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key
             target="_blank"
             rel="noopener noreferrer"
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" height="22" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp us
           </a>
           <button className="cat-enquire" onClick={scrollToContact}>
-            Enquire about {catalog.brand} products
+            Enquire<span className="cat-enq-long"> about {catalog.brand} products</span>
           </button>
         </div>
       </div>
@@ -700,11 +700,10 @@ export default function Home() {
   const [catalog, setCatalog] = useState<{brand:string;key:string}|null>(null);
   const products = useProducts();
   const [cookieAccepted, setCookieAccepted] = useState(()=>typeof window!=="undefined"&&localStorage.getItem("eis_cookie")==="1");
-  const [repairOpen, setRepairOpen] = useState(() => window.location.hash === "#repair-request");
-
   useEffect(() => {
+    // Old links to the on-site repair form now go to the repair portal.
     if (window.location.hash === "#repair-request") {
-      history.replaceState(null, "", window.location.pathname);
+      window.location.replace(REPAIR_PORTAL_URL);
     }
   }, []);
 
@@ -804,10 +803,6 @@ export default function Home() {
           return;
         }
         el.scrollIntoView({ behavior: "smooth", block: targetId === "Address" ? "center" : "start" });
-        if (path === "/repair" || path === "/repairs") {
-          // Open the repair modal shortly after landing on the repairs section.
-          setTimeout(() => setRepairOpen(true), 250);
-        }
       };
       setTimeout(tryScroll, 0);
     };
@@ -1066,6 +1061,8 @@ export default function Home() {
         .hero-photo-wrap .badge-acmt{top:0;left:0}
         .hero-photo-wrap .badge-reviews{top:auto;right:0;bottom:0}
         a.btn-primary,a.btn-ghost{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+        .btn-hero-wa{border-radius:10px}
+        .btn-hero-wa svg{color:#25D366}
 
         /* ── TICKER ────────────────────────────────────────────────── */
         .ticker{background:#111;border-top:1px solid rgba(201,162,39,0.2);border-bottom:1px solid rgba(201,162,39,0.2);padding:13px 0;overflow:hidden;white-space:nowrap}
@@ -1438,8 +1435,8 @@ export default function Home() {
         .cat-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--gold-subtle);color:var(--gold-dark,#8a6b00);border:1px solid rgba(201,162,39,0.25);margin-left:6px;vertical-align:middle}
         .cat-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--rule);margin-top:2px}
         .cat-price{font-size:11px;font-weight:500;color:var(--ink-4)}
-        .cat-mini-wa{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#1a9c4e;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.22);border-radius:7px;padding:5px 10px;text-decoration:none;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;flex-shrink:0;white-space:nowrap}
-        .cat-mini-wa:hover{background:rgba(37,211,102,0.16);border-color:rgba(37,211,102,0.4)}
+        .cat-mini-wa{display:inline-flex;align-items:center;gap:6px;height:32px;font-size:12px;font-weight:600;color:#fff;background:#15803d;border:none;border-radius:8px;padding:0 12px;text-decoration:none;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;flex-shrink:0;white-space:nowrap}
+        .cat-mini-wa:hover{opacity:0.85}
         .cat-tab-count{display:inline-block;font-size:10px;font-weight:700;background:rgba(0,0,0,0.07);border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
         .cat-tab.active .cat-tab-count{background:rgba(255,255,255,0.25)}
         .cat-search-wrap{position:relative;display:flex;align-items:center;padding:14px 36px 0;flex-shrink:0}
@@ -1458,10 +1455,11 @@ export default function Home() {
         .cat-search-empty button:hover{background:rgba(201,162,39,0.18)}
         @media(max-width:768px){.cat-search-wrap{padding:12px 20px 0}.cat-search-icon{left:36px}.cat-search-clear{right:36px}}
         .cat-cta-row{display:flex;align-items:center;gap:10px;padding:16px 36px 20px;border-top:1px solid var(--rule);flex-shrink:0}
-        .cat-whatsapp{display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;border:none;border-radius:12px;width:48px;height:48px;cursor:pointer;transition:opacity 0.15s;text-decoration:none;flex-shrink:0}
+        .cat-whatsapp{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;background:#15803d;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s;text-decoration:none;white-space:nowrap}
         .cat-whatsapp:hover{opacity:0.85}
-        .cat-enquire{flex:1;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:14px 24px;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s}
+        .cat-enquire{flex:1 1 0;min-width:0;height:48px;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:0 20px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s}
         .cat-enquire:hover{opacity:0.85}
+        @media(max-width:480px){.cat-enq-long{display:none}}
         .pv-view-btn{margin-top:12px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;color:var(--gold);background:transparent;border:1px solid rgba(201,162,39,0.35);border-radius:7px;padding:6px 12px;cursor:pointer;transition:color 0.2s,background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.2s,opacity 0.2s;position:relative;z-index:2;flex-shrink:0}
         .pv-view-btn:hover{background:rgba(201,162,39,0.1);border-color:var(--gold)}
         .pv-btn-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;position:relative;z-index:2}
@@ -1492,8 +1490,11 @@ export default function Home() {
         .rp-name{font-size:13px;color:var(--ink-2);font-weight:500;line-height:1.4}
         .rp-price{font-size:12px;color:var(--ink-3);white-space:nowrap;flex-shrink:0}
         .rp-price strong{color:var(--ink);font-weight:700}
-        .rp-enquire-wa{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:#fff;background:#25D366;border-radius:12px;padding:12px 20px;text-decoration:none;transition:opacity 0.15s;margin-top:auto}
-        .rp-enquire-wa:hover{opacity:0.88}
+        .rp-enquire-wa{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;font-size:13px;font-weight:600;color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:0 20px;text-decoration:none;transition:border-color 0.15s,background-color 0.15s;margin-top:auto}
+        .rp-enquire-wa svg{color:#1a9c4e;flex-shrink:0}
+        .rp-enquire-wa:hover{border-color:#1a9c4e;background:rgba(37,211,102,0.06)}
+        .rp-track{font-size:14px;font-weight:600;color:#8a6d12;text-decoration:none}
+        .rp-track:hover{text-decoration:underline}
         .rp-note{font-size:12px;color:var(--ink-4);text-align:center;margin:16px 0 0;line-height:1.6}
         @media(max-width:640px){.rp-grid{grid-template-columns:1fr}}
 
@@ -1839,7 +1840,7 @@ export default function Home() {
                     ))}
                   </div>
                   <a className="rp-enquire-wa" href={waLink(cat.waMsg)} target="_blank" rel="noopener noreferrer">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" height="14" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                     Enquire about {cat.title}
                   </a>
                 </div>
@@ -1849,11 +1850,11 @@ export default function Home() {
           </div>
 
           <div style={{display:"flex",gap:"12px",flexWrap:"wrap",alignItems:"center"}}>
-            <button className="btn-gold" style={{fontSize:"16px",padding:"16px 40px"}} onClick={()=>setRepairOpen(true)}>
-              Request a Repair
-            </button>
-            <a className="btn-ink" href="https://care.eagleinfosolutions.com" target="_blank" rel="noopener noreferrer" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-2)",textDecoration:"none",fontSize:"16px",padding:"15px 32px"}}>
-              Book or track online
+            <a className="btn-gold" href={REPAIR_PORTAL_URL} target="_blank" rel="noopener noreferrer" style={{fontSize:"16px",padding:"16px 40px",textDecoration:"none",display:"inline-block"}}>
+              Book a repair
+            </a>
+            <a className="rp-track" href={`${REPAIR_PORTAL_URL}/status`} target="_blank" rel="noopener noreferrer">
+              Already dropped off a device? Track your repair →
             </a>
           </div>
         </div>
@@ -2441,7 +2442,6 @@ export default function Home() {
       {catalog && <CatalogOverlay catalog={catalog} onClose={()=>setCatalog(null)} priced={products}/>}
 
       {/* ── REPAIR REQUEST OVERLAY ── */}
-      {repairOpen && <RepairRequestOverlay onClose={()=>setRepairOpen(false)}/>}
 
       {/* ── FOOTER ── */}
       <footer className="footer">
@@ -2514,7 +2514,7 @@ export default function Home() {
 
       {/* ── SCROLL TO TOP ── */}
       <button
-        className={`top-float${showTop?" visible":""}`}
+        className={`top-float${showTop&&!catalog?" visible":""}`}
         onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}
         aria-label="Scroll to top"
       >
@@ -2522,7 +2522,7 @@ export default function Home() {
       </button>
 
       {/* ── FLOATING WHATSAPP ── */}
-      <a
+      {!catalog && <a
         href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")}
         target="_blank"
         rel="noopener noreferrer"
@@ -2532,7 +2532,7 @@ export default function Home() {
         <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="#fff">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0zm0 21.496c-1.71 0-3.39-.46-4.84-1.33l-.345-.208-3.6.752.765-3.506-.227-.361C2.508 15.27 2 13.426 2 11.498 2 6.245 6.245 2 11.498 2c5.254 0 9.498 4.245 9.498 9.498 0 5.254-4.244 9.498-9.498 9.498z"/>
         </svg>
-      </a>
+      </a>}
     </>
   );
 }
