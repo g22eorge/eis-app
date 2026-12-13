@@ -57,6 +57,8 @@ const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"ArchiCAD", desc:"BIM & architectural design solutions",
     logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="38" fill="#2D50A5"><path d="M22.5896 16.3222c-.779 0-1.4104-.6315-1.4104-1.4105 0-.779.6314-1.4104 1.4104-1.4104S24 14.1328 24 14.9117c0 .779-.6315 1.4105-1.4104 1.4105zM.1507 19.8272c-.35.6959-.0696 1.5438.6263 1.8938.6959.35 1.5438.0695 1.8938-.6263 0 0 7.8494-16.0114 14.2545-16.1487 4.2299-.0907 4.2313 5.642 4.2313 5.642 0 .779.6314 1.4104 1.4104 1.4104s1.4104-.6314 1.4104-1.4104c0 0 .0566-8.3813-7.0196-8.4569C8.7634 1.8711.1507 19.8272.1507 19.8272z"/></svg> },
 ];
+// The contact form's choices. The first one also points to the repair portal.
+const FORM_SERVICES = ["Repair a device", "Buy a device or accessory", "ICT support for a business", "Institution or tender supply", "Something else"];
 // What the visitor can fix, by the error netlify/functions/contact.js returns.
 const FORM_ERRORS: Record<string,string> = {
   "Name, email, and message are required": "Please fill in your name, email and message.",
@@ -1362,6 +1364,9 @@ export default function Home() {
         .f-sub:hover::before{transform:translateX(100%)}
         .f-sub:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
         .f-sub:disabled{opacity:0.5;cursor:default;transform:none;box-shadow:none}
+        .f-note{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:var(--gold-subtle);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.6;color:var(--ink-2);margin-bottom:14px}
+        .f-note>div{flex:1 1 220px}
+        .f-note .btn-ink{text-decoration:none;flex:none}
         .f-error{background:#fff5f5;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;font-size:13px;color:#b91c1c;margin-bottom:14px;line-height:1.6}
         .f-done{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;gap:16px}
         .f-done-icon{width:56px;height:56px;border-radius:50%;background:var(--gold-subtle);display:flex;align-items:center;justify-content:center;color:var(--gold)}
@@ -2204,7 +2209,7 @@ export default function Home() {
           </div>
           <div className="team-footer">
             <p>Want to join our team of experts?</p>
-            <button className="btn-ink" onClick={()=>{scrollTo("contact");setForm(f=>({...f,service:"Other",message:"I am interested in joining your team. Please contact me about available positions."}))}}>View Open Positions</button>
+            <button className="btn-ink" onClick={()=>{scrollTo("contact");setForm(f=>({...f,service:"Something else",message:"I am interested in joining your team. Please contact me about available positions."}))}}>View Open Positions</button>
           </div>
         </div>
       </section>
@@ -2476,19 +2481,19 @@ export default function Home() {
                     <div className="field"><label className="f-lbl" htmlFor="f-email">Email Address *</label><input id="f-email" type="email" className="f-inp" placeholder="your@email.com" autoComplete="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div>
                     <div className="field"><label className="f-lbl" htmlFor="f-phone">Phone / WhatsApp</label><input id="f-phone" type="tel" className="f-inp" placeholder="+256 …" autoComplete="tel" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
                   </div>
-                  <div className="field"><label className="f-lbl" htmlFor="f-service">Service Required</label>
+                  <div className="field"><label className="f-lbl" htmlFor="f-service">What do you need help with?</label>
                     <select id="f-service" className="f-inp" value={form.service} onChange={e=>setForm({...form,service:e.target.value})}>
-                      <option value="">Select a service</option>
-                      <option>Device Sales (Apple & Windows)</option>
-                      <option>Apple &amp; Windows Computer Repairs</option>
-                      <option>ICT Support & Maintenance</option>
-                      <option>Network & ICT Infrastructure</option>
-                      <option>Power & Backup Solutions</option>
-                      <option>Software Sales & Licensing</option>
-                      <option>Institutional / Tender Supply</option>
-                      <option>Request Company Documents</option>
-                      <option>Other</option>
+                      <option value="">Choose one</option>
+                      {FORM_SERVICES.map(s=><option key={s}>{s}</option>)}
                     </select>
+                  </div>
+                  <div role="status">
+                    {form.service===FORM_SERVICES[0] && (
+                      <div className="f-note">
+                        <div><strong>Book your repair online.</strong> It's the quickest way, and you can track it too. Just have a question? Write to us below.</div>
+                        <a href={REPAIR_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn-ink">Book a repair</a>
+                      </div>
+                    )}
                   </div>
                   <div className="field"><label className="f-lbl" htmlFor="f-message">Message *</label><textarea id="f-message" className="f-inp" placeholder="Describe your requirement in as much detail as possible…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required/></div>
                   {fError && <div className="f-error" role="alert">{fError}</div>}
@@ -2554,7 +2559,7 @@ export default function Home() {
               <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Privacy Policy</a>
               <a href="/data-deletion.html" target="_blank" rel="noopener noreferrer" className="f-lnk">User Data Deletion</a>
               <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Terms of Service</a>
-              <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact");setForm(f=>({...f,service:"Other",message:"I am interested in career opportunities. Please contact me about available positions."}))}} className="f-lnk">Careers</a>
+              <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact");setForm(f=>({...f,service:"Something else",message:"I am interested in career opportunities. Please contact me about available positions."}))}} className="f-lnk">Careers</a>
             </div>
           </div>
           <div>
