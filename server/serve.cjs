@@ -55,7 +55,18 @@ app.use(
   express.static(path.join(DIST, 'assets'), { immutable: true, maxAge: '1y', fallthrough: false }),
 );
 // extensions: /repairs serves dist/repairs.html (per-route title and share tags).
-app.use(express.static(DIST, { maxAge: '1h', index: 'index.html', extensions: ['html'] }));
+// Pages are checked on every visit, so an update shows straight away and a kept
+// page never asks for a script that the last deploy removed.
+app.use(
+  express.static(DIST, {
+    maxAge: '1h',
+    index: 'index.html',
+    extensions: ['html'],
+    setHeaders: (res, file) => {
+      if (file.endsWith('.html')) res.set('Cache-Control', 'no-cache');
+    },
+  }),
+);
 
 // SPA fallback, as `/* /index.html 200` in public/_redirects.
 app.use((req, res, next) => {

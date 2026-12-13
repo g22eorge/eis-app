@@ -958,6 +958,11 @@ export default function Home() {
 
   function send(e: FormEvent) {
     e.preventDefault();
+    if (form.message.trim().length < 10) {
+      setFError(FORM_ERRORS["Message too short"]);
+      document.getElementById("f-message")?.focus();
+      return;
+    }
     setFError(null);
     setFState("sending");
     fetch("/.netlify/functions/contact", {
@@ -2463,7 +2468,6 @@ export default function Home() {
                 <form onSubmit={send}>
                   <div className="form-title">Send Us a Message</div>
                   <div className="form-sub">Fill in your details and we will respond within 24 hours.</div>
-                  {fError && <div className="f-error" role="alert">{fError}</div>}
                   <div className="frow">
                     <div className="field"><label className="f-lbl" htmlFor="f-name">Full Name *</label><input id="f-name" type="text" className="f-inp" placeholder="Your full name" autoComplete="name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/></div>
                     <div className="field"><label className="f-lbl" htmlFor="f-org">Organisation</label><input id="f-org" type="text" className="f-inp" placeholder="Company or institution" autoComplete="organization" value={form.org} onChange={e=>setForm({...form,org:e.target.value})}/></div>
@@ -2486,7 +2490,8 @@ export default function Home() {
                       <option>Other</option>
                     </select>
                   </div>
-                  <div className="field"><label className="f-lbl" htmlFor="f-message">Message *</label><textarea id="f-message" className="f-inp" minLength={10} placeholder="Describe your requirement in as much detail as possible…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required/></div>
+                  <div className="field"><label className="f-lbl" htmlFor="f-message">Message *</label><textarea id="f-message" className="f-inp" placeholder="Describe your requirement in as much detail as possible…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required/></div>
+                  {fError && <div className="f-error" role="alert">{fError}</div>}
                   <button type="submit" className="f-sub" disabled={fState==="sending"}>{fState==="sending"?"Sending…":"Send Message"}</button>
                 </form>
               )}
