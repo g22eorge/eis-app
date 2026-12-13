@@ -1439,6 +1439,10 @@ export default function Home() {
         .pv-popular-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 20px}
         .pv-popular-list button{all:unset;cursor:pointer;display:block;font-size:14px;line-height:1.4;color:var(--ink-2,var(--ink));padding:6px 0 6px 14px;position:relative;border-bottom:1px solid var(--rule)}
         .pv-popular-list button::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:#C9A227}
+        .pv-popular-list button.has-photo{display:flex;align-items:center;gap:10px;padding:6px 0;min-height:36px;width:100%;height:100%;box-sizing:border-box}
+        .pv-popular-list button.has-photo::before{display:none}
+        .pv-popular-list button.has-photo span{min-width:0;overflow-wrap:anywhere}
+        .pv-popular-list img{width:48px;height:36px;flex-shrink:0;box-sizing:border-box;object-fit:contain;padding:2px;background:#fff;border:1px solid var(--rule);border-radius:6px}
         .pv-popular-list button:hover{color:#8a6d12}
         .pv-popular-list button:focus-visible{outline:2px solid #C9A227;outline-offset:2px;border-radius:4px}
         .pv-popular-note{margin:14px 0 0;font-size:13px;color:var(--ink-3)}
@@ -2126,9 +2130,12 @@ export default function Home() {
               <div key={g.key} className="pv-popular-group">
                 <div className="pv-popular-brand">{g.brand}</div>
                 <ul className="pv-popular-list">
-                  {g.names.map(name => (
-                    <li key={name}><button type="button" onClick={()=>setCatalog({brand:g.brand,key:g.key})}>{name}</button></li>
-                  ))}
+                  {g.names.map(name => {
+                    const photo = sheetPhoto(name);
+                    return (
+                      <li key={name}><button type="button" className={photo ? "has-photo" : undefined} onClick={()=>setCatalog({brand:g.brand,key:g.key})}>{photo && <img src={photo} alt="" width={48} height={36} loading="lazy" decoding="async"/>}<span>{name}</span></button></li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
