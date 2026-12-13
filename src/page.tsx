@@ -57,6 +57,14 @@ const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"ArchiCAD", desc:"BIM & architectural design solutions",
     logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="38" fill="#2D50A5"><path d="M22.5896 16.3222c-.779 0-1.4104-.6315-1.4104-1.4105 0-.779.6314-1.4104 1.4104-1.4104S24 14.1328 24 14.9117c0 .779-.6315 1.4105-1.4104 1.4105zM.1507 19.8272c-.35.6959-.0696 1.5438.6263 1.8938.6959.35 1.5438.0695 1.8938-.6263 0 0 7.8494-16.0114 14.2545-16.1487 4.2299-.0907 4.2313 5.642 4.2313 5.642 0 .779.6314 1.4104 1.4104 1.4104s1.4104-.6314 1.4104-1.4104c0 0 .0566-8.3813-7.0196-8.4569C8.7634 1.8711.1507 19.8272.1507 19.8272z"/></svg> },
 ];
+// What the visitor can fix, by the error netlify/functions/contact.js returns.
+const FORM_ERRORS: Record<string,string> = {
+  "Name, email, and message are required": "Please fill in your name, email and message.",
+  "Invalid email format": "Please check your email address. It doesn't look right.",
+  "Message too short": "Please write a little more in your message (at least 10 characters).",
+  "Invalid content detected": "Please remove any web links from your message and try again.",
+  "Too many requests. Please try again later.": "You've sent several messages in a short time. Please wait a minute and try again.",
+};
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Verified accommodation booking platform digitising hospitality in the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"Duukar", body:"All-in-one business management for shops and service centres: point of sale, inventory, repair jobs, invoicing, finance and WhatsApp updates, with a portal where customers track their repairs.", href:"https://duukar.com", live:true },{ tag:"Live", title:"Repair Portal", body:"Our own customer site, built on Duukar: book a repair online, get a written quote on WhatsApp before any work starts, and request pickup anywhere in Kampala.", href:"https://care.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Flowly", body:"Business automation, workflow management, and productivity tools for growing teams.", href:"https://flowly.ug", live:true }];
 const CHARGERS = [
   { brand:"Apple", type:"USB-C", power:"30W, 61W, 70W, 87W, 96W, 140W" },
@@ -961,7 +969,7 @@ export default function Home() {
       .then((data) => {
         if (data.error) {
           console.error("Email error:", data.error);
-          setFError("Something went wrong sending your message. Please try WhatsApp or email us directly at info@eagleinfosolutions.com.");
+          setFError(FORM_ERRORS[data.error] ?? "Something went wrong sending your message. Please try WhatsApp or email us directly at info@eagleinfosolutions.com.");
           setFState("idle");
         } else {
           setFState("done");
@@ -2478,7 +2486,7 @@ export default function Home() {
                       <option>Other</option>
                     </select>
                   </div>
-                  <div className="field"><label className="f-lbl" htmlFor="f-message">Message *</label><textarea id="f-message" className="f-inp" placeholder="Describe your requirement in as much detail as possible…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required/></div>
+                  <div className="field"><label className="f-lbl" htmlFor="f-message">Message *</label><textarea id="f-message" className="f-inp" minLength={10} placeholder="Describe your requirement in as much detail as possible…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required/></div>
                   <button type="submit" className="f-sub" disabled={fState==="sending"}>{fState==="sending"?"Sending…":"Send Message"}</button>
                 </form>
               )}
