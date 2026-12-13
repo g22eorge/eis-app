@@ -33,7 +33,7 @@ const SERVICES = [
 const PRODUCTS   = ["Laptops & Desktops","Apple Products","Tablets & iPads","Networking Equipment","Office Equipment","Power Solutions","Genuine Software Licenses","ICT Accessories","Windows Chargers & Adapters","External Hard Drives & Storage"];
 const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical & financial proposal preparation","Company profiles, policies & certifications","Timely delivery, installation & after-sales support"];
 const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
-const VALUES     = [{ title:"Customer Satisfaction & Reliability", body:"We deliver reliable products and services that meet client expectations, on time and without compromise." },{ title:"Integrity & Ethical Practice", body:"We conduct all operations with transparency, honesty, and full compliance with legal and stakeholder requirements." },{ title:"Professional Excellence", body:"Our team is continuously trained and certified, held to the highest quality standards in everything we do." }];
+const VALUES     = [{ title:"Reliable service", body:"Products and repairs you can depend on, delivered on time." },{ title:"Honest dealing", body:"You get a quote before any repair starts, and we follow the law in all our work." },{ title:"Skilled people", body:"Our team trains regularly to keep its skills up to date." }];
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"/George.jpg" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"/Rest.jpg" },{ name:"Kamuleo Dan", role:"Corporate Sales Executive", bio:"Looks after corporate and institutional clients, from quotations to delivery.", img:"/Dan.jpg" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"/Kakande.jpg" }];
 const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"Apple", desc:"ACMT-certified Apple repairs",
@@ -67,6 +67,10 @@ const FORM_ERRORS: Record<string,string> = {
   "Invalid content detected": "Please remove any web links from your message and try again.",
   "Too many requests. Please try again later.": "You've sent several messages in a short time. Please wait a minute and try again.",
 };
+// eaglestays.ug expired on 8 December 2026. Set this to true once it is renewed
+// and loading again: the project card and every link come back together.
+const EAGLESTAYS_ONLINE: boolean = false;
+
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Verified accommodation booking platform digitising hospitality in the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"Duukar", body:"All-in-one business management for shops and service centres: point of sale, inventory, repair jobs, invoicing, finance and WhatsApp updates, with a portal where customers track their repairs.", href:"https://duukar.com", live:true },{ tag:"Live", title:"Repair Portal", body:"Our own customer site, built on Duukar: book a repair online, get a written quote on WhatsApp before any work starts, and request pickup anywhere in Kampala.", href:"https://care.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Flowly", body:"Business automation, workflow management, and productivity tools for growing teams.", href:"https://flowly.ug", live:true }];
 const CHARGERS = [
   { brand:"Apple", type:"USB-C", power:"30W, 61W, 70W, 87W, 96W, 140W" },
@@ -1283,6 +1287,8 @@ export default function Home() {
 
         /* ── PROJECTS ──────────────────────────────────────────────── */
         .projects-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:52px}
+        @media(min-width:1101px){.projects-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        @media(min-width:481px) and (max-width:1100px){.projects-grid.three>:last-child{grid-column:1 / -1}}
         .proj-card{border:1px solid var(--rule);border-radius:18px;padding:28px;display:flex;flex-direction:column;background:var(--white);transition:color 0.3s,background-color 0.3s,border-color 0.3s,box-shadow 0.3s,transform 0.3s,opacity 0.3s;position:relative;overflow:hidden}
         .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
         .proj-card:hover::before{opacity:1}
@@ -1676,6 +1682,7 @@ export default function Home() {
           .footer-top{grid-template-columns:1fr;gap:32px}
           .footer-bottom{flex-direction:column;align-items:flex-start}
           .about-nums{grid-template-columns:1fr 1fr}
+          .an:last-child{grid-column:1 / -1}
           .value-body{font-size:12px;line-height:1.65}
           .proj-body{font-size:12px;line-height:1.65}
           .sp-item{font-size:12px}
@@ -1836,8 +1843,8 @@ export default function Home() {
       <section id="repairs" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Repairs</div>
-          <h2 className="h2">Book a repair <b>request.</b></h2>
-          <p className="lead" style={{marginBottom:"40px"}}>Apple Mac, iPhone, iPad, or Windows laptop — submit a repair request and we'll log it, assign a technician, and keep you updated end-to-end.</p>
+          <h2 className="h2">Book <b>a repair.</b></h2>
+          <p className="lead" style={{marginBottom:"40px"}}>Tell us what's wrong with your Mac, iPhone, iPad or Windows laptop. We'll log it, assign a technician and keep you updated.</p>
           <div className="repair-feats">
             {[
               {icon:<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>, title:"ACMT-Certified Technicians", body:"Every Apple repair handled by ACMT-certified staff to factory standards."},
@@ -1934,7 +1941,7 @@ export default function Home() {
       <section id="services" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Services</div>
-          <h2 className="h2">Comprehensive IT solutions. <b>Professional expertise.</b></h2>
+          <h2 className="h2">Sales, repairs <b>and IT support.</b></h2>
           <p className="lead">From device supply to full ICT infrastructure, with support Monday to Saturday.</p>
           <div className="svc-layout">
             <div className="svc-sidebar">
@@ -1966,9 +1973,9 @@ export default function Home() {
           <div className="about-grid">
             <div>
               <div className="sec-label"><span className="sec-rule"/>About Us</div>
-              <h2 className="h2">A leading ICT & device solutions company <b>dedicated to Uganda.</b></h2>
-              <p className="about-body">Premium Apple and Windows devices, ACMT-certified repairs, and comprehensive ICT support — serving homes, SMEs, NGOs, and institutions across Uganda.</p>
-              <p className="about-body">We handle institutional procurement end-to-end: RFQs, compliance documentation, delivery, and after-sales support.</p>
+              <h2 className="h2">Computer sales, repairs and ICT supply <b>in Kampala.</b></h2>
+              <p className="about-body">We sell and repair Apple and Windows devices, and provide ICT support to homes, small businesses, NGOs and institutions across Uganda. ACMT-certified technicians handle our Apple repairs.</p>
+              <p className="about-body">For institutions, we handle RFQs, compliance documents, delivery and after-sales support.</p>
               <div className="about-nums">
                 {([["ACMT","Apple Certified",null],["Mon–Sat","8:00 AM – 5:00 PM",null],["6+","Service Lines","6"]] as [string,string,string|null][]).map(([v,l,t])=>(
                   <div key={l} className="an"><div className="an-val" data-target={t||undefined}>{v}</div><div className="an-label">{l}</div></div>
@@ -1999,9 +2006,9 @@ export default function Home() {
         <div className="wrap">
           <div className="products-intro">
             <div>
-              <div className="sec-label"><span className="sec-rule"/>Our Supply Chain</div>
-              <h2 className="h2">Premium IT products. <b>End-to-end support.</b></h2>
-              <p className="lead">Genuine products from leading global providers, delivered and configured with local expertise and competitive pricing.</p>
+              <div className="sec-label"><span className="sec-rule"/>Products</div>
+              <h2 className="h2">New and refurbished <b>computers.</b></h2>
+              <p className="lead">Genuine Apple, HP, Dell and Lenovo laptops and desktops, delivered and set up for you.</p>
             </div>
             <div className="depts">
               <div className="dept dept-new">
@@ -2190,8 +2197,8 @@ export default function Home() {
       <section id="team" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Our Team</div>
-          <h2 className="h2">Dedicated professionals. <b>Exceptional expertise.</b></h2>
-          <p className="lead">A dedicated team delivering IT solutions through expertise, integrity, and innovation.</p>
+          <h2 className="h2">Meet <b>the team.</b></h2>
+          <p className="lead">The people behind your repairs, quotations and deliveries.</p>
           <div className="team-grid">
             {TEAM.map(m=>(
               <div key={m.name} className="team-card">
@@ -2320,9 +2327,9 @@ export default function Home() {
       {/* ── PARTNERS ── */}
       <section className="sec-sm bg-w">
         <div className="wrap">
-          <div className="sec-label"><span className="sec-rule"/>Trusted Partners</div>
-          <h2 className="h2" style={{marginBottom:"12px"}}>We collaborate with <b>industry leaders.</b></h2>
-          <p className="lead">Strategic partnerships that allow us to deliver comprehensive solutions and exceptional service to our clients.</p>
+          <div className="sec-label"><span className="sec-rule"/>Brands</div>
+          <h2 className="h2" style={{marginBottom:"12px"}}>Brands <b>we work with.</b></h2>
+          <p className="lead">The computers, software and power backup we supply and support.</p>
           <div className="partners-grid">
             {PARTNERS.map(p=>(
               <div key={p.name} className="partner-card">
@@ -2339,10 +2346,10 @@ export default function Home() {
       <section id="projects" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Projects & Innovation</div>
-          <h2 className="h2">Practical digital work <b>beyond supply and repairs.</b></h2>
-          <p className="lead">Digital platforms and technology systems built by our in-house team.</p>
-          <div className="projects-grid">
-            {PROJECTS.map(p=>(
+          <h2 className="h2">Software <b>we have built.</b></h2>
+          <p className="lead">Websites and business apps made by our in-house team.</p>
+          <div className={`projects-grid${EAGLESTAYS_ONLINE?"":" three"}`}>
+            {PROJECTS.filter(p=>EAGLESTAYS_ONLINE||p.title!=="Eagle Stays").map(p=>(
               <div key={p.title} className={`proj-card${p.live?" feat":""}`}>
                 <span className={`proj-badge tag-${p.live?"live":"dev"}`}>{p.tag}</span>
                 <div className="proj-title">{p.title}</div>
@@ -2366,7 +2373,7 @@ export default function Home() {
                 <span style={{width:"20px",height:"1.5px",background:"var(--gold)",flexShrink:0,display:"block"}}/>
                 Bids & Institutional Supply
               </div>
-              <h2 className="h2 h2-w">Procurement-ready support for <b>institutions across Uganda.</b></h2>
+              <h2 className="h2 h2-w">ICT supply for <b>institutions across Uganda.</b></h2>
               <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant ICT supply, professional installation, and full procurement documentation for government, NGOs, schools, and private sector organisations, including RFQ/RFP/ITB responses and company certifications.</p>
               <div className="inst-actions">
                 <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>View Company Profile</a>
@@ -2433,10 +2440,10 @@ export default function Home() {
           <div className="contact-grid">
             <div>
               <div className="sec-label"><span className="sec-rule"/>Contact Us</div>
-              <h2 className="h2">We're here to help. <b>Get in touch.</b></h2>
-              <p className="lead">Reach out for quotations, repairs, institutional supply, or general technical assistance. We respond within 24 hours.</p>
+              <h2 className="h2">Get <b>in touch.</b></h2>
+              <p className="lead">Ask us about a quotation, a repair, institutional supply or technical help. We respond within 24 hours.</p>
               <div className="contact-facts">
-                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a>, <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
+                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a>, <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],...(EAGLESTAYS_ONLINE?[["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]]:[])] as [string, ReactNode][]).map(([l,v])=>(
                   <div key={String(l)} id={l==="Location" ? "Address" : undefined} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
@@ -2573,13 +2580,13 @@ export default function Home() {
               <a href="https://www.facebook.com/EagleInfoSolutions" target="_blank" rel="noopener noreferrer" className="f-lnk">Facebook</a>
               <a href="https://www.instagram.com/EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">Instagram</a>
               <a href="https://www.tiktok.com/@EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">TikTok</a>
-              <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>
+              {EAGLESTAYS_ONLINE&&<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>}
             </div>
           </div>
         </div>
         <div className="footer-bottom">
           <span className="f-copy">System built by Almeida @ 2026 all rights reserved</span>
-          <span className="f-sister">A sister initiative: <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">EagleStays.ug</a></span>
+          {EAGLESTAYS_ONLINE&&<span className="f-sister">A sister initiative: <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">EagleStays.ug</a></span>}
         </div>
       </footer>
 
