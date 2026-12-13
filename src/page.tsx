@@ -262,12 +262,12 @@ const CATALOG: Record<string,BrandCatalog> = {
         { model:"iPad mini 7th Gen",          year:"2024", chip:"A17 Pro", img:"/catalog/apple-ipad-mini-7th-gen-2024-a17-pro.jpg",      specs:"8.3\" · Apple Intelligence · Wi-Fi 6E · USB-C · Neural Engine", badge:"New" },
       ]},
       { title:"Mac mini", items:[
-        { model:"Mac mini",        year:"2018", chip:"Intel Core i3/i5/i7", img:"/catalog/apple-mac-mini-2018-intel-core-i3-i5-i7.jpg",  specs:"Up to 64GB RAM · Up to 2TB SSD · 4× USB-A · Thunderbolt 3 · HDMI 2.0" },
+        { model:"Mac mini",        year:"2018", chip:"Intel Core i3/i5/i7", img:"/catalog/apple-mac-mini-2018-intel-core-i3-i5-i7.jpg",  specs:"Up to 64GB RAM · Up to 2TB SSD · 4× Thunderbolt 3 · 2× USB-A · HDMI 2.0" },
         { model:"Mac mini",        year:"2020", chip:"Apple M1", img:"/catalog/apple-mac-mini-2020-apple-m1.jpg",              specs:"Up to 16GB · Up to 2TB SSD · 2× Thunderbolt/USB 4 · HDMI 2.0 · Wi-Fi 6", badge:"M1" },
         { model:"Mac mini",        year:"2023", chip:"Apple M2", img:"/catalog/mac-mini-m2.jpg",              specs:"Up to 24GB · Up to 2TB SSD · 2× Thunderbolt 4 · HDMI 2.1 · Wi-Fi 6E", badge:"M2" },
-        { model:"Mac mini",        year:"2023", chip:"Apple M2 Pro", img:"/catalog/mac-mini-m2.jpg",          specs:"Up to 32GB · Up to 8TB SSD · 3× Thunderbolt 4 · HDMI 2.1 · 10GbE LAN", badge:"M2 Pro" },
-        { model:"Mac mini",        year:"2024", chip:"Apple M4", img:"/catalog/apple-mac-mini-2024-apple-m4.jpg",              specs:"Up to 32GB · Up to 2TB SSD · 3× Thunderbolt 5 · HDMI 2.1 · Wi-Fi 6E", badge:"M4" },
-        { model:"Mac mini",        year:"2024", chip:"Apple M4 Pro", img:"/catalog/apple-mac-mini-2024-apple-m4.jpg",          specs:"Up to 64GB · Up to 8TB SSD · 3× Thunderbolt 5 · 10GbE LAN · Wi-Fi 6E", badge:"M4 Pro" },
+        { model:"Mac mini",        year:"2023", chip:"Apple M2 Pro", img:"/catalog/mac-mini-m2.jpg",          specs:"Up to 32GB · Up to 8TB SSD · 4× Thunderbolt 4 · HDMI 2.1 · Up to 10GbE LAN", badge:"M2 Pro" },
+        { model:"Mac mini",        year:"2024", chip:"Apple M4", img:"/catalog/apple-mac-mini-2024-apple-m4.jpg",              specs:"Up to 32GB · Up to 2TB SSD · 3× Thunderbolt 4 · HDMI 2.1 · Wi-Fi 6E", badge:"M4" },
+        { model:"Mac mini",        year:"2024", chip:"Apple M4 Pro", img:"/catalog/apple-mac-mini-2024-apple-m4.jpg",          specs:"Up to 64GB · Up to 8TB SSD · 3× Thunderbolt 5 · Up to 10GbE LAN · Wi-Fi 6E", badge:"M4 Pro" },
       ]},
       { title:"Mac Studio", items:[
         { model:"Mac Studio",      year:"2022", chip:"Apple M1 Max", img:"/catalog/apple-mac-studio-2022-apple-m1-max.jpg",          specs:"Up to 64GB · Up to 8TB SSD · 4× Thunderbolt 4 · HDMI 2.0 · 10GbE LAN", badge:"M1 Max" },
