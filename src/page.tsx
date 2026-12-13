@@ -30,9 +30,6 @@ const SERVICES = [
   { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"Genuine Adobe, Microsoft 365, Windows OS, and productivity licenses — sourced and supplied for professionals and institutions." },
 ];
 
-const PRODUCTS   = ["Laptops & Desktops","Apple Products","Tablets & iPads","Networking Equipment","Office Equipment","Power Solutions","Genuine Software Licenses","ICT Accessories","Windows Chargers & Adapters","External Hard Drives & Storage"];
-const BIDDING    = ["Preparing compliant RFQ / RFP / ITB responses","Technical & financial proposal preparation","Company profiles, policies & certifications","Timely delivery, installation & after-sales support"];
-const WHY        = [["Genuine Products","Verified products with full manufacturer warranty and authentic provenance."],["ACMT-Supported","Apple Certified Macintosh Technician validation on every Apple repair."],["Transparent Pricing","Competitive, clearly structured pricing with no hidden costs."],["Professional Docs","Complete compliance documentation for institutional and tender procurement."],["Reliable Delivery","Coordinated delivery, installation, and after-sales support included."]];
 const VALUES     = [{ title:"Reliable service", body:"Products and repairs you can depend on, delivered on time." },{ title:"Honest dealing", body:"You get a quote before any repair starts, and we follow the law in all our work." },{ title:"Skilled people", body:"Our team trains regularly to keep its skills up to date." }];
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"/George.jpg" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"/Rest.jpg" },{ name:"Kamuleo Dan", role:"Corporate Sales Executive", bio:"Looks after corporate and institutional clients, from quotations to delivery.", img:"/Dan.jpg" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"/Kakande.jpg" }];
 const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
@@ -67,10 +64,6 @@ const FORM_ERRORS: Record<string,string> = {
   "Invalid content detected": "Please remove any web links from your message and try again.",
   "Too many requests. Please try again later.": "You've sent several messages in a short time. Please wait a minute and try again.",
 };
-// eaglestays.ug expired on 8 December 2026. Set this to true once it is renewed
-// and loading again: the project card and every link come back together.
-const EAGLESTAYS_ONLINE: boolean = false;
-
 const PROJECTS   = [{ tag:"Live", title:"Eagle Stays", body:"Verified accommodation booking platform digitising hospitality in the Rwenzori region.", href:"https://eaglestays.ug", live:true },{ tag:"Live", title:"Duukar", body:"All-in-one business management for shops and service centres: point of sale, inventory, repair jobs, invoicing, finance and WhatsApp updates, with a portal where customers track their repairs.", href:"https://duukar.com", live:true },{ tag:"Live", title:"Repair Portal", body:"Our own customer site, built on Duukar: book a repair online, get a written quote on WhatsApp before any work starts, and request pickup anywhere in Kampala.", href:"https://care.eagleinfosolutions.com", live:true },{ tag:"Live", title:"Flowly", body:"Business automation, workflow management, and productivity tools for growing teams.", href:"https://flowly.ug", live:true }];
 const CHARGERS = [
   { brand:"Apple", type:"USB-C", power:"30W, 61W, 70W, 87W, 96W, 140W" },
@@ -105,8 +98,25 @@ const ACCESSORIES = [
       { label:"", items:["Laptop sleeves","Leather executive laptop bags","Laptop backpacks"] },
     ] },
 ];
+/* Accessories group. On phones the list folds away behind its title; wider screens always show it. */
+function AccFold({ id, title, icon, className, children }: { id: string; title: string; icon: ReactNode; className: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`${className} acc-fold${open ? " open" : ""}`}>
+      <div className="acc-card-head">
+        <span className="acc-icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{icon}</svg></span>
+        <h4 className="acc-card-title">{title}</h4>
+        <button type="button" className="acc-fold-btn" aria-expanded={open} aria-controls={`acc-${id}`} aria-label={`${open ? "Hide" : "Show"} ${title.toLowerCase()}`} onClick={() => setOpen(o => !o)}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div id={`acc-${id}`} className="acc-fold-body">{children}</div>
+    </div>
+  );
+}
+
 const INDUSTRIES = ["Schools & Universities","NGOs & Development Partners","SMEs & Startups","Corporate Offices","Government Entities","Retail & Service Businesses"];
-const INST_FEATS = [{ title:"Quotation Support", body:"Accurate quotations with full specifications and commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"RFQ, EOI, and ITB responses with compliance documentation and certifications handled end-to-end.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Supply, deployment, and full technical setup at your location, anywhere in Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive technical follow-up post-delivery.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
+const INST_FEATS = [{ title:"Quotation Support", body:"Accurate quotations with full specifications and commercial structure for organisational procurement.", icon:<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></> },{ title:"Tender Readiness", body:"RFQ, EOI and ITB responses, with technical and financial proposals, compliance documents and certifications.", icon:<><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></> },{ title:"Delivery & Installation", body:"Supply, deployment, and full technical setup at your location, anywhere in Uganda.", icon:<><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></> },{ title:"After-Sales Support", body:"Warranty management, scheduled maintenance, and responsive technical follow-up post-delivery.", icon:<><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.18 2 2 0 014 .03h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></> }];
 
 const SVC_ICONS = [
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
@@ -1201,6 +1211,7 @@ export default function Home() {
         .acc-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
         .acc-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--gold-subtle,rgba(201,162,39,0.12));color:#8a6d12;flex:none}
         .acc-card-title{margin:0;font-size:16px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+        .acc-fold-btn{display:none}
         .acc-group + .acc-group{margin-top:14px}
         .acc-group-label{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
         .acc-list{list-style:none;margin:0;padding:0}
@@ -1244,21 +1255,6 @@ export default function Home() {
         .svc-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 
         /* ── SUPPLY CHAIN ──────────────────────────────────────────── */
-        .supply-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:52px}
-        .supply-panel{background:var(--white);border:1px solid var(--rule);border-radius:16px;padding:32px}
-        .sp-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-0.01em}
-        .sp-sub{font-size:13px;font-weight:400;color:var(--ink-3);margin-bottom:20px}
-        .sp-list{display:flex;flex-direction:column;gap:10px}
-        .sp-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--ink-2)}
-        .sp-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
-        .why-panel{background:var(--ink);border:1px solid rgba(201,162,39,0.25);border-radius:20px;padding:36px;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.15)}
-        .why-panel::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.15),transparent 65%)}
-        .why-panel::after{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,rgba(201,162,39,0.03),transparent);pointer-events:none}
-        .why-title{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:6px;letter-spacing:-0.01em;position:relative;z-index:1}
-        .why-sub{font-size:13px;font-weight:400;color:rgba(255,255,255,0.75);margin-bottom:20px;position:relative;z-index:1}
-        .why-list{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
-        .why-item-t{font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);margin-bottom:3px}
-        .why-item-d{font-size:12px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.7}
 
         /* ── TEAM ──────────────────────────────────────────────────── */
         .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
@@ -1287,8 +1283,6 @@ export default function Home() {
 
         /* ── PROJECTS ──────────────────────────────────────────────── */
         .projects-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:52px}
-        @media(min-width:1101px){.projects-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
-        @media(min-width:481px) and (max-width:1100px){.projects-grid.three>:last-child{grid-column:1 / -1}}
         .proj-card{border:1px solid var(--rule);border-radius:18px;padding:28px;display:flex;flex-direction:column;background:var(--white);transition:color 0.3s,background-color 0.3s,border-color 0.3s,box-shadow 0.3s,transform 0.3s,opacity 0.3s;position:relative;overflow:hidden}
         .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
         .proj-card:hover::before{opacity:1}
@@ -1612,7 +1606,6 @@ export default function Home() {
           .depts{gap:16px}
           .acc-grid{grid-template-columns:1fr 1fr}
 
-          .supply-grid{grid-template-columns:1fr 1fr}
           .team-grid{grid-template-columns:1fr 1fr}
           .partners-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:1fr 1fr}
           .footer-top{grid-template-columns:1fr 1fr;gap:36px}
@@ -1631,8 +1624,8 @@ export default function Home() {
           .hero-actions{gap:10px;margin-bottom:28px}
           .hero-photo{aspect-ratio:4/5}
           .products-intro{grid-template-columns:1fr;gap:28px}
-          .photo-row-3{grid-template-columns:1fr 1fr;gap:10px}
-          .photo-row-3 figure:first-child{grid-column:1/-1}
+          .photo-row-3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 6px;scroll-padding:0 var(--pad)}
+          .photo-row-3 figure{scroll-snap-align:start}
           .photo-row figcaption,.dept-photos figcaption{font-size:11px;padding:9px 10px}
           .depts{grid-template-columns:1fr;gap:28px}
           .acc-grid{grid-template-columns:1fr}
@@ -1646,6 +1639,17 @@ export default function Home() {
           .acc-table td::before{content:attr(data-label) ": ";color:var(--ink-3)}
           .acc-table td.acc-muted{display:none}
           .acc-block{padding:22px 18px}
+          .acc-grid{gap:10px}.acc-chargers{margin-bottom:10px}
+          .acc-fold{padding:0 16px}
+          .acc-fold .acc-card-head{position:relative;margin:0;padding:13px 0}
+          .acc-fold-btn{display:grid;place-items:center;margin-left:auto;width:24px;height:24px;padding:0;border:0;background:none;color:#8a6d12;cursor:pointer}
+          .acc-fold-btn::after{content:"";position:absolute;inset:0 -16px}
+          .acc-fold-btn:focus-visible{outline:none}
+          .acc-fold-btn:focus-visible::after{outline:2px solid #8a6d12;outline-offset:-2px;border-radius:14px}
+          .acc-fold-btn svg{transition:transform 0.2s}
+          .acc-fold.open .acc-fold-btn svg{transform:rotate(180deg)}
+          .acc-fold-body{display:none;padding-bottom:16px}
+          .acc-fold.open .acc-fold-body{display:block}
           .dept-photos{grid-template-columns:1fr 1fr;gap:10px}
           .hero-photo img{object-position:center}
           .hero-photo-wrap{padding:12px 6px}
@@ -1661,7 +1665,6 @@ export default function Home() {
           .svc-content{padding:24px}
           .svc-title{font-size:22px}
           .svc-body{font-size:14px;line-height:1.72;margin-bottom:24px}
-          .supply-grid{grid-template-columns:1fr}
           .team-grid{grid-template-columns:1fr 1fr}
           .products-visual{grid-template-columns:1fr 1fr;gap:10px}
           .pv-card{padding:16px 12px 14px}
@@ -1677,7 +1680,8 @@ export default function Home() {
           .pv-view-btn{font-size:9px;padding:5px 8px;margin-top:8px;width:100%;box-sizing:border-box;letter-spacing:0.04em}
           .partners-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:1fr 1fr}
           .mid-grid{grid-template-columns:1fr}
-          .ind-chips{grid-template-columns:1fr}
+          .mid-panel{padding:26px 20px}
+          .ind-chips{gap:8px;margin-top:18px}.ind-chip{padding:10px 12px;font-size:12px}
           .frow{grid-template-columns:1fr}
           .footer-top{grid-template-columns:1fr;gap:32px}
           .footer-bottom{flex-direction:column;align-items:flex-start}
@@ -1685,11 +1689,12 @@ export default function Home() {
           .an:last-child{grid-column:1 / -1}
           .value-body{font-size:12px;line-height:1.65}
           .proj-body{font-size:12px;line-height:1.65}
-          .sp-item{font-size:12px}
-          .why-item-d{font-size:11px}
         }
         @media(max-width:480px){
-          .team-grid,.partners-grid,.projects-grid{grid-template-columns:1fr}
+          .projects-grid{grid-template-columns:1fr}
+          .team-grid{gap:12px;margin-top:32px}.team-body{padding:14px 12px}.team-name{font-size:14px}.team-role{margin-bottom:0}
+          .partners-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+          .partner-card{padding:14px 10px 12px;gap:6px}.partner-logo{height:30px}.partner-logo svg,.partner-logo img{max-height:28px}
           .hero-h1{font-size:28px}
           .hero-body{font-size:14px;line-height:1.65}
           .hero-contact-bar .hero-contact-item:nth-child(n+2){display:none}
@@ -1705,7 +1710,6 @@ export default function Home() {
           .value-body{font-size:11px}
           .team-bio{display:none}
           .partner-desc{display:none}
-          .why-item-d{display:none}
         }
 
         /* ── SCROLL TO TOP ──────────────────────────────────────────── */
@@ -1867,7 +1871,7 @@ export default function Home() {
               <div className="bench-title">From our bench</div>
               <p className="bench-sub">Real faults on customers' machines before we repaired them.</p>
             </div>
-            <div className="photo-row photo-row-3">
+            <div className="photo-row photo-row-3" tabIndex={0} role="group" aria-label="Photos of faults from our repair bench">
               <figure className="sec-photo">
                 <img src="/repair-liquid.jpg" alt="Liquid damage and corrosion spread across the logic board inside a MacBook" width={800} height={600} loading="lazy" decoding="async"/>
                 <figcaption>Liquid damage inside a MacBook</figcaption>
@@ -2052,11 +2056,7 @@ export default function Home() {
                 </div>
                 <a className="dept-link" href="https://api.whatsapp.com/send/?phone=256772006344&text=Hello%20Eagle%20Info%20Solutions%2C%20I%20am%20looking%20for%20an%20accessory." target="_blank" rel="noopener noreferrer">Ask for your model on WhatsApp →</a>
               </div>
-              <div className="acc-chargers">
-                <div className="acc-card-head">
-                  <span className="acc-icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 01-12 0z"/><path d="M12 18v4"/></svg></span>
-                  <h4 className="acc-card-title">Laptop chargers</h4>
-                </div>
+              <AccFold id="chargers" title="Laptop chargers" className="acc-chargers" icon={<><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 01-12 0z"/><path d="M12 18v4"/></>}>
                 <table className="acc-table">
                   <thead><tr><th scope="col">Brand</th><th scope="col">Connector</th><th scope="col">Power</th></tr></thead>
                   <tbody>
@@ -2070,21 +2070,17 @@ export default function Home() {
                   </tbody>
                 </table>
                 <p className="acc-note">Also in stock: laptop power cables. Not sure which charger fits? Send us your laptop model on WhatsApp.</p>
-              </div>
+              </AccFold>
               <div className="acc-grid">
                 {ACCESSORIES.map(c => (
-                  <div key={c.key} className="acc-card">
-                    <div className="acc-card-head">
-                      <span className="acc-icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{c.icon}</svg></span>
-                      <h4 className="acc-card-title">{c.title}</h4>
-                    </div>
+                  <AccFold key={c.key} id={c.key} title={c.title} icon={c.icon} className="acc-card">
                     {c.groups.map((g, i) => (
                       <div key={i} className="acc-group">
                         {g.label && <div className="acc-group-label">{g.label}</div>}
                         <ul className="acc-list">{g.items.map(t => <li key={t}>{t}</li>)}</ul>
                       </div>
                     ))}
-                  </div>
+                  </AccFold>
                 ))}
               </div>
             </div>
@@ -2169,27 +2165,6 @@ export default function Home() {
             <p className="pv-popular-note">Prices on request. Tap a model to see its specifications and, where listed, its current price.</p>
           </div>
 
-          <div className="supply-grid">
-            <div className="supply-panel">
-              <div className="sp-title">Products We Supply</div>
-              <div className="sp-sub">Premium IT products from leading global brands</div>
-              <div className="sp-list">{PRODUCTS.map(p=><div key={p} className="sp-item"><span className="sp-dot"/>{p}</div>)}</div>
-            </div>
-            <div className="supply-panel">
-              <div className="sp-title">Bidding Services</div>
-              <div className="sp-sub">End-to-end bid management and proposal development</div>
-              <div className="sp-list">{BIDDING.map(b=><div key={b} className="sp-item"><span className="sp-dot"/>{b}</div>)}</div>
-            </div>
-            <div className="why-panel">
-              <div className="why-title">Why Choose Us</div>
-              <div className="why-sub">Our commitment to quality and customer satisfaction</div>
-              <div className="why-list">
-                {WHY.map(([t,d])=>(
-                  <div key={t}><div className="why-item-t">{t}</div><div className="why-item-d">{d}</div></div>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -2348,8 +2323,8 @@ export default function Home() {
           <div className="sec-label"><span className="sec-rule"/>Projects & Innovation</div>
           <h2 className="h2">Software <b>we have built.</b></h2>
           <p className="lead">Websites and business apps made by our in-house team.</p>
-          <div className={`projects-grid${EAGLESTAYS_ONLINE?"":" three"}`}>
-            {PROJECTS.filter(p=>EAGLESTAYS_ONLINE||p.title!=="Eagle Stays").map(p=>(
+          <div className="projects-grid">
+            {PROJECTS.map(p=>(
               <div key={p.title} className={`proj-card${p.live?" feat":""}`}>
                 <span className={`proj-badge tag-${p.live?"live":"dev"}`}>{p.tag}</span>
                 <div className="proj-title">{p.title}</div>
@@ -2374,7 +2349,7 @@ export default function Home() {
                 Bids & Institutional Supply
               </div>
               <h2 className="h2 h2-w">ICT supply for <b>institutions across Uganda.</b></h2>
-              <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant ICT supply, professional installation, and full procurement documentation for government, NGOs, schools, and private sector organisations, including RFQ/RFP/ITB responses and company certifications.</p>
+              <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant supply of ICT and office equipment, professional installation, and full procurement documentation for government, NGOs, schools, and private sector organisations, including RFQ/RFP/ITB responses and company certifications.</p>
               <div className="inst-actions">
                 <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>View Company Profile</a>
                 <button className="btn-ghost-dark" onClick={()=>scrollTo("contact")}>Request Institutional Support</button>
@@ -2443,7 +2418,7 @@ export default function Home() {
               <h2 className="h2">Get <b>in touch.</b></h2>
               <p className="lead">Ask us about a quotation, a repair, institutional supply or technical help. We respond within 24 hours.</p>
               <div className="contact-facts">
-                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a>, <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],...(EAGLESTAYS_ONLINE?[["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]]:[])] as [string, ReactNode][]).map(([l,v])=>(
+                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a>, <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
                   <div key={String(l)} id={l==="Location" ? "Address" : undefined} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
@@ -2580,13 +2555,13 @@ export default function Home() {
               <a href="https://www.facebook.com/EagleInfoSolutions" target="_blank" rel="noopener noreferrer" className="f-lnk">Facebook</a>
               <a href="https://www.instagram.com/EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">Instagram</a>
               <a href="https://www.tiktok.com/@EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">TikTok</a>
-              {EAGLESTAYS_ONLINE&&<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>}
+              <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>
             </div>
           </div>
         </div>
         <div className="footer-bottom">
           <span className="f-copy">System built by Almeida @ 2026 all rights reserved</span>
-          {EAGLESTAYS_ONLINE&&<span className="f-sister">A sister initiative: <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">EagleStays.ug</a></span>}
+          <span className="f-sister">A sister initiative: <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">EagleStays.ug</a></span>
         </div>
       </footer>
 
