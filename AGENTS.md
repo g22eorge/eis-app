@@ -32,8 +32,8 @@ Never invent facts: prices, wattages, warranty terms, staff names, opening hours
 - `src/route-meta.json` holds the title, description and share tags for each route.
 - `src/products.ts` + `src/products.json` hold the products and prices (see "Products and prices" below).
 - `public/` holds images, `og-image.png` (the share card), `sitemap.xml`, `robots.txt`, `_redirects`, legal pages and the company profile PDF.
-- `netlify/functions/contact.js` is the contact form email sender. It needs the SMTP env vars.
-- `server/` + `Dockerfile` + `docker-compose.yml` + `deploy/` are the self-hosted copy of the site (Express + nginx).
+- `netlify/functions/contact.js` is the contact form email sender. The VPS runs this same file. It needs the SMTP env vars (see "Contact form email" below).
+- `server/` + `Dockerfile` + `docker-compose.yml` + `deploy/` run the live site on the VPS (Express + nginx).
 - `docs/redesign-plan.md` holds design notes. `docs/Eagle products sheet.csv` is a copy of the products sheet.
 
 ### Routes
@@ -62,25 +62,39 @@ Always run `bun run lint` and `bun run build` before you commit. **`dist/` is co
 
 ## Deploying
 
-The live site is served in two places. Both must be updated.
+**The live site runs on the owner's VPS** (since 13 December 2026). Pushing to `main` updates www.eagleinfosolutions.com within a few minutes, so never push without the owner's yes.
 
 1. **GitHub Actions** (`.github/workflows/deploy.yml`) runs on every push to `main`. Its jobs are "Lint and build", "Build and push image" (to GHCR) and "Deploy to server" (over SSH, then docker compose).
-   - It needs these repo secrets: `SERVER_HOST`, `SERVER_USER`, `SERVER_PORT`, `SERVER_SSH_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`.
+   - It needs these repo secrets: `SERVER_HOST`, `SERVER_USER`, `SERVER_PORT`, `SERVER_SSH_KEY`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`. `SMTP_PORT` is optional (465 if not set).
    - Watch a run with `gh run list --branch main --limit 1`, then `gh run watch <id> --exit-status`.
-2. **Netlify** serves www.eagleinfosolutions.com. The folder is already linked (`.netlify/`), and the owner must be logged in to the Netlify CLI.
+   - The VPS is shared with other apps. Its nginx and its certificate service (in the MRMS project) belong to those projects. See the comments in `docker-compose.yml` and `deploy/edge/eis-web.conf`.
+2. **Netlify** no longer serves the live site. It is used for three things:
+   - **DNS** for eagleinfosolutions.com. **Never close the Netlify account or remove the domain from it**: the website, the repair portal and email all depend on it.
+   - **Previews** to show the owner before a change goes live.
+   - **A backup copy** of the site, in case the VPS goes down.
+
+   The folder is already linked (`.netlify/`), and the owner must be logged in to the Netlify CLI.
    ```bash
    # preview first (gives a unique URL to show the owner)
    npx --yes netlify-cli@27.23.1 deploy --no-build --dir=dist --functions=netlify/functions
-   # production, only after the owner says yes
+   # backup copy, only after the owner says yes
    npx --yes netlify-cli@27.23.1 deploy --prod --no-build --dir=dist --functions=netlify/functions
    ```
 
 **Full release, in order:**
 1. Lint and build.
-2. Netlify preview. Show the owner the preview URL.
-3. On approval: commit, `git push origin main`, then the Netlify `--prod` deploy.
-4. Check that the live page loads.
-5. Check that all 3 GitHub Actions jobs pass.
+2. Netlify preview. Show the owner the preview URL. Changes nobody can see on the page can skip this, but still need the owner's yes.
+3. On approval: commit, then `git push origin main`. This updates the live site.
+4. Check that all 3 GitHub Actions jobs pass.
+5. Check that the live page loads and its `assets/index-*.js` matches `dist/`.
+6. Update the Netlify backup copy with the `--prod` command.
+
+### Contact form email
+
+- The form sends through **Zoho** (`smtp.zoho.com`), signed in as `info@eagleinfosolutions.com`, and delivers to the same address.
+- The password is the repo secret `SMTP_PASS`. If it is changed or deleted in Zoho, save the new one in GitHub and run the deploy again. The owner enters passwords, never the assistant.
+- Netlify still has settings for an old mail server that no longer exists, so the form **cannot send from previews or the backup copy**. Test sending on the live site only.
+- Messages under 10 characters are refused on purpose. So are ones that look like spam, such as those with an `http://` or bit.ly link.
 
 ## Products and prices (Google Sheet)
 
