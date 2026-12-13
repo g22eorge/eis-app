@@ -31,6 +31,7 @@ Never invent facts: prices, wattages, warranty terms, staff names, opening hours
 - `src/faq.json` holds the FAQ questions and answers. The page and Google's FAQ data both read it.
 - `src/route-meta.json` holds the title, description and share tags for each route.
 - `src/products.ts` + `src/products.json` hold the products and prices (see "Products and prices" below).
+- `src/analytics.ts` counts visits and button taps through **Umami Cloud** (the owner's account, no cookies). It runs on the live site only. If it starts recording anything new, update "Visitor Numbers" in `public/privacy.html`.
 - `public/` holds images, `og-image.png` (the share card), `sitemap.xml`, `robots.txt`, `_redirects`, legal pages and the company profile PDF.
 - `netlify/functions/contact.js` is the contact form email sender. The VPS runs this same file. It needs the SMTP env vars (see "Contact form email" below).
 - `server/` + `Dockerfile` + `docker-compose.yml` + `deploy/` run the live site on the VPS (Express + nginx).

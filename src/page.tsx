@@ -3,6 +3,7 @@ import ROUTE_META from "./route-meta.json";
 import FAQ from "./faq.json";
 import { useProducts, popularToday, BRAND_NAME, PRICE_SECTION, PRICE_NOTE, type ProductRow, type BrandKey } from "./products";
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
+import { trackEvent } from "./analytics";
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
@@ -994,6 +995,7 @@ export default function Home() {
           setFState("idle");
         } else {
           setFState("done");
+          trackEvent("Contact form sent");
         }
       })
       .catch((err) => {
