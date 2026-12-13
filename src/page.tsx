@@ -24,7 +24,7 @@ const waLink = (text: string) => `https://api.whatsapp.com/send/?phone=${WHATSAP
 const SERVICES = [
   { num:"01", short:"Device Sales",  title:"Device Sales — Apple & Windows",      tag:"Supply",          body:"Brand-new and certified-refurbished Apple and Windows devices — sourced, configured, and delivered with full warranty, including a 6-month warranty on refurbished devices." },
   { num:"02", short:"Repairs",        title:"Apple & Windows Computer Repairs",     tag:"Certified",       body:"ACMT-certified technicians handling Apple and Windows repairs at factory level — screens, logic boards, batteries, and data recovery." },
-  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"24/7 Support",    body:"System setup, technical advisory, and scheduled maintenance keeping your office running — backed by 24/7 support." },
+  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"Support",         body:"System setup, technical advisory, and scheduled maintenance to keep your office running. Our team is available Monday to Saturday, 8:00 AM to 5:00 PM." },
   { num:"04", short:"Networking",    title:"Network & ICT Infrastructure",         tag:"Infrastructure",  body:"LAN, Wi-Fi, structured cabling, and full ICT infrastructure — designed, supplied, and deployed across Uganda." },
   { num:"05", short:"Power",         title:"Power & Backup Solutions",             tag:"Power",           body:"UPS systems, surge protectors, and backup power installed to keep operations running through power instability." },
   { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"Genuine Adobe, Microsoft 365, Windows OS, and productivity licenses — sourced and supplied for professionals and institutions." },
@@ -1826,8 +1826,8 @@ export default function Home() {
       {/* ── TICKER ── */}
       <div className="ticker">
         <div className="ticker-track">
-          {["Eagle Info Solutions","Apple & Windows Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Windows Accessories","24/7 Support","Kampala Uganda","eagleinfosolutions.com",
-            "Eagle Info Solutions","Apple & Windows Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Windows Accessories","24/7 Support","Kampala Uganda","eagleinfosolutions.com"
+          {["Eagle Info Solutions","Apple & Windows Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Windows Accessories","Open Monday to Saturday","Kampala Uganda","eagleinfosolutions.com",
+            "Eagle Info Solutions","Apple & Windows Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Windows Accessories","Open Monday to Saturday","Kampala Uganda","eagleinfosolutions.com"
           ].map((t,i)=><span key={i} className="ticker-item">{t} <span className="ticker-sep">·</span></span>)}
         </div>
       </div>
@@ -1935,7 +1935,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Services</div>
           <h2 className="h2">Comprehensive IT solutions. <b>Professional expertise.</b></h2>
-          <p className="lead">Tailored services backed by 24/7 support, from device supply to full ICT infrastructure.</p>
+          <p className="lead">From device supply to full ICT infrastructure, with support Monday to Saturday.</p>
           <div className="svc-layout">
             <div className="svc-sidebar">
               {SERVICES.map((s,i)=>(
@@ -1970,7 +1970,7 @@ export default function Home() {
               <p className="about-body">Premium Apple and Windows devices, ACMT-certified repairs, and comprehensive ICT support — serving homes, SMEs, NGOs, and institutions across Uganda.</p>
               <p className="about-body">We handle institutional procurement end-to-end: RFQs, compliance documentation, delivery, and after-sales support.</p>
               <div className="about-nums">
-                {([["ACMT","Apple Certified",null],["24/7","Support Available",null],["6+","Service Lines","6"]] as [string,string,string|null][]).map(([v,l,t])=>(
+                {([["ACMT","Apple Certified",null],["Mon–Sat","8:00 AM – 5:00 PM",null],["6+","Service Lines","6"]] as [string,string,string|null][]).map(([v,l,t])=>(
                   <div key={l} className="an"><div className="an-val" data-target={t||undefined}>{v}</div><div className="an-label">{l}</div></div>
                 ))}
               </div>
