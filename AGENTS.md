@@ -44,6 +44,10 @@ The site is one page with sections. Each section also has its own URL so it can 
 
 `scripts/prerender-meta.mjs` runs after the build. It writes `dist/<route>.html` for each route, with the right title and share tags from `route-meta.json`. It also adds the FAQPage structured data from `faq.json`.
 
+**Repair pages** (`/macbook-repair-kampala` and four more) are separate pages, not sections of the main one. `repair-page.html` is their frame, `src/repair-pages/pages.json` holds titles, photos and links, `src/repair-pages/<slug>.html` holds each page's text, and `src/repair-page.css` their styles. `scripts/build-repair-pages.mjs` writes `dist/<slug>.html` after the build, so see them with `bun run build` and `bun run preview`, not `bun run dev`. To add one, add it to `pages.json`, write its text file and add it to `public/sitemap.xml`.
+
+Repair prices live in **`src/repair-prices.json`**. The Repairs section and the repair pages both read it.
+
 **To add a route:**
 1. Add it to `route-meta.json`.
 2. Add the section id in `page.tsx`.

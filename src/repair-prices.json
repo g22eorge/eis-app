@@ -1,0 +1,20 @@
+{
+  "apple": [
+    {"name": "MacBook screen replacement", "from": "320,000"},
+    {"name": "MacBook battery replacement", "from": "150,000"},
+    {"name": "MacBook keyboard replacement", "from": "200,000"},
+    {"name": "iPhone screen replacement", "from": "80,000"},
+    {"name": "iPhone battery replacement", "from": "50,000"},
+    {"name": "iPad screen replacement", "from": "200,000"},
+    {"name": "Water damage repairs", "from": "120,000"}
+  ],
+  "windows": [
+    {"name": "Laptop screen replacement", "from": "200,000"},
+    {"name": "Battery replacement", "from": "100,000"},
+    {"name": "Keyboard replacement", "from": "70,000"},
+    {"name": "RAM / SSD upgrade (labour)", "from": "50,000"},
+    {"name": "OS installation & setup", "from": "35,000"},
+    {"name": "Virus removal & cleanup", "from": "25,000"},
+    {"name": "Water damage repairs", "from": "120,000"}
+  ]
+}

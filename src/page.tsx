@@ -1,6 +1,8 @@
 "use client";
 import ROUTE_META from "./route-meta.json";
 import FAQ from "./faq.json";
+import REPAIR_PRICES from "./repair-prices.json";
+import REPAIR_PAGES from "./repair-pages/pages.json";
 import { useProducts, popularToday, BRAND_NAME, PRICE_SECTION, PRICE_NOTE, type ProductRow, type BrandKey } from "./products";
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { trackEvent } from "./analytics";
@@ -165,15 +167,7 @@ const REPAIR_PRICING = [
     sub: "MacBook · iPhone · iPad · iMac",
     accent: "#1d1d1f",
     waMsg: "Hi Eagle Info Solutions,\n\nI need an Apple device repair. Could you advise on pricing and availability?\n\nThank you.",
-    items: [
-      { name:"MacBook screen replacement",   from:"320,000" },
-      { name:"MacBook battery replacement",  from:"150,000" },
-      { name:"MacBook keyboard replacement", from:"200,000" },
-      { name:"iPhone screen replacement",    from:"80,000"  },
-      { name:"iPhone battery replacement",   from:"50,000"  },
-      { name:"iPad screen replacement",      from:"200,000" },
-      { name:"Water damage repairs",         from:"120,000" },
-    ],
+    items: REPAIR_PRICES.apple,
   },
   {
     key: "windows",
@@ -181,15 +175,7 @@ const REPAIR_PRICING = [
     sub: "Laptop · Desktop · All-in-One",
     accent: "#0078D4",
     waMsg: "Hi Eagle Info Solutions,\n\nI need a Windows PC repair. Could you advise on pricing and availability?\n\nThank you.",
-    items: [
-      { name:"Laptop screen replacement",    from:"200,000" },
-      { name:"Battery replacement",          from:"100,000" },
-      { name:"Keyboard replacement",         from:"70,000"  },
-      { name:"RAM / SSD upgrade (labour)",   from:"50,000"  },
-      { name:"OS installation & setup",      from:"35,000"  },
-      { name:"Virus removal & cleanup",      from:"25,000"  },
-      { name:"Water damage repairs",          from:"120,000" },
-    ],
+    items: REPAIR_PRICES.windows,
   },
 ];
 
@@ -1568,6 +1554,9 @@ export default function Home() {
         .rp-enquire-wa:hover{border-color:#1a9c4e;background:rgba(37,211,102,0.06)}
         .rp-track{font-size:14px;font-weight:600;color:#8a6d12;text-decoration:none}
         .rp-track:hover{text-decoration:underline}
+        .rp-guides{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:18px}
+        .rp-guides a{font-size:14px;font-weight:600;color:var(--gold-deep);text-decoration:none;padding:10px 0}
+        .rp-guides a:hover{text-decoration:underline}
         .rp-note{font-size:12px;color:var(--ink-4);text-align:center;margin:16px 0 0;line-height:1.6}
         @media(max-width:640px){.rp-grid{grid-template-columns:1fr}}
 
@@ -1929,6 +1918,9 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <nav className="rp-guides" aria-label="Repair guides">
+              {REPAIR_PAGES.map(p=><a key={p.slug} href={`/${p.slug}`}>{p.nav}</a>)}
+            </nav>
             <p className="rp-note">All prices are starting from in UGX and vary by device model and condition. Final quote confirmed after in-person assessment.</p>
           </div>
 
