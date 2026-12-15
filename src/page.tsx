@@ -37,7 +37,7 @@ const VALUES     = [{ title:"Reliable service", body:"Products and repairs you c
 const TEAM       = [{ name:"George Bwambale", role:"Director / CEO & Chief Technical Lead", bio:"Leading the company vision with technical expertise and innovative solutions.", img:"/George.jpg" },{ name:"Rest Mbambu", role:"Administrator & Accounts Assistant", bio:"Manages client communication, invoicing, and day-to-day office operations.", img:"/Rest.jpg" },{ name:"Kamuleo Dan", role:"Corporate Sales Executive", bio:"Looks after corporate and institutional clients, from quotations to delivery.", img:"/Dan.jpg" },{ name:"Kakande Karim Kawooya", role:"Field Operations Lead", bio:"Handles deliveries, field operations, customer engagements, and on-site support.", img:"/Kakande.jpg" }];
 const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"Apple", desc:"ACMT-certified Apple repairs",
-    logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="38" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg> },
+    logo:<svg aria-hidden="true" className="logo-mono" viewBox="0 0 24 24" height="38" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg> },
   { name:"Microsoft", desc:"Genuine software & Microsoft 365 licensing",
     logo:<svg aria-hidden="true" viewBox="0 0 21 21" height="36"><rect x="0" y="0" width="10" height="10" fill="#f25022"/><rect x="11" y="0" width="10" height="10" fill="#7fba00"/><rect x="0" y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg> },
   { name:"Dell", desc:"Business laptops, desktops & workstations",
@@ -49,7 +49,7 @@ const PARTNERS: {name:string;desc:string;logo:ReactNode}[] = [
   { name:"Adobe", desc:"Creative Cloud & document licensing",
     logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="40" fill="#DA1F26"><path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.884L24 22.624Z"/></svg> },
   { name:"Kaspersky", desc:"Endpoint protection & cybersecurity",
-    logo:<svg aria-hidden="true" viewBox="0 0 24 24" height="38" fill="#000"><path d="M10.812 12.014c0 .91-.555 1.34-1.25 1.34h-.424v-.546h.392c.419 0 .698-.226.698-.794 0-.563-.264-.844-.71-.844-.43 0-.738.265-.738.833v2.282H8.2v-3.589h.58v.309h.082a.94.94 0 0 1 .776-.375c.64 0 1.174.463 1.174 1.384zm-3.804-.237l-.386-.039c-.304-.027-.464-.11-.464-.287 0-.21.204-.33.497-.33.303 0 .496.143.512.347h.557c-.022-.518-.424-.838-1.064-.838-.645 0-1.08.342-1.08.843 0 .42.264.69.865.75l.392.039c.237.022.397.072.397.298 0 .204-.15.352-.54.352-.361 0-.539-.163-.601-.382H5.49c.06.5.481.89 1.203.89.678 0 1.12-.359 1.12-.888 0-.469-.31-.706-.805-.755zm6.047.753c-.091.208-.308.366-.616.366-.425 0-.739-.276-.739-.871 0-.568.292-.882.744-.882.403 0 .634.242.657.606h-1.043v.42h1.61v-.277c0-.766-.507-1.262-1.23-1.262-.672 0-1.317.457-1.317 1.395 0 .937.645 1.395 1.318 1.395.615 0 1.054-.38 1.19-.89zm-9.127-1.9c-.634 0-1.108.33-1.163.838h.623c.044-.188.215-.325.54-.325.42 0 .557.22.557.49v.91c-.237.27-.513.397-.788.397-.287 0-.486-.138-.486-.386 0-.237.155-.386.452-.386h.464v-.419h-.48c-.662 0-1.031.331-1.031.838 0 .474.358.833.948.833.331 0 .623-.133.838-.292h.083v.226h.579v-1.776c0-.656-.447-.948-1.136-.948zM0 13.354h.579v-3.64H0zm2.432-2.658h-.706l-.844 1.108v.348l.866 1.202h.717L1.45 11.975zm20.928 0l-.474 1.053c-.116.254-.226.502-.259.667h-.083c-.033-.165-.148-.408-.264-.661l-.474-1.059h-.64l1.114 2.387-.552 1.202h.618L24 10.696zm-2.322 0l-.474 1.053c-.116.254-.226.502-.259.667h-.083c-.033-.165-.148-.408-.264-.661l-.474-1.059h-.64l1.114 2.387-.552 1.202h.618L24 10.696zm-3.625 1.08l-.386-.038c-.303-.027-.463-.11-.463-.287 0-.21.204-.33.496-.33.303 0 .496.143.513.347h.557c-.022-.518-.425-.838-1.064-.838-.645 0-1.081.342-1.081.843 0 .42.265.69.866.75l.391.039c.237.022.397.072.397.298 0 .204-.149.352-.54.352-.36 0-.538-.163-.6-.382h-.603c.06.5.481.89 1.203.89.678 0 1.12-.359 1.12-.888 0-.469-.31-.706-.806-.755zm1.193 1.578h.58v-3.64h-.58zm-3.817-2.35h-.083v-.308h-.579v2.658h.579v-1.39c0-.474.219-.75.65-.75h.367v-.584h-.212c-.4 0-.57.15-.722.375z"/></svg> },
+    logo:<svg aria-hidden="true" className="logo-mono" viewBox="0 0 24 24" height="38" fill="#000"><path d="M10.812 12.014c0 .91-.555 1.34-1.25 1.34h-.424v-.546h.392c.419 0 .698-.226.698-.794 0-.563-.264-.844-.71-.844-.43 0-.738.265-.738.833v2.282H8.2v-3.589h.58v.309h.082a.94.94 0 0 1 .776-.375c.64 0 1.174.463 1.174 1.384zm-3.804-.237l-.386-.039c-.304-.027-.464-.11-.464-.287 0-.21.204-.33.497-.33.303 0 .496.143.512.347h.557c-.022-.518-.424-.838-1.064-.838-.645 0-1.08.342-1.08.843 0 .42.264.69.865.75l.392.039c.237.022.397.072.397.298 0 .204-.15.352-.54.352-.361 0-.539-.163-.601-.382H5.49c.06.5.481.89 1.203.89.678 0 1.12-.359 1.12-.888 0-.469-.31-.706-.805-.755zm6.047.753c-.091.208-.308.366-.616.366-.425 0-.739-.276-.739-.871 0-.568.292-.882.744-.882.403 0 .634.242.657.606h-1.043v.42h1.61v-.277c0-.766-.507-1.262-1.23-1.262-.672 0-1.317.457-1.317 1.395 0 .937.645 1.395 1.318 1.395.615 0 1.054-.38 1.19-.89zm-9.127-1.9c-.634 0-1.108.33-1.163.838h.623c.044-.188.215-.325.54-.325.42 0 .557.22.557.49v.91c-.237.27-.513.397-.788.397-.287 0-.486-.138-.486-.386 0-.237.155-.386.452-.386h.464v-.419h-.48c-.662 0-1.031.331-1.031.838 0 .474.358.833.948.833.331 0 .623-.133.838-.292h.083v.226h.579v-1.776c0-.656-.447-.948-1.136-.948zM0 13.354h.579v-3.64H0zm2.432-2.658h-.706l-.844 1.108v.348l.866 1.202h.717L1.45 11.975zm20.928 0l-.474 1.053c-.116.254-.226.502-.259.667h-.083c-.033-.165-.148-.408-.264-.661l-.474-1.059h-.64l1.114 2.387-.552 1.202h.618L24 10.696zm-2.322 0l-.474 1.053c-.116.254-.226.502-.259.667h-.083c-.033-.165-.148-.408-.264-.661l-.474-1.059h-.64l1.114 2.387-.552 1.202h.618L24 10.696zm-3.625 1.08l-.386-.038c-.303-.027-.463-.11-.463-.287 0-.21.204-.33.496-.33.303 0 .496.143.513.347h.557c-.022-.518-.425-.838-1.064-.838-.645 0-1.081.342-1.081.843 0 .42.265.69.866.75l.391.039c.237.022.397.072.397.298 0 .204-.149.352-.54.352-.36 0-.538-.163-.6-.382h-.603c.06.5.481.89 1.203.89.678 0 1.12-.359 1.12-.888 0-.469-.31-.706-.806-.755zm1.193 1.578h.58v-3.64h-.58zm-3.817-2.35h-.083v-.308h-.579v2.658h.579v-1.39c0-.474.219-.75.65-.75h.367v-.584h-.212c-.4 0-.57.15-.722.375z"/></svg> },
   { name:"APC", desc:"UPS systems & power infrastructure",
     logo:<svg aria-hidden="true" viewBox="0 0 80 32" height="32" fill="#ED1C24"><path d="M0 28L10 4h8l10 24h-7l-2-5H9l-2 5H0zm11-10h6l-3-8-3 8zm20-14h12c6 0 9 3 9 7 0 5-3 7-9 7h-5v7h-7V4zm7 9h4c2 0 3-1 3-2s-1-2-3-2h-4v4zm18 2c0-7 5-12 13-12 5 0 9 2 11 6l-6 3c-1-2-3-3-5-3-4 0-6 3-6 6s2 6 6 6c2 0 4-1 5-3l6 3c-2 4-6 6-11 6-8 0-13-5-13-12z"/></svg> },
   { name:"AutoCAD", desc:"Design & engineering software",
@@ -623,7 +623,7 @@ function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key
   };
 
   const brandLogos: Record<string, ReactNode> = {
-    apple: <svg aria-hidden="true" viewBox="0 0 24 24" height="26" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>,
+    apple: <svg aria-hidden="true" className="logo-mono" viewBox="0 0 24 24" height="26" fill="#1d1d1f"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>,
     hp:    <svg aria-hidden="true" viewBox="0 0 24 24" height="26" fill="#0096D6"><path d="M12.0069 24h-.3572l2.459-6.7453h3.3796c.5907 0 1.2364-.4533 1.4424-1.0166l2.6652-7.3085c.4396-1.1952-.2473-2.1706-1.525-2.1706h-4.6983l-3.929 10.798-2.2255 6.127C3.929 22.434 0 17.6806 0 12.007 0 6.498 3.7092 1.8546 8.7647.4396L6.4705 6.759 2.6514 17.2547h2.5415L8.4488 8.339h1.9095l-3.2558 8.9158H9.644l3.0223-8.3251c.4396-1.1952-.2473-2.1706-1.525-2.1706h-2.143l2.459-6.7453C11.636 0 11.8145 0 11.9931 0 18.6285 0 24 5.3715 24 12.007c.0137 6.6216-5.3578 11.993-11.9931 11.993zM19.2742 8.325h-1.9096l-2.6789 7.336h1.9096l2.6789-7.336z"/></svg>,
     dell:  <svg aria-hidden="true" viewBox="0 0 24 24" height="26" fill="#007DB8"><path d="M17.963 14.6V9.324h1.222v4.204h2.14v1.07h-3.362zm-9.784-3.288l2.98-2.292c.281.228.56.458.841.687l-2.827 2.14.611.535 2.827-2.216c.281.228.56.458.841.688a295.83 295.83 0 0 1-2.827 2.216l.61.536 2.83-2.295-.001-1.986h1.223v4.204h2.216v1.07h-3.362v-1.987c-.995.763-1.987 1.529-2.981 2.292l-2.981-2.292c-.144.729-.653 1.36-1.312 1.694-.285.147-.597.24-.915.276-.183.022-.367.017-.551.017H3.516V9.325H5.69a2.544 2.544 0 0 1 1.563.557c.454.36.778.872.927 1.43m-3.516-.917v3.21l.953-.001a1.377 1.377 0 0 0 1.036-.523 1.74 1.74 0 0 0 .182-1.889 1.494 1.494 0 0 0-.976-.766c-.166-.04-.338-.03-.507-.032h-.688zM11.82 0h.337a11.94 11.94 0 0 1 5.405 1.373 12.101 12.101 0 0 1 4.126 3.557A11.93 11.93 0 0 1 24 11.82v.36a11.963 11.963 0 0 1-3.236 8.033A11.967 11.967 0 0 1 12.182 24h-.361a11.993 11.993 0 0 1-4.145-.806 12.04 12.04 0 0 1-4.274-2.836A12.057 12.057 0 0 1 .576 15.67 12.006 12.006 0 0 1 0 12.181v-.361a11.924 11.924 0 0 1 1.992-6.396 12.211 12.211 0 0 1 4.71-4.172A11.875 11.875 0 0 1 11.82 0m-.153 1.23a10.724 10.724 0 0 0-6.43 2.375 10.78 10.78 0 0 0-3.319 4.573 10.858 10.858 0 0 0 .193 8.12 10.788 10.788 0 0 0 3.546 4.421 10.698 10.698 0 0 0 4.786 1.946c1.456.209 2.955.124 4.376-.26a10.756 10.756 0 0 0 5.075-3.062 10.742 10.742 0 0 0 2.686-5.28 10.915 10.915 0 0 0-.122-4.682 10.77 10.77 0 0 0-7.098-7.626 10.78 10.78 0 0 0-3.693-.525z"/></svg>,
     lenovo:<svg aria-hidden="true" viewBox="0 0 24 24" height="22" fill="#E60012"><path d="M21.044 12.288c0 .5-.343.867-.815.867-.464 0-.827-.38-.827-.867 0-.51.343-.868.815-.868.464 0 .827.381.827.868zm-14.305-.92a.787.787 0 0 0-.651.307.991.991 0 0 0-.172.738l1.479-.614a.708.708 0 0 0-.656-.43zm6.963.052c-.472 0-.816.358-.816.868 0 .486.364.867.828.867.472 0 .815-.368.815-.867 0-.487-.363-.868-.827-.868zM24 7.997v8.006H0V7.997h24zM5.01 13.05H3.088V9.825H2.23v4.003h2.78v-.777zm1.137-.094l2.163-.897a1.667 1.667 0 0 0-.37-.86c-.284-.33-.704-.505-1.216-.505-.931 0-1.633.686-1.633 1.593 0 .93.704 1.593 1.726 1.593.572 0 1.158-.272 1.432-.589l-.535-.411c-.357.264-.56.326-.885.326-.292 0-.52-.09-.682-.25zm5.57-1.039c0-.709-.507-1.223-1.252-1.223a1.28 1.28 0 0 0-1.005.494v-.442h-.846v3.081h.846v-1.753c0-.316.245-.651.698-.651.35 0 .712.243.712.651v1.753h.847v-1.91zm3.647.37c0-.904-.725-1.593-1.65-1.593-.933 0-1.663.7-1.663 1.593 0 .903.726 1.592 1.651 1.592.932 0 1.662-.7 1.662-1.592zm2.066 1.54l1.268-3.081h-.967l-.765 2.099-.765-2.1h-.966l1.268 3.081h.927zm4.449-1.54c0-.904-.725-1.593-1.65-1.593-.932 0-1.662.7-1.662 1.593 0 .903.725 1.592 1.65 1.592.932 0 1.662-.7 1.662-1.592z"/></svg>,
@@ -1004,7 +1004,7 @@ export default function Home() {
         :focus:not(:focus-visible){outline:none}
         button:not(:disabled):active,[role=button]:active,a[class*=btn]:active{transform:translateY(0) scale(0.98)}
         button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled=true]{opacity:0.55;cursor:not-allowed}
-        .skip-link{position:absolute;top:-100%;left:8px;background:var(--gold);color:var(--ink);padding:8px 16px;border-radius:0 0 8px 8px;font-size:13px;font-weight:700;text-decoration:none;z-index:9999}
+        .skip-link{position:absolute;top:-100%;left:8px;background:var(--gold);color:var(--night);padding:8px 16px;border-radius:0 0 8px 8px;font-size:13px;font-weight:700;text-decoration:none;z-index:9999}
         .skip-link:focus{top:0}
         @media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
         .scroll-progress{position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,162,39,0.4));z-index:9999;transition:transform 0.1s linear;pointer-events:none}
@@ -1026,6 +1026,9 @@ export default function Home() {
           --gold-subtle:rgba(201,162,39,0.10);
           --gold-glow:rgba(201,162,39,0.30);
           --dark:#0a0a0f;
+          --night:#0f0f0f;      /* dark grounds, and text on gold: stays dark in dark mode */
+          --on-ink:#ffffff;     /* text on an --ink fill */
+          --gold-text:#8a6d12;  /* gold as text on a light ground */
           --link:#1a73e8;
           --brand-hp:#0096D6;
           --brand-dell:#007DB8;
@@ -1049,7 +1052,7 @@ export default function Home() {
         .nav.up .hamburger span{background:var(--ink)}
         .nav-inner{width:100%;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:40px}
         .brand{display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none;flex-shrink:0}
-        .brand-mark{width:40px;height:40px;background:var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        .brand-mark{width:40px;height:40px;background:var(--night);border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
         .nav:not(.up) .brand-mark{background:transparent}
         .brand-mark img{width:32px;height:32px;object-fit:contain;filter:invert(1)}
         .brand-name{font-size:15px;font-weight:700;letter-spacing:-0.02em;line-height:1.15}
@@ -1064,10 +1067,10 @@ export default function Home() {
         .nav-right{display:flex;gap:10px;align-items:center;flex-shrink:0}
         .nav:not(.up) .nav-ghost{background:none;border:1px solid rgba(255,255,255,0.2);color:#fff}
         .nav:not(.up) .nav-ghost:hover{border-color:var(--gold);color:var(--gold)}
-        .nav:not(.up) .nav-cta{background:var(--gold);color:var(--ink)}
+        .nav:not(.up) .nav-cta{background:var(--gold);color:var(--night)}
         .nav-ghost{background:none;border:1.5px solid var(--rule);cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);padding:8px 18px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
         .nav-ghost:hover{border-color:var(--gold);color:var(--ink)}
-        .nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:700;color:var(--ink);padding:9px 20px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:700;color:var(--night);padding:9px 20px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .nav-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .nav-cta:hover::before{transform:translateX(100%)}
         .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,162,39,0.35)}
@@ -1085,7 +1088,7 @@ export default function Home() {
         @media(max-width:1180px){.nav-links{display:none}.nav-right{margin-left:auto}.hamburger{display:flex}}
 
         /* ── HERO ──────────────────────────────────────────────────── */
-        .hero{background:var(--ink);min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-bottom:80px;padding-top:86px}
+        .hero{background:var(--night);min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-bottom:80px;padding-top:86px}
         .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,black 30%,transparent 100%)}
         .hero-glow{position:absolute;top:10%;right:8%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.14),transparent 68%);pointer-events:none;animation:heroGlow 8s ease-in-out infinite alternate}
         .hero-glow-2{position:absolute;bottom:-15%;left:-5%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.05),transparent 65%);pointer-events:none;animation:heroGlow2 10s ease-in-out infinite alternate}
@@ -1099,7 +1102,7 @@ export default function Home() {
         .hero-h1 span{color:var(--gold)}
         .hero-body{font-size:17px;font-weight:300;color:rgba(255,255,255,0.82);line-height:1.82;margin-bottom:40px;letter-spacing:-0.005em}
         .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
-        .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--night);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .btn-primary:hover::before{transform:translateX(100%)}
         .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,162,39,0.35)}
@@ -1165,7 +1168,7 @@ export default function Home() {
         .find-body{font-size:15px;color:var(--ink-3);line-height:1.7;margin:0 0 12px}
         .find-hours{font-size:14px;font-weight:600;color:var(--ink-2);margin:0 0 28px}
         .find-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
-        .find-call{font-size:14px;font-weight:600;color:#8a6d12;text-decoration:none}
+        .find-call{font-size:14px;font-weight:600;color:var(--gold-text);text-decoration:none}
         .find-call:hover{text-decoration:underline}
         @media(max-width:768px){.about-photo img,.inst-photo img{aspect-ratio:4/3}.contact-find{grid-template-columns:1fr;margin-top:40px}.find-card{padding:28px}}
         .products-intro{display:grid;grid-template-columns:1fr;gap:36px}
@@ -1178,7 +1181,7 @@ export default function Home() {
         .dept-sub{font-size:13px;color:var(--ink-3);margin:2px 0 0}
         .dept-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         .dept-photos img{aspect-ratio:4/3}
-        .dept-link{font-size:13px;font-weight:600;color:#8a6d12;text-decoration:none}
+        .dept-link{font-size:13px;font-weight:600;color:var(--gold-text);text-decoration:none}
         .acc-block{margin-top:40px;padding:28px;border:1px solid var(--rule);border-radius:20px;background:var(--surface);border-top:2px solid #C9A227;scroll-margin-top:90px}
         .acc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
         .acc-title{font-family:'DM Serif Display',Georgia,serif;font-size:30px;font-weight:400;line-height:1.15;color:var(--ink);margin:0 0 6px}
@@ -1197,7 +1200,7 @@ export default function Home() {
         .acc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
         .acc-card{background:var(--white,#fff);border:1px solid var(--rule);border-radius:14px;padding:20px}
         .acc-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-        .acc-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--gold-subtle,rgba(201,162,39,0.12));color:#8a6d12;flex:none}
+        .acc-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--gold-subtle,rgba(201,162,39,0.12));color:var(--gold-text);flex:none}
         .acc-card-title{margin:0;font-size:16px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
         .acc-fold-btn{display:none}
         .acc-group + .acc-group{margin-top:14px}
@@ -1275,7 +1278,7 @@ export default function Home() {
         .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
         .proj-card:hover::before{opacity:1}
         .proj-card:hover{transform:translateY(-6px);box-shadow:0 16px 44px rgba(0,0,0,0.1);border-color:rgba(201,162,39,0.3)}
-        .proj-card.feat{background:var(--ink);border-color:rgba(201,162,39,0.2)}
+        .proj-card.feat{background:var(--night);border-color:rgba(201,162,39,0.2)}
         .proj-card.feat:hover{border-color:rgba(201,162,39,0.4);box-shadow:0 12px 36px rgba(0,0,0,0.25)}
         .proj-badge{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:5px 10px;border-radius:5px;margin-bottom:16px;display:inline-block}
         .tag-live{background:var(--gold-subtle);color:var(--gold-dark)}
@@ -1304,7 +1307,7 @@ export default function Home() {
         .if-t{font-size:14px;font-weight:600;color:rgba(255,255,255,0.88);margin-bottom:7px}
         .if-b{font-size:13px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.72}
         .inst-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--night);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .btn-gold:hover::before{transform:translateX(100%)}
         .btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
@@ -1319,7 +1322,7 @@ export default function Home() {
         .ind-chip:hover{border-color:var(--gold);color:var(--ink);background:#fff}
         .doc-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
         .doc-tag{background:var(--off);border:1px solid var(--rule);border-radius:6px;padding:7px 14px;font-size:12px;font-weight:500;color:var(--ink-3)}
-        .btn-ink{background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;letter-spacing:-0.01em}
+        .btn-ink{background:var(--gold);color:var(--night);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:8px;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;letter-spacing:-0.01em}
         .btn-ink:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 4px 16px var(--gold-glow)}
 
         /* ── CONTACT ───────────────────────────────────────────────── */
@@ -1334,7 +1337,7 @@ export default function Home() {
         .c-val a:hover{text-decoration:underline}
         .social-row{display:flex;gap:10px;margin-top:28px}
         .soc{width:38px;height:38px;border:1px solid var(--rule);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);text-decoration:none;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
-        .soc:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+        .soc:hover{background:var(--gold);color:var(--night);border-color:var(--gold)}
         .soc svg{width:15px;height:15px;fill:currentColor;stroke:currentColor;stroke-width:1.5}
         .form-panel{background:var(--off);border:1px solid var(--rule);border-radius:24px;padding:48px;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.04)}
         .form-panel::before{content:'';position:absolute;top:-80px;right:-80px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.08),transparent 60%);pointer-events:none}
@@ -1347,7 +1350,7 @@ export default function Home() {
         .f-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-subtle)}
         .f-inp::placeholder{color:var(--ink-4)}
         textarea.f-inp{min-height:130px;resize:vertical}
-        .f-sub{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--ink);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;font-weight:700;padding:15px;border-radius:12px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
+        .f-sub{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--night);border:none;cursor:pointer;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;font-weight:700;padding:15px;border-radius:12px;transition:color 0.25s,background-color 0.25s,border-color 0.25s,box-shadow 0.25s,transform 0.25s,opacity 0.25s;letter-spacing:-0.01em;position:relative;overflow:hidden}
         .f-sub::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
         .f-sub:hover::before{transform:translateX(100%)}
         .f-sub:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,162,39,0.35)}
@@ -1363,7 +1366,7 @@ export default function Home() {
         .f-done-b{font-size:14px;font-weight:400;color:var(--ink-3)}
 
         /* ── FOOTER ────────────────────────────────────────────────── */
-        .footer{background:var(--ink);position:relative;overflow:hidden}
+        .footer{background:var(--night);position:relative;overflow:hidden}
         .repair-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:900px;margin-bottom:40px}
         @media(max-width:900px){.repair-feats{grid-template-columns:minmax(0,1fr);gap:16px}}
         .footer-watermark{position:absolute;right:-40px;bottom:-60px;width:420px;opacity:0.028;pointer-events:none;filter:invert(1);user-select:none}
@@ -1423,7 +1426,7 @@ export default function Home() {
 
         /* ── PRODUCT VISUAL SHOWCASE ──────────────────────────────── */
         .products-visual{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 52px}
-        .pv-card{background:var(--ink);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px 20px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:color 0.35s,background-color 0.35s,border-color 0.35s,box-shadow 0.35s,transform 0.35s,opacity 0.35s;position:relative;overflow:hidden}
+        .pv-card{background:var(--night);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px 20px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:color 0.35s,background-color 0.35s,border-color 0.35s,box-shadow 0.35s,transform 0.35s,opacity 0.35s;position:relative;overflow:hidden}
         .pv-card::before{content:'';position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,0.1),transparent 65%);pointer-events:none}
         @media (hover:hover){.pv-card:hover{border-color:rgba(201,162,39,0.28);transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.35)}}
         .pv-models{list-style:none;margin:16px 0 0;padding:12px 0 0;width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:8px;text-align:left;border-top:1px solid rgba(255,255,255,0.08);position:relative;z-index:1}
@@ -1443,7 +1446,7 @@ export default function Home() {
         .pv-popular-title{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink)}
         .pv-popular-group{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
         .pv-popular-group:first-of-type{border-top:0}
-        .pv-popular-brand{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8a6d12;padding-top:8px}
+        .pv-popular-brand{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold-text);padding-top:8px}
         .pv-popular-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 20px}
         .pv-popular-list button{all:unset;cursor:pointer;display:block;font-size:14px;line-height:1.4;color:var(--ink-2,var(--ink));padding:6px 0 6px 14px;position:relative;border-bottom:1px solid var(--rule)}
         .pv-popular-list button::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:#C9A227}
@@ -1451,7 +1454,7 @@ export default function Home() {
         .pv-popular-list button.has-photo::before{display:none}
         .pv-popular-list button.has-photo span{min-width:0;overflow-wrap:anywhere}
         .pv-popular-list img{width:48px;height:36px;flex-shrink:0;box-sizing:border-box;object-fit:contain;padding:2px;background:#fff;border:1px solid var(--rule);border-radius:6px}
-        .pv-popular-list button:hover{color:#8a6d12}
+        .pv-popular-list button:hover{color:var(--gold-text)}
         .pv-popular-list button:focus-visible{outline:2px solid #C9A227;outline-offset:2px;border-radius:4px}
         .pv-popular-note{margin:14px 0 0;font-size:13px;color:var(--ink-3)}
         .pv-card > .pv-view-btn{margin-top:0}
@@ -1473,11 +1476,11 @@ export default function Home() {
         .cat-title h3{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;margin:0 0 2px}
         .cat-title p{font-size:13px;color:var(--ink-4);margin:0;font-weight:400}
         .cat-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:18px;color:var(--ink-3);transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s}
-        .cat-close:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+        .cat-close:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
         .cat-tabs{display:flex;gap:6px;padding:16px 36px 0;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
         .cat-tabs::-webkit-scrollbar{display:none}
         .cat-tab{font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:7px 16px;border-radius:20px;border:1px solid var(--rule);background:transparent;color:var(--ink-4);cursor:pointer;white-space:nowrap;transition:color 0.15s,background-color 0.15s,border-color 0.15s,box-shadow 0.15s,transform 0.15s,opacity 0.15s;flex-shrink:0}
-        .cat-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+        .cat-tab.active{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
         .cat-body{flex:1;overflow-y:auto;padding:20px 36px 40px;display:flex;flex-direction:column;gap:14px}
         .cat-section-desc{font-size:13px;color:var(--ink-3);line-height:1.65;margin:0;padding-bottom:14px;border-bottom:1px solid var(--rule)}
         .cat-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-content:start}
@@ -1517,7 +1520,7 @@ export default function Home() {
         .cat-cta-row{display:flex;align-items:center;gap:10px;padding:16px 36px 20px;border-top:1px solid var(--rule);flex-shrink:0}
         .cat-whatsapp{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;background:#15803d;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s;text-decoration:none;white-space:nowrap}
         .cat-whatsapp:hover{opacity:0.85}
-        .cat-enquire{flex:1 1 0;min-width:0;height:48px;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:0 20px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s}
+        .cat-enquire{flex:1 1 0;min-width:0;height:48px;background:var(--ink);color:var(--on-ink);border:none;border-radius:12px;padding:0 20px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:opacity 0.15s}
         .cat-enquire:hover{opacity:0.85}
         @media(max-width:480px){.cat-enq-long{display:none}}
         .pv-view-btn{margin-top:12px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;color:var(--gold);background:transparent;border:1px solid rgba(201,162,39,0.35);border-radius:7px;padding:6px 12px;cursor:pointer;transition:color 0.2s,background-color 0.2s,border-color 0.2s,box-shadow 0.2s,transform 0.2s,opacity 0.2s;position:relative;z-index:2;flex-shrink:0}
@@ -1552,7 +1555,7 @@ export default function Home() {
         .rp-enquire-wa{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;font-size:13px;font-weight:600;color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:0 20px;text-decoration:none;transition:border-color 0.15s,background-color 0.15s;margin-top:auto}
         .rp-enquire-wa svg{color:#1a9c4e;flex-shrink:0}
         .rp-enquire-wa:hover{border-color:#1a9c4e;background:rgba(37,211,102,0.06)}
-        .rp-track{font-size:14px;font-weight:600;color:#8a6d12;text-decoration:none}
+        .rp-track{font-size:14px;font-weight:600;color:var(--gold-text);text-decoration:none}
         .rp-track:hover{text-decoration:underline}
         .rp-guides{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:18px}
         .rp-guides a{font-size:14px;font-weight:600;color:var(--gold-deep);text-decoration:none;padding:10px 0}
@@ -1633,10 +1636,10 @@ export default function Home() {
           .acc-grid{gap:10px}.acc-chargers{margin-bottom:10px}
           .acc-fold{padding:0 16px}
           .acc-fold .acc-card-head{position:relative;margin:0;padding:13px 0}
-          .acc-fold-btn{display:grid;place-items:center;margin-left:auto;width:24px;height:24px;padding:0;border:0;background:none;color:#8a6d12;cursor:pointer}
+          .acc-fold-btn{display:grid;place-items:center;margin-left:auto;width:24px;height:24px;padding:0;border:0;background:none;color:var(--gold-text);cursor:pointer}
           .acc-fold-btn::after{content:"";position:absolute;inset:0 -16px}
           .acc-fold-btn:focus-visible{outline:none}
-          .acc-fold-btn:focus-visible::after{outline:2px solid #8a6d12;outline-offset:-2px;border-radius:14px}
+          .acc-fold-btn:focus-visible::after{outline:2px solid var(--gold-text);outline-offset:-2px;border-radius:14px}
           .acc-fold-btn svg{transition:transform 0.2s}
           .acc-fold.open .acc-fold-btn svg{transform:rotate(180deg)}
           .acc-fold-body{display:none;padding-bottom:16px}
@@ -1726,6 +1729,44 @@ export default function Home() {
         .wa-float:active{transform:scale(0.96)}
         @media(max-width:768px){
           .wa-float{bottom:72px;right:16px;width:48px;height:48px}
+        }
+        /* ── DARK MODE ─────────────────────────────────────────────────
+           Follows the visitor's device. The dark sections above already set
+           the look (hero, ticker, institutional, footer); the light ones take
+           the same near-black, one step lifted so they read as separate. */
+        @media(prefers-color-scheme:dark){
+          :root{
+            --ink:#f2efe8;
+            --ink-2:#d9d5cc;
+            --ink-3:#aaa59b;
+            --ink-4:#8c887f;
+            --white:#141414;
+            --off:#111111;
+            --surface:#1b1b1b;
+            --rule:rgba(255,255,255,0.1);
+            --on-ink:#0f0f0f;
+            --gold-text:#C9A227;
+            --gold-subtle:rgba(201,162,39,0.13);
+            --link:#8ab4f8;
+          }
+          body{background:#111111;color:var(--ink)}
+          .nav.up{background:rgba(17,17,17,0.94);box-shadow:0 1px 24px rgba(0,0,0,0.5)}
+          .mob-overlay{background:rgba(12,12,12,0.98)}
+          .logo-mono{fill:#f5f5f7}
+          /* Apple's tiles are tinted from its near-black accent, so they vanish on dark: give them the same light tint. */
+          .rp-card-icon:has(.logo-mono),.cat-brand-dot:has(.logo-mono){background:rgba(255,255,255,0.06)!important;border-color:rgba(255,255,255,0.14)!important}
+          .svc-tag,.tag-live,.cat-badge,.cat-search-empty button,.rp-diag-icon{color:var(--gold)}
+          .ind-chip:hover{background:var(--surface)}
+          .partner-card:hover,.testi-card:hover{border-color:rgba(255,255,255,0.2)}
+          .f-error{background:rgba(185,28,28,0.14);border-color:rgba(252,165,165,0.35);color:#fca5a5}
+          .cat-sheet{background:#141414}
+          .cat-card{background:var(--surface)}
+          .cat-year,.cat-spec-tag{background:rgba(255,255,255,0.07)}
+          .cat-search:focus{background:var(--off)}
+          .cat-tab-count{background:rgba(255,255,255,0.1)}
+          .cat-tab.active .cat-tab-count{background:rgba(0,0,0,0.12)}
+          .cat-search-clear{background:rgba(255,255,255,0.08)}
+          .cat-search-clear:hover{background:rgba(255,255,255,0.14)}
         }
       `}</style>
 
@@ -1894,7 +1935,7 @@ export default function Home() {
                   <div className="rp-card-head">
                     <div className="rp-card-icon" style={{background:`${cat.accent}10`,border:`1px solid ${cat.accent}20`}}>
                       {cat.key==="apple"
-                        ? <svg aria-hidden="true" viewBox="0 0 24 24" height="20" fill={cat.accent}><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>
+                        ? <svg aria-hidden="true" className="logo-mono" viewBox="0 0 24 24" height="20" fill={cat.accent}><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>
                         : <svg aria-hidden="true" viewBox="0 0 24 24" height="20" fill="none" stroke={cat.accent} strokeWidth="1.8" strokeLinecap="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
                       }
                     </div>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>User Data Deletion Policy | Eagle Info Solutions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +30,15 @@
     .contact p{color:rgba(255,255,255,0.78)}
     .contact a{color:#C9A227;text-decoration:none}
     .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0a0a0f;background:rgba(201,162,39,0.18);border:1px solid rgba(201,162,39,0.35);padding:6px 10px;border-radius:999px;margin-bottom:14px}
+    @media(prefers-color-scheme:dark){
+      body{background:#111;color:#f2efe8}
+      h1,h2{color:#f2efe8}
+      p,li{color:#c9c5bc}
+      .updated{color:#9a968d}
+      .note{background:#1b1b1b;border-color:rgba(255,255,255,0.1)}
+      .contact{background:#0a0a0f;border:1px solid rgba(201,162,39,0.2)}
+      .pill{color:#C9A227}
+    }
   </style>
 </head>
 <body>
