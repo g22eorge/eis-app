@@ -769,6 +769,7 @@ Thank you.`,items:h.windows}],je={apple:{accent:`#1d1d1f`,sections:[{title:`MacB
             --rule:rgba(255,255,255,0.1);
             --on-ink:#0f0f0f;
             --gold-text:#C9A227;
+            --gold-deep:#C9A227;
             --gold-subtle:rgba(201,162,39,0.13);
             --link:#8ab4f8;
           }
