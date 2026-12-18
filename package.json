@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender-meta.mjs && node scripts/build-repair-pages.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender-meta.mjs && node scripts/prerender-body.mjs && node scripts/build-repair-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "server": "vite build && cp netlify/functions/contact.js server/contact-handler.cjs && node server/serve.cjs"
