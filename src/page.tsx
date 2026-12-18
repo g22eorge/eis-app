@@ -2471,6 +2471,9 @@ export default function Home() {
                 <a href="https://www.tiktok.com/@EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="soc" aria-label="TikTok">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.78a4.85 4.85 0 01-1.01-.09z"/></svg>
                 </a>
+                <a href="https://x.com/Eagleinfo_ug" target="_blank" rel="noopener noreferrer" className="soc" aria-label="X">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.5 22H2.4l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/></svg>
+                </a>
                 <a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer" className="soc" aria-label="WhatsApp">
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.498 0C5.147 0 0 5.147 0 11.498c0 2.002.521 3.883 1.43 5.514L.04 23.416l6.573-1.372C8.18 23.009 9.82 23.5 11.498 23.5c6.351 0 11.498-5.147 11.498-11.502C22.996 5.147 17.849 0 11.498 0zm0 21.496c-1.71 0-3.39-.46-4.84-1.33l-.345-.208-3.6.752.765-3.506-.227-.361C2.508 15.27 2 13.426 2 11.498 2 6.245 6.245 2 11.498 2c5.254 0 9.498 4.245 9.498 9.498 0 5.254-4.244 9.498-9.498 9.498z"/></svg>
                 </a>
@@ -2591,6 +2594,7 @@ export default function Home() {
               <a href="https://www.facebook.com/EagleInfoSolutions" target="_blank" rel="noopener noreferrer" className="f-lnk">Facebook</a>
               <a href="https://www.instagram.com/EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">Instagram</a>
               <a href="https://www.tiktok.com/@EagleInfo_UG" target="_blank" rel="noopener noreferrer" className="f-lnk">TikTok</a>
+              <a href="https://x.com/Eagleinfo_ug" target="_blank" rel="noopener noreferrer" className="f-lnk">X</a>
               <a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer" className="f-lnk">EagleStays.ug ↗</a>
             </div>
           </div>
