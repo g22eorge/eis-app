@@ -64,5 +64,16 @@
     "wa": "Hello Eagle Info Solutions, how much is a new screen for my laptop? The model is: ",
     "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
     "related": ["laptop-repair-kampala", "macbook-repair-kampala"]
+    },
+  {
+    "slug": "laptop-battery-replacement-kampala",
+    "nav": "Laptop and MacBook battery replacement",
+    "title": "Laptop Battery Replacement in Kampala | Eagle Info Solutions",
+    "description": "Laptop dies off the charger or won't hold a charge? Windows laptop batteries from UGX {{price:windows:Battery replacement}} and MacBook batteries from UGX {{price:apple:MacBook battery replacement}} on Bombo Road, Kampala.",
+    "h1": "Laptop battery replacement in Kampala",
+    "lead": "Send us your model on WhatsApp and we'll tell you the price before you travel. Diagnosis is free.",
+    "wa": "Hello Eagle Info Solutions, how much is a new battery for my laptop? The model is: ",
+    "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
+    "related": ["laptop-not-charging-broken-hinge", "laptop-repair-kampala"]
   }
 ]
