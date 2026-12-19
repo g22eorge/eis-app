@@ -27,7 +27,7 @@ const waLink = (text: string) => `https://api.whatsapp.com/send/?phone=${WHATSAP
 const SERVICES = [
   { num:"01", short:"Device Sales",  title:"Device Sales — Apple & Windows",      tag:"Supply",          body:"Brand-new and certified-refurbished Apple and Windows devices — sourced, configured, and delivered with full warranty, including a 6-month warranty on refurbished devices." },
   { num:"02", short:"Repairs",        title:"Apple & Windows Computer Repairs",     tag:"Certified",       body:"ACMT-certified technicians handling Apple and Windows repairs at factory level — screens, logic boards, batteries, and data recovery." },
-  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"Support",         body:"System setup, technical advisory, and scheduled maintenance to keep your office running. Our team is available Monday to Saturday, 8:00 AM to 5:00 PM." },
+  { num:"03", short:"ICT Support",   title:"ICT Support & Maintenance",            tag:"Support",         body:"System setup, technical advisory, and scheduled maintenance to keep your office running. Our team is available Monday to Saturday, 8:00 AM to 6:00 PM." },
   { num:"04", short:"Networking",    title:"Network & ICT Infrastructure",         tag:"Infrastructure",  body:"LAN, Wi-Fi, structured cabling, and full ICT infrastructure — designed, supplied, and deployed across Uganda." },
   { num:"05", short:"Power",         title:"Power & Backup Solutions",             tag:"Power",           body:"UPS systems, surge protectors, and backup power installed to keep operations running through power instability." },
   { num:"06", short:"Software",      title:"Software Sales & Licensing",           tag:"Adobe · Microsoft", body:"Genuine Adobe, Microsoft 365, Windows OS, and productivity licenses — sourced and supplied for professionals and institutions." },
@@ -2017,7 +2017,7 @@ export default function Home() {
               <p className="about-body">We sell and repair Apple and Windows devices, and provide ICT support to homes, small businesses, NGOs and institutions across Uganda. ACMT-certified technicians handle our Apple repairs.</p>
               <p className="about-body">For institutions, we handle RFQs, compliance documents, delivery and after-sales support.</p>
               <div className="about-nums">
-                {([["ACMT","Apple Certified",null],["Mon–Sat","8:00 AM – 5:00 PM",null],["6+","Service Lines","6"]] as [string,string,string|null][]).map(([v,l,t])=>(
+                {([["ACMT","Apple Certified",null],["Mon–Sat","8:00 AM – 6:00 PM",null],["6+","Service Lines","6"]] as [string,string,string|null][]).map(([v,l,t])=>(
                   <div key={l} className="an"><div className="an-val" data-target={t||undefined}>{v}</div><div className="an-label">{l}</div></div>
                 ))}
               </div>
@@ -2454,7 +2454,7 @@ export default function Home() {
               <h2 className="h2">Get <b>in touch.</b></h2>
               <p className="lead">Ask us about a quotation, a repair, institutional supply or technical help. We respond within 24 hours.</p>
               <div className="contact-facts">
-                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a>, <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 5:00 PM EAT"],["WhatsApp",<a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
+                {([["Phone",<><a href="tel:+256772006344">+256 772 006 344</a>, <a href="tel:+256754006344">+256 754 006 344</a></>],["Email",<a href="mailto:info@eagleinfosolutions.com">info@eagleinfosolutions.com</a>],["Location",<a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Shop L28, 1st Floor, Nalubega Complex, Kampala, Uganda (Opp Watoto Church, Bombo Road)</a>],["Hours","Monday to Saturday · 8:00 AM – 6:00 PM EAT"],["WhatsApp",<a href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">+256 772 006 344</a>],["EagleStays",<a href="https://eaglestays.ug" target="_blank" rel="noopener noreferrer">eaglestays.ug ↗</a>]] as [string, ReactNode][]).map(([l,v])=>(
                   <div key={String(l)} id={l==="Location" ? "Address" : undefined} className="c-row"><div className="c-lbl">{l}</div><div className="c-val">{v}</div></div>
                 ))}
               </div>
@@ -2532,7 +2532,7 @@ export default function Home() {
               <div className="sec-label"><span className="sec-rule"/>Find Us</div>
               <h3 className="find-title">Shop L28, 1st Floor, Nalubega Complex</h3>
               <p className="find-body">Bombo Road, Kampala, opposite Watoto Church. Look for the gold Eagle Info Solutions sign above our counter.</p>
-              <p className="find-hours">Monday to Saturday · 8:00 AM – 5:00 PM EAT</p>
+              <p className="find-hours">Monday to Saturday · 8:00 AM – 6:00 PM EAT</p>
               <div className="find-actions">
                 <a className="btn-gold" href={MAPS_URL} target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",display:"inline-block"}}>Open in Google Maps</a>
                 <a className="find-call" href="tel:+256772006344">Call +256 772 006 344</a>
