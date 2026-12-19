@@ -108,3 +108,9 @@ h1{font-size:clamp(34px,4.4vw,56px);margin-bottom:20px}
     --gold-deep:#C9A227;--gold-subtle:rgba(201,162,39,0.13);
   }
 }
+.f-col-h-next{margin-top:20px}
+.guide-list{list-style:none;padding-left:0!important}
+.guide-list li{padding:14px 0;border-top:1px solid var(--rule)}
+.guide-list a{display:block;font-weight:700;color:var(--gold-deep);text-decoration:none;margin-bottom:4px}
+.guide-list a:hover{text-decoration:underline}
+.guide-list span{display:block;font-size:15px}

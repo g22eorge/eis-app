@@ -30,6 +30,25 @@ const withPrices = (s) =>
     .replace(/\{\{prices:(\w+):([^}]+)\}\}/g, (_, g, names) => priceTable(g, names))
     .replace(/\{\{price:(\w+):([^}]+)\}\}/g, (_, g, name) => priceOf(g, name));
 const links = (list) => list.map((p) => `<a href="/${p.slug}">${esc(p.nav)}</a>`).join("\n          ");
+// A page's kind: "repair" (default), "guide" (an advice article) or
+// "guides-index" (the /repair-guides list). Guides get Article data and their
+// own footer list; the index body takes {{guide-list}}.
+const kindOf = (p) => p.kind ?? "repair";
+const repairs = pages.filter((p) => kindOf(p) === "repair");
+const guides = pages.filter((p) => kindOf(p) === "guide");
+const guideList = () =>
+  `<ul class="guide-list">${guides
+    .map((g) => `<li><a href="/${g.slug}">${esc(g.h1)}</a><span>${esc(withPrices(g.description))}</span></li>`)
+    .join("")}</ul>`;
+const business = { "@type": "LocalBusiness", "@id": `${SITE}/#business`, name: "Eagle Info Solutions SMC Limited" };
+function jsonldOf(page, url) {
+  const description = withPrices(page.description);
+  if (kindOf(page) === "guide")
+    return { "@context": "https://schema.org", "@type": "Article", headline: page.h1, description, url, mainEntityOfPage: url, inLanguage: "en-GB", datePublished: page.date, author: business, publisher: business, image: `${SITE}${page.photo.src}` };
+  if (kindOf(page) === "guides-index")
+    return { "@context": "https://schema.org", "@type": "CollectionPage", name: page.h1, description, url, publisher: business };
+  return { "@context": "https://schema.org", "@type": "Service", name: page.h1, serviceType: page.nav, description, url, areaServed: { "@type": "City", name: "Kampala" }, provider: business };
+}
 
 for (const page of pages) {
   const url = `${SITE}/${page.slug}`;
@@ -43,22 +62,16 @@ for (const page of pages) {
     lead: esc(page.lead),
     wa: esc(`https://api.whatsapp.com/send/?phone=256772006344&text=${encodeURIComponent(page.wa)}`),
     photo: `<figure class="top-photo"><img src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.w}" height="${photo.h}" /><figcaption>${esc(photo.caption)}</figcaption></figure>`,
-    body: withPrices(read(`src/repair-pages/${page.slug}.html`)),
+    body: withPrices(read(`src/repair-pages/${page.slug}.html`)).replace("{{guide-list}}", guideList),
+    crumb: kindOf(page) === "guide" ? `<a class="crumb" href="/repair-guides">Repair guides</a>` : `<a class="crumb" href="/repairs">Repairs</a>`,
+    relatedHeading: kindOf(page) === "repair" ? "Related repairs" : "Related pages",
     related: links(page.related.map((slug) => {
       if (!bySlug.has(slug)) throw new Error(`build-repair-pages: ${page.slug} links to unknown page ${slug}`);
       return bySlug.get(slug);
     })),
-    all: links(pages),
-    jsonld: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      name: page.h1,
-      serviceType: page.nav,
-      description: withPrices(page.description),
-      url,
-      areaServed: { "@type": "City", name: "Kampala" },
-      provider: { "@type": "LocalBusiness", "@id": `${SITE}/#business`, name: "Eagle Info Solutions SMC Limited" },
-    }).replace(/</g, "\\u003c"),
+    all: links(repairs),
+    guides: links(pages.filter((p) => kindOf(p) !== "repair")),
+    jsonld: JSON.stringify(jsonldOf(page, url)).replace(/</g, "\\u003c"),
   };
   const out = frame.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`build-repair-pages: unknown slot {{${key}}}`);

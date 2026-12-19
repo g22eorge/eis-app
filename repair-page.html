@@ -46,7 +46,7 @@
       <section class="top">
         <div class="wrap top-inner">
           <div>
-            <a class="crumb" href="/repairs">Repairs</a>
+            {{crumb}}
             <h1>{{h1}}</h1>
             <p class="top-lead">{{lead}}</p>
             <div class="actions">
@@ -78,8 +78,8 @@
           </div>
           <a class="track" href="https://care.eagleinfosolutions.com/status">Already dropped off a device? Track your repair</a>
         </div>
-        <nav class="related" aria-label="Related repairs">
-          <h2>Related repairs</h2>
+        <nav class="related" aria-label="{{relatedHeading}}">
+          <h2>{{relatedHeading}}</h2>
           {{related}}
         </nav>
       </section>
@@ -96,6 +96,8 @@
         <nav aria-label="Repair pages">
           <div class="f-col-h">Repairs</div>
           {{all}}
+          <div class="f-col-h f-col-h-next">Repair guides</div>
+          {{guides}}
         </nav>
         <nav aria-label="Company">
           <div class="f-col-h">Company</div>

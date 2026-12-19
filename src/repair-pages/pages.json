@@ -19,7 +19,7 @@
     "lead": "Just spilled something? Turn it off and don't turn it back on to check. Follow the steps below.",
     "wa": "Hello Eagle Info Solutions, my MacBook won't turn on or got wet. Can you help?",
     "photo": { "src": "/repair-corrosion.jpg", "alt": "White and blue corrosion around a chip on a MacBook logic board", "caption": "Corrosion around a chip on a MacBook, on our bench", "w": 800, "h": 600 },
-    "related": ["macbook-repair-kampala", "laptop-repair-kampala"]
+    "related": ["macbook-repair-kampala", "laptop-repair-kampala", "spilled-water-on-laptop-or-phone"]
   },
   {
     "slug": "laptop-repair-kampala",
@@ -30,7 +30,7 @@
     "lead": "Diagnosis is free. You get a written quote before we start, and if we can't fix it, you pay nothing.",
     "wa": "Hello Eagle Info Solutions, I would like to get my laptop repaired.",
     "photo": { "src": "/repair-burnt.jpg", "alt": "A burnt component on the power circuit of a Windows laptop motherboard", "caption": "Burnt power component, Windows laptop, on our bench", "w": 800, "h": 600 },
-    "related": ["laptop-not-charging-broken-hinge", "laptop-screen-replacement-kampala", "macbook-repair-kampala"]
+    "related": ["laptop-not-charging-broken-hinge", "laptop-screen-replacement-kampala", "macbook-repair-kampala", "laptop-not-turning-on"]
   },
   {
     "slug": "laptop-not-charging-broken-hinge",
@@ -41,7 +41,7 @@
     "lead": "If it isn't hot, wet or bulging, try the simple checks first. Diagnosis is free, and you get a quote before we start.",
     "wa": "Hello Eagle Info Solutions, my laptop is not charging or has a broken hinge. Can you help?",
     "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
-    "related": ["laptop-repair-kampala", "macbook-not-turning-on-liquid-damage"]
+    "related": ["laptop-repair-kampala", "macbook-not-turning-on-liquid-damage", "laptop-not-turning-on"]
   },
   {
     "slug": "iphone-screen-battery-replacement-kampala",
@@ -53,7 +53,7 @@
     "wa": "Hello Eagle Info Solutions, how much is a screen or battery for my iPhone? The model is: ",
     "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
     "related": ["macbook-repair-kampala", "laptop-repair-kampala"]
-    },
+  },
   {
     "slug": "laptop-screen-replacement-kampala",
     "nav": "Laptop and MacBook screen replacement",
@@ -64,7 +64,7 @@
     "wa": "Hello Eagle Info Solutions, how much is a new screen for my laptop? The model is: ",
     "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
     "related": ["laptop-repair-kampala", "macbook-repair-kampala"]
-    },
+  },
   {
     "slug": "laptop-battery-replacement-kampala",
     "nav": "Laptop and MacBook battery replacement",
@@ -74,6 +74,96 @@
     "lead": "Send us your model on WhatsApp and we'll tell you the price before you travel. Diagnosis is free.",
     "wa": "Hello Eagle Info Solutions, how much is a new battery for my laptop? The model is: ",
     "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
-    "related": ["laptop-not-charging-broken-hinge", "laptop-repair-kampala"]
+    "related": ["laptop-not-charging-broken-hinge", "laptop-repair-kampala", "signs-laptop-battery-needs-replacing"]
+  },
+  {
+    "slug": "repair-guides",
+    "kind": "guides-index",
+    "nav": "All repair guides",
+    "title": "Repair Guides: Laptop, MacBook and Phone Advice | Eagle Info",
+    "description": "Plain advice from our repair bench in Kampala: laptops that will not turn on, spills, worn batteries, slow laptops, buying refurbished and office computer care.",
+    "h1": "Repair guides",
+    "lead": "Simple checks you can try at home, and how to know when to bring your device in.",
+    "wa": "Hello Eagle Info Solutions, I have a question about my device: ",
+    "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
+    "related": ["laptop-repair-kampala", "macbook-repair-kampala"]
+  },
+  {
+    "slug": "laptop-not-turning-on",
+    "kind": "guide",
+    "date": "2026-12-20",
+    "nav": "Laptop will not turn on",
+    "title": "Laptop Not Turning On? Checks to Try First | Kampala",
+    "description": "Laptop will not turn on? Five safe checks to try first, when to bring it in, and what repairs cost at our shop on Bombo Road, Kampala.",
+    "h1": "Laptop will not turn on? Try these checks first",
+    "lead": "Five safe checks you can do in a few minutes. Diagnosis at our shop is free.",
+    "wa": "Hello Eagle Info Solutions, my laptop will not turn on. The model is: ",
+    "photo": { "src": "/repair-burnt.jpg", "alt": "A burnt component on the power circuit of a Windows laptop motherboard", "caption": "Burnt power component, Windows laptop, on our bench", "w": 800, "h": 600 },
+    "related": ["laptop-repair-kampala", "laptop-not-charging-broken-hinge", "macbook-not-turning-on-liquid-damage"]
+  },
+  {
+    "slug": "spilled-water-on-laptop-or-phone",
+    "kind": "guide",
+    "date": "2026-12-20",
+    "nav": "Spills on laptops and phones",
+    "title": "Spilled Water or Tea on Your Laptop or Phone? What to Do",
+    "description": "Spilled water or tea on your laptop or phone? What to do in the first ten minutes, what not to do, and where to have it checked free in Kampala.",
+    "h1": "Spilled water or tea on your laptop or phone? What to do in the first ten minutes",
+    "lead": "Act fast, keep the power off and bring it in, even if it still seems to work.",
+    "wa": "Hello Eagle Info Solutions, I spilled liquid on my device. The model is: ",
+    "photo": { "src": "/repair-liquid.jpg", "alt": "Liquid damage and corrosion spread across the logic board inside a MacBook", "caption": "Liquid damage inside a MacBook, on our bench", "w": 800, "h": 600 },
+    "related": ["macbook-not-turning-on-liquid-damage", "laptop-repair-kampala"]
+  },
+  {
+    "slug": "signs-laptop-battery-needs-replacing",
+    "kind": "guide",
+    "date": "2026-12-20",
+    "nav": "Signs your laptop battery is worn out",
+    "title": "5 Signs Your Laptop Battery Needs Replacing | Eagle Info",
+    "description": "Five signs your laptop battery needs replacing, how to make a new one last, and battery prices at our shop on Bombo Road, Kampala.",
+    "h1": "Five signs your laptop battery needs replacing",
+    "lead": "Every battery wears out. Here is how to tell, and what to do about a swollen one.",
+    "wa": "Hello Eagle Info Solutions, I think my laptop battery needs replacing. The model is: ",
+    "photo": { "src": "/shop-counter.jpg", "alt": "The Eagle Info Solutions shop counter in Nalubega Complex", "caption": "Our shop counter, Nalubega Complex", "w": 960, "h": 720 },
+    "related": ["laptop-battery-replacement-kampala", "laptop-not-charging-broken-hinge"]
+  },
+  {
+    "slug": "why-is-my-laptop-slow",
+    "kind": "guide",
+    "date": "2026-12-20",
+    "nav": "Why your laptop is slow",
+    "title": "Why Is My Laptop Slow? Causes and Fixes | Kampala",
+    "description": "Why is your laptop slow? Five common causes, from an old hard drive to dust, and what each fix costs at our shop in Kampala.",
+    "h1": "Why is my laptop slow? Five common causes and their fixes",
+    "lead": "An upgrade often costs far less than a new laptop.",
+    "wa": "Hello Eagle Info Solutions, my laptop is slow. The model is: ",
+    "photo": { "src": "/repair-burnt.jpg", "alt": "A burnt component on the power circuit of a Windows laptop motherboard", "caption": "Burnt power component, Windows laptop, on our bench", "w": 800, "h": 600 },
+    "related": ["laptop-repair-kampala", "buying-refurbished-laptop-kampala"]
+  },
+  {
+    "slug": "buying-refurbished-laptop-kampala",
+    "kind": "guide",
+    "date": "2026-12-20",
+    "nav": "Buying a refurbished laptop",
+    "title": "Buying a Refurbished Laptop in Kampala: What to Check",
+    "description": "Seven things to check before you pay for a refurbished laptop in Kampala: battery, screen, keyboard, ports, hinges, software and warranty.",
+    "h1": "Buying a refurbished laptop in Kampala: what to check before you pay",
+    "lead": "Seven checks that save you from a costly mistake, wherever you buy.",
+    "wa": "Hello Eagle Info Solutions, I am looking for a refurbished laptop. I need it for: ",
+    "photo": { "src": "/products-refurb-macbooks.jpg", "alt": "Refurbished MacBooks on display on the shelves at Eagle Info Solutions", "caption": "Refurbished MacBooks in our shop", "w": 800, "h": 600 },
+    "related": ["laptop-repair-kampala", "signs-laptop-battery-needs-replacing"]
+  },
+  {
+    "slug": "office-school-computer-care",
+    "kind": "guide",
+    "date": "2026-12-20",
+    "nav": "Care plan for office and school computers",
+    "title": "Office and School Computer Care Plan | Eagle Info Solutions",
+    "description": "A simple care plan for office and school computers in Uganda: power protection, cleaning, records, updates, backups and planning for wear.",
+    "h1": "Keeping office and school computers running: a simple care plan",
+    "lead": "Seven steps any office manager or bursar can follow.",
+    "wa": "Hello Eagle Info Solutions, I would like a quotation for our office computers. ",
+    "photo": { "src": "/inst-expo.jpg", "alt": "An Eagle Info Solutions team member showing a MacBook to a visitor at our exhibition stand", "caption": "Our team at an exhibition stand", "w": 960, "h": 720 },
+    "related": ["laptop-repair-kampala", "why-is-my-laptop-slow"]
   }
 ]
