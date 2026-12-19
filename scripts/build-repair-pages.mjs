@@ -49,6 +49,16 @@ for (const page of pages) {
       return bySlug.get(slug);
     })),
     all: links(pages),
+    jsonld: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: page.h1,
+      serviceType: page.nav,
+      description: withPrices(page.description),
+      url,
+      areaServed: { "@type": "City", name: "Kampala" },
+      provider: { "@type": "LocalBusiness", "@id": `${SITE}/#business`, name: "Eagle Info Solutions SMC Limited" },
+    }).replace(/</g, "\\u003c"),
   };
   const out = frame.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`build-repair-pages: unknown slot {{${key}}}`);
