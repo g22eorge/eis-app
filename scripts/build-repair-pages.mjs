@@ -3,7 +3,7 @@
 // own text in src/repair-pages/<slug>.html. The text is in the HTML itself, so
 // search engines read it without running scripts. Prices come from
 // src/repair-prices.json, the list the homepage shows.
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const SITE = "https://www.eagleinfosolutions.com";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -50,6 +50,18 @@ function jsonldOf(page, url) {
   return { "@context": "https://schema.org", "@type": "Service", name: page.h1, serviceType: page.nav, description, url, areaServed: { "@type": "City", name: "Kampala" }, provider: business };
 }
 
+// The picture a link preview shows (WhatsApp, Facebook, LinkedIn, X): the
+// page's own card in public/share/eagle-<slug>.jpg when there is one, drawn by
+// scripts/share-cards/render.py, otherwise the homepage card.
+function shareOf(page) {
+  const own = `public/share/eagle-${page.slug}.jpg`;
+  const file = existsSync(new URL(`../${own}`, import.meta.url)) ? `eagle-${page.slug}.jpg` : "eagle-home.jpg";
+  return {
+    shareImage: `${SITE}/share/${file}`,
+    shareAlt: esc(`${page.h1}. Eagle Info Solutions, Bombo Road, Kampala. Call or WhatsApp 0772 006 344.`),
+  };
+}
+
 for (const page of pages) {
   const url = `${SITE}/${page.slug}`;
   if (!sitemap.includes(`<loc>${url}</loc>`)) throw new Error(`build-repair-pages: ${url} is not in public/sitemap.xml`);
@@ -72,6 +84,8 @@ for (const page of pages) {
     all: links(repairs),
     guides: links(pages.filter((p) => kindOf(p) !== "repair")),
     jsonld: JSON.stringify(jsonldOf(page, url)).replace(/</g, "\\u003c"),
+    ogType: kindOf(page) === "guide" ? "article" : "website",
+    ...shareOf(page),
   };
   const out = frame.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`build-repair-pages: unknown slot {{${key}}}`);

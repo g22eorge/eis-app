@@ -32,7 +32,7 @@ Never invent facts: prices, wattages, warranty terms, staff names, opening hours
 - `src/route-meta.json` holds the title, description and share tags for each route.
 - `src/products.ts` + `src/products.json` hold the products and prices (see "Products and prices" below).
 - `src/analytics.ts` counts visits and button taps through **Umami Cloud** (the owner's account, no cookies). It runs on the live site only. If it starts recording anything new, update "Visitor Numbers" in `public/privacy.html`.
-- `public/` holds images, `og-image.png` (the share card), `sitemap.xml`, `robots.txt`, `_redirects`, legal pages and the company profile PDF.
+- `public/` holds images, `share/` (the share cards), `sitemap.xml`, `robots.txt`, `_redirects`, legal pages and the company profile PDF.
 - `netlify/functions/contact.js` is the contact form email sender. The VPS runs this same file. It needs the SMTP env vars (see "Contact form email" below).
 - `server/` + `Dockerfile` + `docker-compose.yml` + `deploy/` run the live site on the VPS (Express + nginx).
 - `docs/redesign-plan.md` holds design notes. `docs/Eagle products sheet.csv` is a copy of the products sheet.
@@ -128,7 +128,7 @@ Prices and the "Popular models" list come from a Google Sheet. The owner edits i
 - **FAQ**: `src/faq.json`.
 - **Team**: the `TEAM` array (name, role, bio, photo). Photos are in `public/` (`George.jpg`, `Kakande.jpg`, `Dan.jpg`, `Rest.jpg`).
 - **Hero photo**: `public/hero-repair.jpg` (1080×1350).
-- **Share card**: `public/og-image.png`. The text is in `index.html` and `route-meta.json`.
+- **Share cards**: `public/share/eagle-home.jpg` for the homepage and its section routes, and `public/share/eagle-<slug>.jpg` for each repair page and guide (a page without one shows the homepage card). All are 1200 x 630 JPGs under 300 KB so WhatsApp shows them large. `scripts/share-cards/render.py` draws them, with the care and Duukar cards (see the top of that file). Run it again after adding a page or changing a heading. The text is in `index.html`, `route-meta.json` and `src/repair-pages/pages.json`.
 
 ## Known open items
 
