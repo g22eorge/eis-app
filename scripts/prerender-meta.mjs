@@ -18,8 +18,9 @@ const faqLd = {
   mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
 if (!html.includes("</head>")) throw new Error("prerender-meta: no </head> in dist/index.html");
-html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>\n  </head>`);
-writeFileSync("dist/index.html", html);
+const withLd = (src, data) => src.replace("</head>", () => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n  </head>`);
+// Only the pages that show the questions carry the FAQ data.
+writeFileSync("dist/index.html", withLd(html, faqLd));
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const swap = (src, re, value, label, route) => {
@@ -28,7 +29,7 @@ const swap = (src, re, value, label, route) => {
 };
 
 let n = 0;
-for (const [route, { title, description }] of Object.entries(meta)) {
+for (const [route, { title, description, h1 }] of Object.entries(meta)) {
   if (route === "top") continue;
   const url = `${SITE}/${route}`;
   const t = esc(title), d = esc(description);
@@ -41,6 +42,15 @@ for (const [route, { title, description }] of Object.entries(meta)) {
   out = swap(out, /<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${d}"`, "og:description", route);
   out = swap(out, /<meta name="twitter:title" content="[^"]*"/, `<meta name="twitter:title" content="${t}"`, "twitter:title", route);
   out = swap(out, /<meta name="twitter:description" content="[^"]*"/, `<meta name="twitter:description" content="${d}"`, "twitter:description", route);
+  out = withLd(out, {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: h1, item: url },
+    ],
+  });
+  if (route === "faq") out = withLd(out, faqLd);
   writeFileSync(`dist/${route}.html`, out);
   n++;
 }

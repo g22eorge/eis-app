@@ -4,12 +4,38 @@ import FAQ from "./faq.json";
 import REPAIR_PRICES from "./repair-prices.json";
 import REPAIR_PAGES from "./repair-pages/pages.json";
 import { useProducts, popularToday, BRAND_NAME, PRICE_SECTION, PRICE_NOTE, type ProductRow, type BrandKey } from "./products";
-import { useState, useEffect, type ReactNode, type FormEvent } from "react";
+import { useState, useEffect, type ReactNode, type FormEvent, type MouseEvent } from "react";
 import { trackEvent } from "./analytics";
 
-function scrollTo(id: string) {
+/* Section pages. The homepage shows every section. /repairs, /products and the
+   other routes in route-meta.json each show only their own, under a heading of
+   their own, so search engines see a different page at each address. */
+type Route = Exclude<keyof typeof ROUTE_META, "top">;
+const NAV: { id: Route; label: string }[] = [
+  { id:"repairs", label:"Repairs" }, { id:"services", label:"Services" }, { id:"products", label:"Products" },
+  { id:"about", label:"About" }, { id:"team", label:"Team" }, { id:"faq", label:"FAQ" },
+  { id:"institutional", label:"Institutional" }, { id:"projects", label:"Projects" }, { id:"contact", label:"Contact" },
+];
+const REPAIR_ROUTES: Route[] = ["repairs", "about", "team", "faq"]; // these lead with "Book a repair", the others with a quote
+const CAREERS = { service:"Something else", message:"I am interested in career opportunities. Please contact me about available positions." };
+
+function currentRoute(): Route | null {
+  if (typeof window === "undefined") return null;
+  const path = window.location.pathname.replace(/^\/+|\/+$|\.html$/g, "").toLowerCase();
+  return path !== "top" && Object.hasOwn(ROUTE_META, path) ? path as Route : null;
+}
+
+/* Scroll to a section, or open its page when this page doesn't have it. */
+function goTo(id: string, query = "") {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  else window.location.assign(id === "top" ? "/" : id === "documents" ? "/institutional#documents" : `/${id}${query}`);
+}
+/* For real links: stay on the page when the section is here, otherwise follow the link. */
+function onNavClick(e: MouseEvent, id: string) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || !document.getElementById(id)) return;
+  e.preventDefault();
+  goTo(id);
 }
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Eagle%20Info%20Solutions%2C%20Shop%20L28%2C%201st%20Floor%2C%20Nalubega%20Complex%2C%20Bombo%20Road%2C%20Kampala%2C%20Uganda";
@@ -739,12 +765,13 @@ function CatalogOverlay({ catalog, onClose, priced }:{ catalog:{brand:string;key
 
 /* ─── PAGE ────────────────────────────────────────────────────────────────── */
 
-export default function Home() {
+export default function Home({ route = currentRoute() }: { route?: Route | null }) {
+  const show = (...ids: Route[]) => !route || ids.includes(route);
   const [scrolled,   setScrolled]   = useState(false);
   const [showTop,    setShowTop]    = useState(false);
   const [activeSvc,  setActiveSvc]  = useState(0);
   const [menuOpen,   setMenuOpen]   = useState(false);
-  const [form,       setForm]       = useState({ name:"", org:"", email:"", phone:"", service:"", message:"" });
+  const [form,       setForm]       = useState(()=>({ name:"", org:"", email:"", phone:"", service:"", message:"", ...(typeof window!=="undefined"&&new URLSearchParams(window.location.search).get("about")==="careers"?CAREERS:{}) }));
   const [fState,     setFState]     = useState<"idle"|"sending"|"done">("idle");
   const [fError,     setFError]     = useState<string|null>(null);
   const [activeReviewer, setActiveReviewer] = useState<string|null>(null);
@@ -825,20 +852,10 @@ export default function Home() {
       const path = (window.location.pathname || "").replace(/\/+$/, "").toLowerCase();
       if (!path || path === "/") return;
 
-      // Map clean shareable URLs to section/anchor IDs.
+      // Short links that open the homepage at a section.
       const map: Record<string, string> = {
-        "/services": "services",
-        "/products": "products",
-        "/about": "about",
-        "/team": "team",
-        "/projects": "projects",
-        "/institutional": "institutional",
-        "/faq": "faq",
-        "/contact": "contact",
         "/address": "Address",
-        "/repairs": "repairs",
         "/repair": "repairs",
-        "/accessories": "accessories",
       };
 
       const targetId = map[path];
@@ -879,6 +896,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (route) return; // a section page keeps its own title
     const SECTION_META: Record<string, { title: string; description: string }> = ROUTE_META;
 
     const setMeta = (id: string) => {
@@ -914,7 +932,7 @@ export default function Home() {
       obs.disconnect();
       userEvents.forEach(ev => window.removeEventListener(ev, onUser));
     };
-  }, []);
+  }, [route]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -950,7 +968,7 @@ export default function Home() {
     const hero = document.querySelector('.hero') as HTMLElement;
     const glow = document.querySelector('.hero-cursor-glow') as HTMLElement;
     if (!hero || !glow) return;
-    const move = (e: MouseEvent) => {
+    const move = (e: globalThis.MouseEvent) => {
       const rect = hero.getBoundingClientRect();
       glow.style.left = `${e.clientX - rect.left}px`;
       glow.style.top = `${e.clientY - rect.top}px`;
@@ -1123,6 +1141,17 @@ export default function Home() {
         a.btn-primary,a.btn-ghost{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
         .btn-hero-wa{border-radius:10px}
         .btn-hero-wa svg{color:#25D366}
+
+        /* ── TOP OF A SECTION PAGE (as .top in repair-page.css) ─────── */
+        .page-top{background:var(--night);color:#fff;padding:122px var(--pad) 64px}
+        .page-crumb{display:inline-block;font-size:13px;font-weight:600;color:var(--gold);text-decoration:none;padding:6px 0;margin-bottom:10px}
+        .page-crumb:hover{text-decoration:underline}
+        .page-h1{color:#fff;font-size:clamp(34px,4.4vw,56px);font-weight:400;letter-spacing:-0.01em;line-height:1.12;margin:0 0 20px;font-family:'DM Serif Display',Georgia,serif;text-wrap:balance}
+        .page-lead{font-size:17px;line-height:1.7;color:rgba(255,255,255,0.82);margin-bottom:32px;max-width:34em}
+        .page-actions{display:flex;gap:12px;flex-wrap:wrap}
+        .page-call{font-size:14px;color:rgba(255,255,255,0.78);margin-top:20px}
+        .page-call a{display:inline-block;padding:8px 0;color:#fff;font-weight:600;text-decoration:none}
+        @media(max-width:768px){.page-top{padding:98px var(--pad) 40px}.page-lead{font-size:16px;margin-bottom:24px}}
 
         /* ── TICKER ────────────────────────────────────────────────── */
         .ticker{background:#111;border-top:1px solid rgba(201,162,39,0.2);border-bottom:1px solid rgba(201,162,39,0.2);padding:13px 0;overflow:hidden;white-space:nowrap}
@@ -1772,12 +1801,12 @@ export default function Home() {
       `}</style>
 
       <div className="scroll-progress"/>
-      <a className="skip-link" href="#repairs">Skip to main content</a>
+      <a className="skip-link" href="#main">Skip to main content</a>
 
       {/* ── NAV ── */}
       <header className={`nav${scrolled?" up":""}`}>
         <div className="nav-inner">
-          <a className="brand" href="#top" onClick={(e)=>{e.preventDefault();scrollTo("top")}}>
+          <a className="brand" href="/" onClick={(e)=>onNavClick(e,"top")}>
             <div className="brand-mark">
               <img src="/Eagle Logo Black.png" alt="Eagle Info Solutions" />
             </div>
@@ -1787,14 +1816,13 @@ export default function Home() {
             </div>
           </a>
           <nav className="nav-links">
-            {["Repairs","Services","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
-              <a key={l} href={`#${l.toLowerCase()}`} onClick={(e)=>{e.preventDefault();scrollTo(l.toLowerCase())}}>{l}</a>
+            {NAV.map(({id,label})=>(
+              <a key={id} href={`/${id}`} aria-current={route===id?"page":undefined} onClick={(e)=>onNavClick(e,id)}>{label}</a>
             ))}
-            <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact")}}>Contact</a>
           </nav>
           <div className="nav-right">
             <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="nav-ghost" style={{textDecoration:"none"}}>Company Profile</a>
-            <button className="nav-cta"  onClick={()=>scrollTo("contact")}>Get a Quote</button>
+            <button className="nav-cta"  onClick={()=>goTo("contact")}>Get a Quote</button>
           </div>
           <button className="hamburger" onClick={()=>setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen}><span/><span/><span/></button>
         </div>
@@ -1803,15 +1831,32 @@ export default function Home() {
       {/* ── MOBILE MENU ── */}
       <div className={`mob-overlay${menuOpen?" show":""}`}>
         <button className="mob-link" style={{fontSize:"12px",fontWeight:600,letterSpacing:"0.1em",color:"var(--ink-3)",borderBottom:"none"}} onClick={()=>setMenuOpen(false)}>✕ CLOSE</button>
-        {["Repairs","Services","Products","About","Team","FAQ","Institutional","Projects"].map(l=>(
-          <button key={l} className="mob-link" onClick={()=>{scrollTo(l.toLowerCase());setMenuOpen(false)}}>{l}</button>
+        {NAV.map(({id,label})=>(
+          <button key={id} className="mob-link" onClick={()=>{goTo(id);setMenuOpen(false)}}>{label}</button>
         ))}
-        <button className="mob-link" onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Contact</button>
-        <button className="btn-gold" style={{marginTop:"28px",width:"100%",padding:"16px"}} onClick={()=>{scrollTo("contact");setMenuOpen(false)}}>Get a Quote</button>
+        <button className="btn-gold" style={{marginTop:"28px",width:"100%",padding:"16px"}} onClick={()=>{goTo("contact");setMenuOpen(false)}}>Get a Quote</button>
       </div>
 
-      <main>
+      <main id="main">
+      {/* ── TOP OF A SECTION PAGE ── */}
+      {route && (
+        <section className="page-top">
+          <div className="wrap">
+            <a className="page-crumb" href="/">Home</a>
+            <h1 className="page-h1">{ROUTE_META[route].h1}</h1>
+            <p className="page-lead">{ROUTE_META[route].lead}</p>
+            <div className="page-actions">
+              {REPAIR_ROUTES.includes(route)
+                ? <a className="btn-primary" href={REPAIR_PORTAL_URL} target="_blank" rel="noopener noreferrer">Book a repair</a>
+                : <button className="btn-primary" onClick={()=>goTo("contact")}>{route==="contact"?"Send a message":"Get a Quote"}</button>}
+              <a className="btn-ghost" href={waLink("Hello Eagle Info Solutions, I would like to enquire about your services.")} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+            </div>
+            <p className="page-call">Or call <a href="tel:+256772006344">0772 006 344</a></p>
+          </div>
+        </section>
+      )}
       {/* ── HERO ── */}
+      {!route && (
       <section id="top" className="hero">
         <div className="hero-grid-bg"/>
         <div className="hero-glow"/>
@@ -1866,8 +1911,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── TICKER ── */}
+      {!route && (
       <div className="ticker">
         <div className="ticker-track">
           {["Eagle Info Solutions","Apple & Windows Repairs","Device Sales","ICT Support & Maintenance","Network & Infrastructure","Power & Backup Solutions","Software Licensing","Institutional Procurement","Windows Accessories","Open Monday to Saturday","Kampala Uganda","eagleinfosolutions.com",
@@ -1875,8 +1922,10 @@ export default function Home() {
           ].map((t,i)=><span key={i} className="ticker-item">{t} <span className="ticker-sep">·</span></span>)}
         </div>
       </div>
+      )}
 
       {/* ── REQUEST A REPAIR ── */}
+      {show("repairs") && (
       <section id="repairs" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Repairs</div>
@@ -1976,13 +2025,25 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── SERVICES ── */}
+      {show("services") && (
       <section id="services" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Services</div>
           <h2 className="h2">Sales, repairs <b>and IT support.</b></h2>
           <p className="lead">From device supply to full ICT infrastructure, with support Monday to Saturday.</p>
+          {route==="services" ? (
+            <div className="values-list" style={{marginTop:"40px"}}>
+              {SERVICES.map(v=>(
+                <div key={v.num} className="value-row">
+                  <div className="value-num">{v.num}</div>
+                  <div><h3 className="value-title">{v.title}</h3><div className="value-body">{v.body}</div></div>
+                </div>
+              ))}
+            </div>
+          ) : (
           <div className="svc-layout">
             <div className="svc-sidebar">
               {SERVICES.map((s,i)=>(
@@ -1998,16 +2059,19 @@ export default function Home() {
               <span className="svc-tag">{SERVICES[activeSvc].tag}</span>
               <div className="svc-title">{SERVICES[activeSvc].title}</div>
               <div className="svc-body">{SERVICES[activeSvc].body}</div>
-              <button className="svc-cta" onClick={()=>scrollTo("contact")}>
+              <button className="svc-cta" onClick={()=>goTo("contact")}>
                 Enquire about this service
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </button>
             </div>
           </div>
+          )}
         </div>
       </section>
+      )}
 
       {/* ── ABOUT ── */}
+      {show("about") && (
       <section id="about" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="about-grid">
@@ -2040,11 +2104,14 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── SUPPLY CHAIN / PRODUCTS ── */}
+      {show("products","accessories") && (
       <section id="products" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="products-intro">
+            {show("products") && <>
             <div>
               <div className="sec-label"><span className="sec-rule"/>Products</div>
               <h2 className="h2">New and refurbished <b>computers.</b></h2>
@@ -2084,6 +2151,9 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            </>}
+            {route==="products" && <a className="dept-link" href="/accessories">See chargers, cables, bags and other accessories →</a>}
+            {show("accessories") && <>
             <div id="accessories" className="acc-block">
               <div className="acc-head">
                 <div>
@@ -2120,8 +2190,10 @@ export default function Home() {
                 ))}
               </div>
             </div>
+            </>}
           </div>
 
+          {show("products") && <>
           {/* ── Product Device Showcase ── */}
           <div className="products-visual">
             {/* Apple — single card */}
@@ -2200,11 +2272,13 @@ export default function Home() {
             ))}
             <p className="pv-popular-note">Prices on request. Tap a model to see its specifications and, where listed, its current price.</p>
           </div>
-
+          </>}
         </div>
       </section>
+      )}
 
       {/* ── TEAM ── */}
+      {show("team") && (
       <section id="team" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Our Team</div>
@@ -2227,12 +2301,14 @@ export default function Home() {
           </div>
           <div className="team-footer">
             <p>Want to join our team of experts?</p>
-            <button className="btn-ink" onClick={()=>{scrollTo("contact");setForm(f=>({...f,service:"Something else",message:"I am interested in joining your team. Please contact me about available positions."}))}}>View Open Positions</button>
+            <button className="btn-ink" onClick={()=>{goTo("contact","?about=careers");setForm(f=>({...f,service:"Something else",message:"I am interested in joining your team. Please contact me about available positions."}))}}>View Open Positions</button>
           </div>
         </div>
       </section>
+      )}
 
       {/* ── GOOGLE REVIEWS ── */}
+      {show("about") && (
       <section className="sec bg-surf fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Google Reviews</div>
@@ -2334,8 +2410,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── PARTNERS ── */}
+      {show("services") && (
       <section className="sec-sm bg-w">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Brands</div>
@@ -2352,8 +2430,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── PROJECTS ── */}
+      {show("projects") && (
       <section id="projects" className="sec bg-off fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Projects & Innovation</div>
@@ -2367,15 +2447,17 @@ export default function Home() {
                 <div className="proj-body">{p.body}</div>
                 {p.live
                   ?<a href={p.href} target="_blank" rel="noopener noreferrer" className="proj-link">Visit Platform <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-                  :<button className="proj-link" onClick={()=>scrollTo("contact")}>Learn More <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                  :<button className="proj-link" onClick={()=>goTo("contact")}>Learn More <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
                 }
               </div>
             ))}
           </div>
         </div>
       </section>
+      )}
 
       {/* ── INSTITUTIONAL ── */}
+      {show("institutional") && (
       <section id="institutional" className="sec inst-section fade-in">
         <div className="wrap">
           <div className="inst-grid">
@@ -2388,7 +2470,7 @@ export default function Home() {
               <p className="lead lead-w" style={{marginBottom:"16px"}}>Compliant supply of ICT and office equipment, professional installation, and full procurement documentation for government, NGOs, schools, and private sector organisations, including RFQ/RFP/ITB responses and company certifications.</p>
               <div className="inst-actions">
                 <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" className="btn-gold" style={{textDecoration:"none",display:"inline-block"}}>View Company Profile</a>
-                <button className="btn-ghost-dark" onClick={()=>scrollTo("contact")}>Request Institutional Support</button>
+                <button className="btn-ghost-dark" onClick={()=>goTo("contact")}>Request Institutional Support</button>
               </div>
             </div>
             <div className="inst-feats">
@@ -2407,8 +2489,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── INDUSTRIES + DOCS ── */}
+      {show("institutional") && (
       <section className="sec-sm bg-surf">
         <div className="wrap">
           <div className="mid-grid">
@@ -2429,13 +2513,15 @@ export default function Home() {
               </div>
               <a href="/company-profile.html" target="_blank" rel="noopener noreferrer" style={{marginRight:"12px",textDecoration:"none",display:"inline-block"}} className="btn-ink">View Company Profile</a>
               <a href="/Eagle_Info_Solutions_Company_Profile_2026.pdf" download className="btn-ink" style={{marginRight:"12px",textDecoration:"none",display:"inline-block",background:"transparent",border:"1.5px solid var(--ink)",color:"var(--ink)"}}>Download PDF</a>
-              <button className="btn-ink" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-3)"}} onClick={()=>scrollTo("contact")}>Request More</button>
+              <button className="btn-ink" style={{background:"transparent",border:"1.5px solid var(--rule)",color:"var(--ink-3)"}} onClick={()=>goTo("contact")}>Request More</button>
             </div>
           </div>
         </div>
       </section>
+      )}
 
       {/* ── FAQ ── */}
+      {show("faq") && (
       <section id="faq" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="sec-label"><span className="sec-rule"/>Frequently Asked Questions</div>
@@ -2445,7 +2531,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
+      {show("contact") && (
       <section id="contact" className="sec bg-w fade-in">
         <div className="wrap">
           <div className="contact-grid">
@@ -2541,6 +2629,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       </main>
 
@@ -2565,22 +2654,22 @@ export default function Home() {
             <div className="f-col-h">Services</div>
             <div className="f-links">
               {["Device Sales","Apple & Windows Repairs","ICT Support","Networking","Power Solutions","Software Licensing"].map(s=>(
-                <button key={s} className="f-lnk" onClick={()=>scrollTo("services")}>{s}</button>
+                <button key={s} className="f-lnk" onClick={()=>goTo("services")}>{s}</button>
               ))}
             </div>
           </div>
           <div>
             <div className="f-col-h">Company</div>
             <div className="f-links">
-              <button className="f-lnk" onClick={()=>scrollTo("about")}>About Us</button>
-              <button className="f-lnk" onClick={()=>scrollTo("team")}>Our Team</button>
-              <button className="f-lnk" onClick={()=>scrollTo("projects")}>Projects</button>
-              <button className="f-lnk" onClick={()=>scrollTo("institutional")}>Institutional Supply</button>
-              <button className="f-lnk" onClick={()=>scrollTo("documents")}>Company Profile</button>
+              <button className="f-lnk" onClick={()=>goTo("about")}>About Us</button>
+              <button className="f-lnk" onClick={()=>goTo("team")}>Our Team</button>
+              <button className="f-lnk" onClick={()=>goTo("projects")}>Projects</button>
+              <button className="f-lnk" onClick={()=>goTo("institutional")}>Institutional Supply</button>
+              <button className="f-lnk" onClick={()=>goTo("documents")}>Company Profile</button>
               <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Privacy Policy</a>
               <a href="/data-deletion.html" target="_blank" rel="noopener noreferrer" className="f-lnk">User Data Deletion</a>
               <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="f-lnk">Terms of Service</a>
-              <a href="#contact" onClick={(e)=>{e.preventDefault();scrollTo("contact");setForm(f=>({...f,service:"Something else",message:"I am interested in career opportunities. Please contact me about available positions."}))}} className="f-lnk">Careers</a>
+              <a href="/contact?about=careers" onClick={(e)=>{onNavClick(e,"contact");setForm(f=>({...f,...CAREERS}))}} className="f-lnk">Careers</a>
             </div>
           </div>
           <div>

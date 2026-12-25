@@ -39,18 +39,20 @@ Never invent facts: prices, wattages, warranty terms, staff names, opening hours
 
 ### Routes
 
-The site is one page with sections. Each section also has its own URL so it can be shared and found on Google:
+The homepage shows every section. Each section also has its own page, which shows **only that section** under its own heading, so Google sees different content at each address:
 `/about`, `/services`, `/repairs`, `/products`, `/accessories`, `/institutional`, `/projects`, `/team`, `/faq`, `/contact`.
 
-`scripts/prerender-meta.mjs` runs after the build. It writes `dist/<route>.html` for each route, with the right title and share tags from `route-meta.json`. It also adds the FAQPage structured data from `faq.json`.
+In `src/page.tsx`, `show("repairs")` decides which pages a section appears on. Menu links scroll on the homepage and open the page elsewhere (`goTo`, `onNavClick`). The heading (`h1`), intro (`lead`), title and description of each page are in `route-meta.json`.
+
+After the build, `scripts/prerender-meta.mjs` writes `dist/<route>.html` with the right title, share tags and breadcrumb data (and the FAQ data on the homepage and `/faq`), and `scripts/prerender-body.mjs` puts each page's own text in it. Never put the whole homepage in every route again: Google treats the copies as duplicates.
 
 **Repair pages** (`/macbook-repair-kampala` and four more) are separate pages, not sections of the main one. `repair-page.html` is their frame, `src/repair-pages/pages.json` holds titles, photos and links, `src/repair-pages/<slug>.html` holds each page's text, and `src/repair-page.css` their styles. `scripts/build-repair-pages.mjs` writes `dist/<slug>.html` after the build, so see them with `bun run build` and `bun run preview`, not `bun run dev`. To add one, add it to `pages.json`, write its text file and add it to `public/sitemap.xml`.
 
 Repair prices live in **`src/repair-prices.json`**. The Repairs section and the repair pages both read it.
 
 **To add a route:**
-1. Add it to `route-meta.json`.
-2. Add the section id in `page.tsx`.
+1. Add it to `route-meta.json`, with `h1` and `lead`.
+2. Add the section in `page.tsx`, wrapped in `show("<route>")`.
 3. Add it to `public/sitemap.xml`.
 
 ## Commands

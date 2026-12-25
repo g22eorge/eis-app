@@ -25,7 +25,7 @@
     "slug": "laptop-repair-kampala",
     "nav": "HP, Dell and Lenovo laptop repair",
     "title": "Laptop Repair in Kampala: HP, Dell, Lenovo | Eagle Info",
-    "description": "HP, Dell, Lenovo and Acer laptop repair on Bombo Road, Kampala. Screens, batteries, charging, hinges and Windows. Free diagnosis and a quote first.",
+    "description": "HP, Dell, Lenovo and Acer laptop repair on Bombo Road, Kampala. Screens from UGX {{price:windows:Laptop screen replacement}}, batteries from UGX {{price:windows:Battery replacement}}. Free diagnosis and a quote first.",
     "h1": "Laptop repair in Kampala",
     "lead": "Diagnosis is free. You get a written quote before we start, and if we can't fix it, you pay nothing.",
     "wa": "Hello Eagle Info Solutions, I would like to get my laptop repaired.",
@@ -46,7 +46,7 @@
   {
     "slug": "iphone-screen-battery-replacement-kampala",
     "nav": "iPhone screen and battery",
-    "title": "iPhone Screen & Battery Replacement in Kampala",
+    "title": "iPhone Screen & Battery Replacement Cost in Kampala",
     "description": "iPhone screens from UGX {{price:apple:iPhone screen replacement}} and batteries from UGX {{price:apple:iPhone battery replacement}} on Bombo Road, Kampala. Free diagnosis, a quote first, and a 3-month warranty.",
     "h1": "iPhone screen and battery replacement in Kampala",
     "lead": "Send us your model on WhatsApp and we'll tell you the price before you travel.",

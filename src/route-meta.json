@@ -4,43 +4,63 @@
     "description": "ACMT-certified Apple repairs, genuine Apple and Windows devices, ICT support, network infrastructure, and institutional procurement across Uganda."
   },
   "services": {
-    "title": "Our Services | Device Sales, Repairs & ICT Support – Eagle Info Solutions",
-    "description": "Device sales, ACMT-certified Apple & Windows repairs, ICT support, networking, power solutions, and software licensing in Kampala, Uganda."
+    "title": "ICT Services in Kampala: Support & Networking | Eagle Info",
+    "description": "Device sales, ACMT-certified Apple & Windows repairs, ICT support, networking, power solutions, and software licensing in Kampala, Uganda.",
+    "h1": "ICT services in Kampala",
+    "lead": "Device supply, repairs, IT support, networking, power backup and software licences for homes, businesses and institutions across Uganda."
   },
   "about": {
     "title": "About Us | ACMT-Certified ICT Company in Kampala – Eagle Info Solutions",
-    "description": "Eagle Info Solutions SMC Limited is an ACMT-certified ICT company in Kampala offering Apple repairs, device supply, and professional ICT services across Uganda."
+    "description": "Eagle Info Solutions SMC Limited is an ACMT-certified ICT company in Kampala offering Apple repairs, device supply, and professional ICT services across Uganda.",
+    "h1": "About Eagle Info Solutions",
+    "lead": "A computer sales, repairs and ICT supply company on Bombo Road, Kampala, opposite Watoto Church."
   },
   "products": {
-    "title": "Laptops & Desktops in Kampala | Apple, HP, Dell, Lenovo – Eagle Info Solutions",
-    "description": "New and refurbished MacBooks and iMacs, HP EliteBook and ProBook, Dell Pro and Latitude, Lenovo ThinkPad, ThinkBook and ThinkCentre. Shop L28, Nalubega Complex, Kampala."
+    "title": "Laptops & Desktops in Kampala, New & Refurbished | Eagle Info",
+    "description": "New and refurbished MacBooks and iMacs, HP EliteBook and ProBook, Dell Pro and Latitude, Lenovo ThinkPad, ThinkBook and ThinkCentre. Shop L28, Nalubega Complex, Kampala.",
+    "h1": "Laptops and desktops in Kampala",
+    "lead": "New and refurbished Apple, HP, Dell and Lenovo computers. See them at Shop L28, Nalubega Complex, Bombo Road."
   },
   "team": {
     "title": "Our Team | Eagle Info Solutions SMC Limited",
-    "description": "Meet the certified technicians and professionals behind Eagle Info Solutions — delivering reliable ICT services across Uganda."
+    "description": "Meet the certified technicians and professionals behind Eagle Info Solutions — delivering reliable ICT services across Uganda.",
+    "h1": "Our team",
+    "lead": "The people who repair your devices, prepare your quotations and make your deliveries."
   },
   "projects": {
     "title": "Our Projects | Apps & Digital Solutions – Eagle Info Solutions",
-    "description": "Explore digital products built by Eagle Info Solutions: EagleStays, Duukar, Flowly, and more apps serving Uganda."
+    "description": "Explore digital products built by Eagle Info Solutions: EagleStays, Duukar, Flowly, and more apps serving Uganda.",
+    "h1": "Websites and business apps we have built",
+    "lead": "Software made by our in-house team and used in Uganda."
   },
   "institutional": {
     "title": "Institutional Procurement | Tenders & RFQ – Eagle Info Solutions",
-    "description": "We support schools, NGOs, corporates, and government entities with compliant RFQ/ITB responses, device supply, deployment, and after-sales support."
+    "description": "We support schools, NGOs, corporates, and government entities with compliant RFQ/ITB responses, device supply, deployment, and after-sales support.",
+    "h1": "ICT supply for schools, NGOs and government",
+    "lead": "Quotations, tender documents, delivery and installation for institutions across Uganda."
   },
   "faq": {
     "title": "FAQs | Common Questions About Our Services – Eagle Info Solutions",
-    "description": "Answers to frequently asked questions about Eagle Info Solutions repairs, pricing, warranties, and ICT services in Kampala."
+    "description": "Answers to frequently asked questions about Eagle Info Solutions repairs, pricing, warranties, and ICT services in Kampala.",
+    "h1": "Questions about repairs, prices and warranties",
+    "lead": "Short answers to what customers ask us most. Not here? Call or WhatsApp us."
   },
   "repairs": {
-    "title": "Computer Repairs | ACMT-Certified Apple & Windows Repairs in Kampala",
-    "description": "ACMT-certified Apple logic board, screen, and data recovery repairs. Windows laptop and desktop repairs across all major brands in Kampala."
+    "title": "MacBook, Laptop & iPhone Repairs in Kampala | Eagle Info",
+    "description": "MacBook, laptop, iPhone and iPad repairs on Bombo Road, Kampala. See our repair prices. Free diagnosis, a quote before we start, and no fee if we can't fix it.",
+    "h1": "MacBook, laptop and iPhone repairs in Kampala",
+    "lead": "Diagnosis is free and you get a quote before any work starts. If we can't fix it, you pay nothing."
   },
   "contact": {
     "title": "Contact Us | Eagle Info Solutions – Kampala, Uganda",
-    "description": "Get in touch with Eagle Info Solutions at Shop L28, Nalubega Complex, Kampala. Call +256 772 006 344 or send us a message."
+    "description": "Get in touch with Eagle Info Solutions at Shop L28, Nalubega Complex, Kampala. Call +256 772 006 344 or send us a message.",
+    "h1": "Contact Eagle Info Solutions",
+    "lead": "Visit Shop L28, 1st Floor, Nalubega Complex, Bombo Road, Kampala. Open Monday to Saturday, 8:00 AM to 6:00 PM."
   },
   "accessories": {
-    "title": "Laptop Chargers & Accessories in Kampala | MacBook, Dell, HP, Lenovo – Eagle Info Solutions",
-    "description": "MacBook USB-C and MagSafe chargers, Dell, HP and Lenovo chargers, woven USB-C and Lightning cables for iPhone and MacBook, laptop bags and backpacks, Magic Mouse and Magic Keyboard, and Transcend, Toshiba, LaCie and Seagate drives in Kampala."
+    "title": "Laptop Chargers & Accessories in Kampala | Eagle Info",
+    "description": "Chargers for MacBook, Dell, HP and Lenovo laptops, USB-C and Lightning cables, laptop bags, Magic Mouse and Keyboard, and external drives in Kampala.",
+    "h1": "Laptop chargers and accessories in Kampala",
+    "lead": "Chargers for Apple, Dell, HP and Lenovo laptops, plus cables, bags, storage and Mac accessories. Send us your model and we'll find the one that fits."
   }
 }
